@@ -73,8 +73,10 @@ cd backend
 On Windows the Python is `.venv\Scripts\python.exe`. A second template,
 `garagedesk_mitsubishi`, sets up another garage to see tenancy at work.
 
-Garage Desk's agents remember through **HippoDb**, a hosted memory engine; it needs a
-HippoDb URL and API key in `backend/.env`.
+Garage Desk's agents remember through **HippoDb**, a hosted memory engine at
+`https://hypoapi.luthen.ai`. Set `HIPPODB_URL` and `HIPPODB_API_KEY` in `backend/.env`;
+**request an API key from Luthen.ai at <https://luthen.ai>**. The agents also need a model:
+set `MODEL` and its provider key (for example `ANTHROPIC_API_KEY`).
 
 ## Working on it with Claude Code
 
