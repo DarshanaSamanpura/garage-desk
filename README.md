@@ -75,7 +75,7 @@ On Windows the Python is `.venv\Scripts\python.exe`. A second template,
 
 Garage Desk's agents remember through **HippoDb**, a hosted memory engine at
 `https://hypoapi.luthen.ai`. Set `HIPPODB_URL` and `HIPPODB_API_KEY` in `backend/.env`;
-**request an API key from Luthen.ai at <https://luthen.ai>**. The agents also need a model:
+**request an API key by email at [dev@behaviol.com](mailto:dev@behaviol.com)**. The agents also need a model:
 set `MODEL` and its provider key (for example `ANTHROPIC_API_KEY`).
 
 ## Working on it with Claude Code
