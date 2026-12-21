@@ -1,0 +1,24 @@
+# Caddy for the training deployment (docker-compose.training.yml): three names, one server.
+# Each name gets its own certificate, obtained and renewed automatically (ports 80 and 443
+# must reach this server, and each name's DNS must point at it).
+
+# Garage Desk, the practice copy every learner's company lives in.
+{$APP_DOMAIN} {
+	encode zstd gzip
+	# The chat stream is server-sent events: pass each chunk on at once.
+	reverse_proxy frontend:80 {
+		flush_interval -1
+	}
+}
+
+# The course, and the manual it links to.
+{$COURSE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy course:8091
+}
+
+# Mailpit: every email the practice copy sends lands here, never at a real address.
+{$MAIL_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy mailpit:8025
+}

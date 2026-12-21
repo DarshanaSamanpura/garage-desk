@@ -1,0 +1,161 @@
+{
+  "key": "garagedesk_mitsubishi",
+  "name": "Garage Desk — Mitsubishi",
+  "version": 2,
+  "description": "Mitsubishi's starting chart (AGENT.md §3): one owner-run garage; the Owner supervises every agent and acts as System Administrator.",
+  "positions": [
+    {
+      "key": "mitsubishi_owner",
+      "title": "Owner / Manager",
+      "system_administrator": true,
+      "description": "Runs Mitsubishi and its one garage; supervises every agent and runs the system.",
+      "reports_to": null,
+      "responsibilities": [
+        "Approves everything",
+        "Runs access and the chart, and supervises the Screen Assistant"
+      ],
+      "groups": [
+        "tenant_admins",
+        "company_managers",
+        "finance",
+        "garage_managers",
+        "storekeepers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "mitsubishi_vendor_support",
+      "title": "Vendor Support",
+      "description": "Read-only support account, invited and removable by the Owner; every action audited.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Reads to help diagnose problems",
+        "Changes nothing"
+      ],
+      "groups": [
+        "vendor_support"
+      ]
+    },
+    {
+      "key": "mitsubishi_advisor",
+      "title": "Service Advisor",
+      "description": "Front desk: bookings, check-in, estimates, customer contact, invoices; hands work straight to the mechanics.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Book cars in and check them in",
+        "Assign jobs to mechanics",
+        "Invoice and take payment at collection"
+      ],
+      "groups": [
+        "advisors",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "mitsubishi_mechanic_1",
+      "title": "Mechanic",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "mitsubishi_advisor",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "mitsubishi_mechanic_2",
+      "title": "Mechanic",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "mitsubishi_advisor",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "mitsubishi_intake",
+      "title": "Intake",
+      "description": "Turns a booking or a check-in into a draft job card from the vehicle's history and due services.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Draft the job card's working notes",
+        "Never assigns or prices"
+      ],
+      "seat_type": "agent",
+      "pattern": "intake_and_triage"
+    },
+    {
+      "key": "mitsubishi_customer_comms",
+      "title": "Customer Comms",
+      "description": "Drafts every customer message about a job and reads customers' SMS replies.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Ask customers to approve priced extra work",
+        "Tell customers their car is ready",
+        "Read YES replies: approval only for a clear yes"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "mitsubishi_customer_care",
+      "title": "Customer Care",
+      "description": "Drafts follow-ups after a visit and service reminders when a vehicle is due.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Follow up after each visit",
+        "Remind customers when a service is due"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "mitsubishi_receivables",
+      "title": "Receivables",
+      "description": "Chases overdue invoices and prepares month-start statements.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Remind customers of overdue invoices",
+        "Send monthly statements"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "mitsubishi_operations_watch",
+      "title": "Operations Watch",
+      "description": "A daily read-only health check of the company: stuck work, overdue inbox items, agents near budget and data gaps, summarised for the System Administrator.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Report jobs, part requests and purchase orders waiting too long",
+        "Report overdue inbox items and agents near their budget",
+        "Report missing data (no next-service date, no contact details)"
+      ],
+      "seat_type": "agent",
+      "pattern": "watch_and_alert",
+      "layer": "system"
+    },
+    {
+      "key": "mitsubishi_parts",
+      "title": "Parts",
+      "description": "Reserves parts for a job, drafts purchase orders when stock is short, and files supplier bills against their PO.",
+      "reports_to": "mitsubishi_owner",
+      "responsibilities": [
+        "Reserve requested parts from stock",
+        "Draft purchase orders up to LKR 50,000",
+        "Read and record supplier bills"
+      ],
+      "seat_type": "agent",
+      "pattern": "match_and_reconcile"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Build context for deploy/course.Dockerfile is the repository root: send only what it copies.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/agent/
+!backend/scripts/
+!docs/manual/
+backend/**/__pycache__/
+docs/manual/**/__pycache__/
+docs/manual/course/server/data/

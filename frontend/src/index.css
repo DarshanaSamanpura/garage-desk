@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design-system tokens — Garage Desk, the data-dense preset in dark
+ * (AGENT.md §8 → Frontend design; docs/prompts/design-systems/garage-desk.md).
+ * The shared components in src/components/ui/ read these via var(--ds-*);
+ * tailwind.config.js names them for the screens (bg-surface, text-muted, …).
+ */
+:root {
+  color-scheme: dark;
+
+  --ds-font-display: "IBM Plex Mono", ui-monospace, monospace;
+  --ds-font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* The tint on a form field the Screen Assistant filled, until the person
+   * changes it (lib/screen.ts FILLED_CLASS). A preset may set its own. */
+  --ds-fill: color-mix(in srgb, var(--ds-accent) 12%, var(--ds-surface));
+
+  --ds-bg: #0d1117;
+  --ds-surface: #161b22;
+  --ds-surface-2: #21262d;
+  --ds-border: #30363d;
+  --ds-border-strong: #484f58;
+  --ds-text: #e6edf3;
+  /* Lighter than the preset's #7D8590 so muted text holds 4.5:1 on surface-2. */
+  --ds-text-muted: #9ba4ae;
+  --ds-accent: #f97316;
+  --ds-accent-hover: #ea6c0a;
+  --ds-accent-dim: rgba(249, 115, 22, 0.16);
+  --ds-positive: #3fb950;
+  --ds-negative: #f85149;
+  --ds-neutral: #58a6ff;
+  --ds-error: #f85149;
+  --ds-success: #3fb950;
+
+  /* Agents are teal everywhere, system agents violet (the reviewed design). */
+  --ds-agent: #2dd4bf;
+  --ds-agent-dim: rgba(45, 212, 191, 0.14);
+  --ds-system: #b392f0;
+  --ds-system-dim: rgba(179, 146, 240, 0.16);
+
+  /* White fails contrast on the amber accent and the red (_base.md): dark text. */
+  --ds-accent-fg: #1a0f05;
+  --ds-error-fg: #1a0505;
+
+  --ds-radius: 4px;
+  --ds-radius-lg: 6px;
+  --ds-radius-xl: 8px;
+
+  --ds-duration: 100ms;
+  --ds-easing: ease-out;
+}
+
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--ds-font-body);
+  font-size: 14px;
+  color: var(--ds-text);
+  background: var(--ds-bg);
+}
+
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/*
+ * The organization chart's connector lines (pages/Org): a nested list drawn
+ * top-down, each box joined to its parent by an elbow. Pure CSS, no library.
+ */
+.org-tree ul {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding-top: 20px;
+}
+.org-tree li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 6px 0;
+}
+.org-tree li::before,
+.org-tree li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 20px;
+  border-top: 1px solid var(--ds-border-strong);
+}
+.org-tree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 1px solid var(--ds-border-strong);
+}
+.org-tree li:only-child::before,
+.org-tree li:only-child::after { display: none; }
+.org-tree li:only-child { padding-top: 0; }
+.org-tree li:first-child::before,
+.org-tree li:last-child::after { border: 0 none; }
+.org-tree li:last-child::before {
+  border-right: 1px solid var(--ds-border-strong);
+  border-radius: 0 var(--ds-radius) 0 0;
+}
+.org-tree li:first-child::after { border-radius: var(--ds-radius) 0 0 0; }
+.org-tree ul ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 20px;
+  border-left: 1px solid var(--ds-border-strong);
+}
+.org-tree > ul { padding-top: 0; }

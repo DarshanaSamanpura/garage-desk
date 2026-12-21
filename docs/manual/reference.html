@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#menu">Where to find it</a></li>
+      <li><a href="#who">Who may do what</a></li>
+      <li class="sub"><a href="#who-see">Who sees what</a></li>
+      <li><a href="#rules">Every rule</a></li>
+      <li class="sub"><a href="#r-always">Rules that always hold</a></li>
+      <li class="sub"><a href="#r-say">What Garage Desk says</a></li>
+      <li><a href="#faq">Common questions</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+      <li><a href="#limits">Every limit of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 6</p>
+<h1>Reference</h1>
+<p class="lede">Everything from the other parts that you will want to look up rather than read: where each screen is, who may do what, every rule and what Garage Desk says when it applies one, common questions, the words, and the pilot's limits.</p>
+<div class="meta"><span>Draft 2 · 16 October 2026</span><span>Garage Desk Phase 2</span><span>Checked against the practice copy</span></div>
+
+<section id="menu">
+<h2>Where to find it</h2>
+<p>The menu on the left lists only what your position may use, so yours will be shorter than this. The top bar has <strong>Acting as</strong> (your position), <strong>Inbox</strong> with the number of requests waiting for you, and <strong>Assistant</strong>: <em>This screen</em> helps with the page you are on, <em>My agents</em> talks to your agents.</p>
+<div class="tbl"><table>
+<thead><tr><th>Menu</th><th>Page</th><th>What it is for</th><th>Covered in</th></tr></thead>
+<tbody>
+<tr><td></td><td>Home</td><td>What is waiting on you, today's arrivals, the jobs, the money</td><td><a href="advisor.html#screen">The Service Advisor</a></td></tr>
+<tr><td rowspan="5">Workshop</td><td>Job board</td><td>Every unfinished job, by stage</td><td><a href="foreman.html#board">The Foreman</a></td></tr>
+<tr><td>Workshop tablet</td><td>The mechanic's screen: jobs in the workshop, big buttons</td><td><a href="mechanic.html#screen">The Mechanic</a></td></tr>
+<tr><td>Bookings</td><td>Cars booked in, by day</td><td><a href="advisor.html#s-book">The Service Advisor</a></td></tr>
+<tr><td>Labour list</td><td>The company's operations and standard hours, by code, and each garage's hourly rate</td><td><a href="ceo.html#sm-labour">The CEO: keeping the labour list</a></td></tr>
+<tr><td>Customers &amp; vehicles</td><td>Every customer by name, a page at a time; search narrows it by name, phone or plate; a car's history</td><td><a href="advisor.html#s-customer">The Service Advisor</a></td></tr>
+<tr><td>Messages</td><td>Emails and texts to and from customers</td><td><a href="advisor.html#s-extra">The Service Advisor</a></td></tr>
+<tr><td rowspan="4">Parts</td><td>Part requests</td><td>What the workshop asked the stores for; <span class="btn">Reserve from stock</span>, <span class="btn">Order it…</span></td><td><a href="storekeeper.html#story">The Storekeeper</a></td></tr>
+<tr><td>Stock</td><td>Parts on hand, reserved and free; reorder levels</td><td><a href="storekeeper.html#stock">The Storekeeper</a></td></tr>
+<tr><td>Purchase orders</td><td>Orders to suppliers: drafted, sent, received</td><td><a href="storekeeper.html#s-draft">The Storekeeper</a></td></tr>
+<tr><td>Suppliers</td><td>Who the garage buys from, and their email</td><td><a href="storekeeper.html#suppliers">The Storekeeper</a></td></tr>
+<tr><td rowspan="4">Money</td><td>Invoices &amp; receivables</td><td>Invoices, what is owed, what is overdue</td><td><a href="finance.html#in">The Finance Officer</a></td></tr>
+<tr><td>Cash-up</td><td>Closing a garage's day</td><td><a href="garage-manager.html#cashup">The Garage Manager</a></td></tr>
+<tr><td>Supplier bills</td><td>Bills to record and to pay</td><td><a href="finance.html#out">The Finance Officer</a></td></tr>
+<tr><td>Reports</td><td>The week's numbers; lists to export</td><td><a href="garage-manager.html#week">The Garage Manager</a></td></tr>
+<tr><td rowspan="5">Organisation</td><td>Org chart</td><td>Positions, who holds them, the agents beneath</td><td><a href="administration.html#post">Part 5</a></td></tr>
+<tr><td>My agents</td><td>The agents beneath you, and their pages</td><td><a href="administration.html#agents">Part 5</a></td></tr>
+<tr><td>How work moves</td><td>The process, as data: which events wake which agents</td><td>—</td></tr>
+<tr><td>Bottlenecks</td><td>Work waiting in each place, and the oldest</td><td><a href="ceo.html#agents">The CEO</a></td></tr>
+<tr><td>Spend</td><td>What each agent has used against its budget</td><td><a href="ceo.html#agents">The CEO</a></td></tr>
+<tr><td rowspan="3">Access</td><td>Groups</td><td>What each kind of staff may do and see</td><td><a href="administration.html#a-groups">Part 5</a></td></tr>
+<tr><td>People</td><td>People and positions, their groups and restrictions</td><td><a href="administration.html#a-seat">Part 5</a></td></tr>
+<tr><td>Invitations</td><td>Inviting staff, and where each invitation is</td><td><a href="administration.html#join">Part 5</a></td></tr>
+<tr><td>You</td><td>My access</td><td>What your position may do, and where</td><td><a href="foundations.html#see">Part 2</a></td></tr>
+<tr><td rowspan="2">Top bar</td><td>Inbox</td><td>Requests waiting for you to decide</td><td><a href="ceo.html#inbox">The CEO</a></td></tr>
+<tr><td>Assistant</td><td><em>This screen</em>: help with the screen you are on, and filling an estimate. <em>My agents</em>: talk to your agents, or keep your own notes</td><td><a href="foundations.html#ai">Part 1</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="who">
+<h2>Who may do what</h2>
+<p>For the positions on Nissan's starting chart. Garage positions act only in their own garage; the Service Manager, the Finance Officer and the CEO act across the company. A ✓ means the position's groups include the action; the screens then offer it. Read across a row to see who to ask.</p>
+<div class="tbl"><table class="matrix">
+<thead><tr><th>Action</th><th>Advisor</th><th>Mechanic</th><th>Foreman</th><th>Store&shy;keeper</th><th>Garage Manager</th><th>Service Manager</th><th>Finance Officer</th><th>CEO, Sys&shy;tem Admin</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="9">Customers and cars</td></tr>
+<tr><td>Book a car in, add customers and vehicles</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Check a car in, write the job card</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Email the customer; "your car is ready"</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr class="grp"><td colspan="9">Estimates</td></tr>
+<tr><td>Price work; discount up to 10%</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Discount over 10%</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Record the customer's yes or no</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Report extra work found</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr class="grp"><td colspan="9">The workshop</td></tr>
+<tr><td>Assign a mechanic; move a promise</td><td>✓</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Clock on and off; record work</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>Ask the stores for parts</td><td>✓</td><td>✓</td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+<tr class="grp"><td colspan="9">Parts</td></tr>
+<tr><td>Reserve stock for a job</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td></td><td>✓</td></tr>
+<tr><td>Draft, send and receive purchase orders</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td></td><td>✓</td></tr>
+<tr><td>Enter a supplier's bill</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td><td>✓</td></tr>
+<tr class="grp"><td colspan="9">Money</td></tr>
+<tr><td>Issue the invoice; take a payment</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>Send a statement</td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Send an overdue reminder</td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>Close the day's cash-up</td><td></td><td></td><td></td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>Pay a supplier</td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td></tr>
+<tr><td>Credit note, refund, write-off</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+<tr><td>The week's report</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr class="grp"><td colspan="9">People and agents</td></tr>
+<tr><td>Add positions; appoint (beneath own seat)</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Groups, restrictions, invitations</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+<tr><td>Stop, resume and watch the agents beneath them; set what they remember; see and withdraw what people corrected</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Let an agent act without asking, always or under a rule</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+<tr><td>Stop every agent in the company</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+<tr><td>A personal assistant of their own, which they may stop, watch, correct and tell what to remember</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Ask the Screen Assistant about the screen they are on</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Let it fill <em>Add an estimate</em> and <em>Price it</em></td><td>✓</td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td><td>✓</td></tr>
+</tbody></table></div>
+<p class="small">Appointing lists everyone who has joined, with the positions they hold, never their groups. A position added beneath a garage position starts limited to that garage. Vendor Support may read everything in the company and change nothing. The <em>Receptionist — Colombo</em> position set up in <a href="administration.html#post">Part 5</a> is an example, not part of the starting chart.</p>
+
+<h3 id="who-see">Who sees what</h3>
+<div class="tbl"><table>
+<thead><tr><th>Position</th><th>Records</th><th>Hidden from them</th></tr></thead>
+<tbody>
+<tr><td>Advisor</td><td>Own garage</td><td>What parts cost the garage; suppliers' terms</td></tr>
+<tr><td>Mechanic, Foreman</td><td>Own garage: jobs, the work to do, stock</td><td>Customers' details; every price and amount on estimates; parts' cost and selling prices; invoices and payments</td></tr>
+<tr><td>Storekeeper</td><td>Own garage: stock, orders, suppliers, the jobs they supply</td><td>Customers' details</td></tr>
+<tr><td>Garage Manager</td><td>Own garage, including its cash-up</td><td>—</td></tr>
+<tr><td>Service Manager</td><td>The whole company's service work</td><td>—</td></tr>
+<tr><td>Finance Officer, CEO, System Administrator</td><td>The whole company</td><td>—</td></tr>
+<tr><td>Vendor Support</td><td>The whole company, read only</td><td>—</td></tr>
+</tbody></table></div>
+<p>Nobody at one company ever sees anything of another's. Your own <strong>My access</strong> page lists exactly what your position may do and where.</p>
+</section>
+
+<section id="rules">
+<h2>Every rule</h2>
+
+<h3 id="r-always">Rules that always hold</h3>
+<div class="tbl"><table>
+<thead><tr><th>Area</th><th>Rule</th><th>More in</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">Everywhere</td><td>Every time and date is Colombo time, whatever the computer's clock says. A garage's "day" is a Colombo day.</td><td><a href="foundations.html#day">Part 2</a></td></tr>
+<tr><td>Every action, by a person or an agent, is recorded in the audit trail and kept for seven years.</td><td><a href="foundations.html#record">Part 2</a></td></tr>
+<tr><td>Permanent records (issued invoices, payments, credit notes, refunds, write-offs, recorded supplier bills, supplier payments, closed cash-ups) are never edited. A mistake is corrected with a new record. Garage Desk warns before each one.</td><td><a href="foundations.html#record">Part 2</a></td></tr>
+<tr><td rowspan="3">Estimates</td><td>An advisor may discount up to 10%. More is the garage manager's (or Service Manager's, or CEO's) decision.</td><td><a href="garage-manager.html#discount">The Garage Manager</a></td></tr>
+<tr><td>The customer can only agree to priced work. Extra work cannot be recorded until the customer has said yes.</td><td><a href="advisor.html#s-extra">The Service Advisor</a></td></tr>
+<tr><td>A "yes" by text counts only once Garage Desk has read the reply as a clear yes; otherwise a person records the answer.</td><td><a href="advisor.html#s-extra">The Service Advisor</a></td></tr>
+<tr><td rowspan="3">Jobs</td><td>Work is recorded only while the job is in the workshop. One mechanic is on the clock on one job at a time.</td><td><a href="mechanic.html#s-clock">The Mechanic</a></td></tr>
+<tr><td>Parts come from the job's own garage.</td><td><a href="mechanic.html#s-parts">The Mechanic</a></td></tr>
+<tr><td>A job is closed only after it is invoiced and the invoice is settled.</td><td><a href="advisor.html#s-close">The Service Advisor</a></td></tr>
+<tr><td rowspan="5">Invoices and payments</td><td>One job, one invoice, built from the approved estimates.</td><td><a href="advisor.html#s-invoice">The Service Advisor</a></td></tr>
+<tr><td>An invoice is due 14 days after it is issued; after that it is overdue.</td><td><a href="finance.html#r-list">The Finance Officer</a></td></tr>
+<tr><td>A payment is never more than is still owed.</td><td><a href="advisor.html#s-pay">The Service Advisor</a></td></tr>
+<tr><td>An overdue reminder goes at most once a day per invoice; a statement at most once a month per customer, and never to a customer who owes nothing.</td><td><a href="finance.html#r-chase">The Finance Officer</a></td></tr>
+<tr><td>A credit note lowers an invoice by at most what can still be credited; a refund gives back only what was overpaid; a write-off gives up all that is still owed. Each needs a reason.</td><td><a href="ceo.html#back">The CEO</a></td></tr>
+<tr><td rowspan="3">Cash-up</td><td>One cash-up per garage per day, closed only once the day has started, and final once closed.</td><td><a href="garage-manager.html#c-how">The Garage Manager</a></td></tr>
+<tr><td>Expected cash is cash payments less cash refunds. A difference needs a written reason.</td><td><a href="garage-manager.html#c-diff">The Garage Manager</a></td></tr>
+<tr><td>After a garage's day is closed, no more payments or refunds are taken there until tomorrow.</td><td><a href="garage-manager.html#c-how">The Garage Manager</a></td></tr>
+<tr><td rowspan="4">Parts</td><td>Only free stock (on hand less reserved) can be reserved.</td><td><a href="storekeeper.html#s-reserve">The Storekeeper</a></td></tr>
+<tr><td>A purchase order is sent only to a supplier with an email address, once, and is received whole. An order made with <span class="btn">Order it…</span> reserves the part for its job on receipt.</td><td><a href="storekeeper.html#s-send">The Storekeeper</a></td></tr>
+<tr><td>A supplier bill is recorded against an order that has been sent. Its lines must add up to its total, the total may be at most 1% above the order, and a bill number is used once per supplier.</td><td><a href="storekeeper.html#bills">The Storekeeper</a></td></tr>
+<tr><td>A supplier is never paid more than the bill still owes.</td><td><a href="finance.html#out">The Finance Officer</a></td></tr>
+<tr><td rowspan="4">People</td><td>Staff join only by invitation (valid a week) and after confirming their email (the link works once, for 24 hours).</td><td><a href="administration.html#join">Part 5</a></td></tr>
+<tr><td>What a person may do comes from the position they act in, never from them personally.</td><td><a href="foundations.html#positions">Part 2</a></td></tr>
+<tr><td>A position changes the chart only beneath itself; the CEO, the whole company.</td><td><a href="administration.html#who">Part 5</a></td></tr>
+<tr><td>A position cannot be retired while someone holds it or anything sits beneath it.</td><td><a href="administration.html#change">Part 5</a></td></tr>
+<tr><td rowspan="9">Agents</td><td>An agent does only what it has been given, never more than its supervisor may do, within its limits.</td><td><a href="administration.html#g-page">Part 5</a></td></tr>
+<tr><td>A person always decides refunds, credit notes, write-offs, supplier payments and sending a purchase order, and every customer message except the "your car is ready" email and reminders under the reminder rule.</td><td><a href="ceo.html#agents">The CEO</a></td></tr>
+<tr><td>The reminder rule: Receivables sends a payment reminder without asking when the invoice is more than 14 days overdue and no reminder went in the last 7 days. Only the CEO and System Administrator set rules; a rule never lifts a limit, and nothing that can't be undone, and no purchase order, ever goes without asking.</td><td><a href="ceo.html#rule">The CEO</a></td></tr>
+<tr><td>What a person changes in an agent's proposal before approving it is kept, and taught to the agent unless they untick "Teach the agent this". Purchase orders, reminders and statements are never taught.</td><td><a href="ceo.html#i-teach">The CEO</a></td></tr>
+<tr><td>A stopped agent does nothing until resumed. Garage Desk stops an agent itself after three minutes of more than 60 events a minute within an hour.</td><td><a href="ceo.html#stop">The CEO</a></td></tr>
+<tr><td>Garage Desk measures the AI each agent uses (tokens) and does not stop it at a cap, unless the CEO chooses that for an agent.</td><td><a href="ceo.html#activity">The CEO</a></td></tr>
+<tr><td>An agent never takes a payment and never starts extra work without the customer's yes. The Parts agent's orders go up to LKR 50,000; above that the storekeeper decides.</td><td><a href="full-story.html">Part 4</a></td></tr>
+<tr><td>A request not decided in 24 hours moves one seat up the chart. At the CEO it stays, marked overdue.</td><td><a href="ceo.html#i-up">The CEO</a></td></tr>
+<tr><td>Budgets: 200 calls a day for each agent on the starting chart (Operations Watch 50), with a warning at 80%; at the cap the agent stops and asks. Schedules run in Colombo time, at most 25 per agent, no more often than every 15 minutes.</td><td><a href="administration.html#g-new">Part 5</a></td></tr>
+</tbody></table></div>
+
+<h3 id="r-say">What Garage Desk says</h3>
+<p>When Garage Desk refuses, it says why, in the words below. Amounts and names in a message are the case's own.</p>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Agents (<a href="ceo.html#cant">The CEO: when an agent cannot act</a>)</td></tr>
+<tr><td>Set a rule on sending purchase orders</td><td class="say">purchase_order:send always asks a person — it is declared as never pre-authorized</td><td>Nothing: a person always sends orders.</td></tr>
+<tr><td>(an agent) send to a customer or a supplier, or anything irreversible</td><td class="say">… is external and not pre-authorized: a person confirms it before it runs</td><td>Its supervisor decides in the inbox.</td></tr>
+<tr><td>(an agent) work past its budget</td><td class="say">the daily budget for calls is spent (200 of 200) — no new work until it is raised</td><td>Raise the budget, or wait for tomorrow.</td></tr>
+<tr><td>Chat with an agent that cannot run</td><td class="say">This agent cannot act right now: …</td><td>Tell the System Administrator.</td></tr>
+<tr><td>Chat when the answer takes too long</td><td class="say">Sorry — that's taking longer than expected. Please try again.</td><td>Ask again.</td></tr>
+<tr class="grp"><td colspan="3">Estimates and jobs (<a href="advisor.html#rules">Advisor</a>, <a href="mechanic.html#rules">Mechanic</a>, <a href="foreman.html#rules">Foreman</a>)</td></tr>
+<tr><td>Give a discount above 10% as an advisor</td><td class="say">Not permitted: this needs estimate:apply_large_discount.</td><td>Ask the garage manager to apply it.</td></tr>
+<tr><td>Record the customer's answer on unpriced work</td><td class="say">price the estimate before the customer decides on it</td><td>Price it first.</td></tr>
+<tr><td>Record work under extra work not yet approved</td><td class="say">the customer has not approved this extra work yet — it cannot start until they do</td><td>Get the customer's yes first.</td></tr>
+<tr><td>Record work on a job not in the workshop</td><td class="say">job is open — work is recorded while it is in progress</td><td>Assign a mechanic first.</td></tr>
+<tr><td>Record work or ask for parts after the job is ready</td><td class="say">job is completed — work is recorded while it is in progress</td><td>Tell the advisor what is missing.</td></tr>
+<tr><td>Add an estimate to a closed job</td><td class="say">job is closed — estimates are for open work</td><td>Open a new job.</td></tr>
+<tr><td>Clock on to a second job</td><td class="say">you are clocked on to CAD-3390 — clock off first</td><td>Clock off the first job.</td></tr>
+<tr><td>Clock off a job you are not on</td><td class="say">you are not clocked on to this job</td><td>Nothing: your time is not running.</td></tr>
+<tr><td>Ask for a part from another garage's stock</td><td class="say">the part must come from the job's own garage</td><td>Ask your storekeeper to order it.</td></tr>
+<tr><td>Assign with no name</td><td class="say">name the mechanic</td><td>Type the mechanic's name.</td></tr>
+<tr><td>Assign, or move the promise of, a job that is ready or closed</td><td class="say">job is completed — this needs it open or in_progress</td><td>Speak to the advisor.</td></tr>
+<tr><td>Give a promise that is not a date and time</td><td class="say">give the time as ISO 8601, e.g. 2026-10-11T17:00</td><td>Use the date and time picker.</td></tr>
+<tr class="grp"><td colspan="3">Invoices and payments (<a href="advisor.html#rules">Advisor</a>, <a href="finance.html#rules">Finance</a>, <a href="ceo.html#rules">CEO</a>)</td></tr>
+<tr><td>Issue a second invoice for a job</td><td class="say">this job is already invoiced</td><td>One job, one invoice.</td></tr>
+<tr><td>Take more than is owed</td><td class="say">that is more than the LKR … still owed</td><td>Check the amount.</td></tr>
+<tr><td>Close a job with no invoice</td><td class="say">invoice the job before closing it</td><td>Issue the invoice, then take the payment.</td></tr>
+<tr><td>Close a job before it is paid</td><td class="say">the invoice is not settled yet — take the payment first</td><td>Take the payment.</td></tr>
+<tr><td>Remind about an invoice not overdue, or paid</td><td class="say">only an overdue invoice with something still owed gets a reminder</td><td>Wait until it is overdue.</td></tr>
+<tr><td>Send the same reminder twice in a day, or a second statement in a month</td><td class="say">this message was already sent for this case — not sending it twice</td><td>Phone the customer instead.</td></tr>
+<tr><td>Send a statement to a customer who owes nothing</td><td class="say">this customer owes nothing — no statement to send</td><td>Nothing to chase.</td></tr>
+<tr><td>Credit more than can still be credited</td><td class="say">only LKR 8000.00 of this invoice can still be credited</td><td>Credit at most that.</td></tr>
+<tr><td>Refund more than was overpaid</td><td class="say">only LKR 1500.00 has been overpaid on this invoice</td><td>Credit first if the customer was overcharged.</td></tr>
+<tr><td>Write off an invoice with nothing owed</td><td class="say">nothing is owed on this invoice</td><td>Nothing to write off.</td></tr>
+<tr><td>Correct money without a reason</td><td class="say">give the reason</td><td>Write why: it stays on the invoice.</td></tr>
+<tr class="grp"><td colspan="3">Cash-up (<a href="garage-manager.html#rules">Garage Manager</a>)</td></tr>
+<tr><td>Close a day whose cash differs, with no reason</td><td class="say">the cash is -500.00 against what was taken — give a reason</td><td>Write what you know, then close.</td></tr>
+<tr><td>Close a day twice</td><td class="say">colombo is already closed for 2026-10-12</td><td>Nothing: it is final.</td></tr>
+<tr><td>Close a day still to come</td><td class="say">2026-10-13 is still to come — close a day once the garage has shut</td><td>Wait until the day is over.</td></tr>
+<tr><td>Take a payment or refund after the day is closed</td><td class="say">today's cash-up for colombo is already closed — no more payments or refunds there until tomorrow</td><td>Take it tomorrow.</td></tr>
+<tr class="grp"><td colspan="3">Parts and suppliers (<a href="storekeeper.html#rules">Storekeeper</a>, <a href="finance.html#rules">Finance</a>)</td></tr>
+<tr><td>Reserve more than is free</td><td class="say">not enough free stock — draft a purchase order for it</td><td><span class="btn">Order it…</span>, receive it.</td></tr>
+<tr><td>Send an order to a supplier with no email</td><td class="say">this supplier has no email address — add one before sending</td><td>Add the email under Suppliers.</td></tr>
+<tr><td>Send an order twice</td><td class="say">purchase order is sent — only a draft can be sent</td><td>Nothing: it has gone.</td></tr>
+<tr><td>Receive an order not yet sent</td><td class="say">purchase order is draft — only a sent order is received</td><td>Send it first.</td></tr>
+<tr><td>Draft an order with no lines, or a quantity of zero</td><td class="say">a purchase order needs at least one line</td><td>Add a part with a quantity.</td></tr>
+<tr><td>Pay a supplier more than the bill owes</td><td class="say">that is more than the LKR 0.00 outstanding</td><td>Check <strong>Still to pay</strong>.</td></tr>
+<tr class="grp"><td colspan="3">The inbox (<a href="ceo.html#rules">CEO</a>)</td></tr>
+<tr><td>Approve a request the agent has since changed</td><td class="say">the proposal is now version 2 — review it before deciding</td><td>Read the new version, then decide.</td></tr>
+<tr><td>Decide a request already decided</td><td class="say">this item is already approved</td><td>Nothing: someone decided it.</td></tr>
+<tr class="grp"><td colspan="3">People and the chart (<a href="administration.html#rules">Part 5</a>)</td></tr>
+<tr><td>Add a position outside your part of the chart</td><td class="say">cannot create this position: it would be placed outside your part of the chart</td><td>Ask the manager it would sit beneath, or the CEO.</td></tr>
+<tr><td>Appoint to a position not beneath you</td><td class="say">cannot appoint to this position: the position is not beneath your seat</td><td>Ask whoever holds a position above it, or the CEO.</td></tr>
+</tbody></table></div>
+<div class="note"><b>"Not permitted"</b>A refusal that starts "Not permitted: this needs …" means your position does not include that action; the end of the message is the action's technical name. Ask whoever holds it (see <a href="#who">Who may do what</a>).</div>
+</section>
+
+<section id="faq">
+<h2>Common questions</h2>
+<dl class="faq">
+  <dt>A colleague has a button I don't.</dt>
+  <dd>What you may do comes from your position, not from you. Compare your <strong>My access</strong> pages. If your position should have it, ask your garage manager or the System Administrator; it is changed for the whole position. <a href="foundations.html#positions">Part 2</a></dd>
+
+  <dt>I hold two positions. Which one am I using?</dt>
+  <dd>The one after <strong>Acting as</strong> in the top bar. Garage Desk asks which one when you sign in, and everything you see follows it.</dd>
+
+  <dt>I forgot my password.</dt>
+  <dd>The pilot has no password reset. Ask whoever runs your Garage Desk.</dd>
+
+  <dt>My confirmation link has expired, or I lost the email.</dt>
+  <dd>Sign in and tap <span class="btn">Email me a link</span> again. A link works once, for 24 hours. <a href="administration.html#join">Part 5</a></dd>
+
+  <dt>I've joined, but I can't do anything.</dt>
+  <dd>Joining gives no access. Someone has to appoint you to a position; until then the home page says "You have joined, but hold no position yet". <a href="administration.html#join">Part 5</a></dd>
+
+  <dt>The times look wrong.</dt>
+  <dd>Garage Desk shows every time in Colombo time, whatever your computer is set to. That keeps everyone's "today" the same day.</dd>
+
+  <dt>I issued an invoice with a mistake in it.</dt>
+  <dd>An issued invoice can never be changed. The CEO corrects it with a credit note, with the reason; if the customer has already paid, the CEO then refunds the difference. <a href="ceo.html#back">The CEO</a></dd>
+
+  <dt>The customer wants more than 10% off.</dt>
+  <dd>Ask the garage manager, who may give any discount. <a href="garage-manager.html#discount">The Garage Manager</a></dd>
+
+  <dt>The customer arrived to pay after the till was closed.</dt>
+  <dd>Once the day's cash-up is closed, Garage Desk takes no more payments at that garage until tomorrow. Take the payment the next day. <a href="garage-manager.html#c-how">The Garage Manager</a></dd>
+
+  <dt>The cash in the drawer doesn't match.</dt>
+  <dd>Count again. If it still differs, write what you know as the reason, and close the day: the difference stays on record with the reason. <a href="garage-manager.html#c-diff">The Garage Manager</a></dd>
+
+  <dt>The part the mechanic needs isn't in stock.</dt>
+  <dd>On <strong>Part requests</strong>, <span class="btn">Order it…</span>. When the order arrives and is received, the part is reserved for the job by itself. <a href="storekeeper.html#s-draft">The Storekeeper</a></dd>
+
+  <dt>Half a delivery arrived.</dt>
+  <dd>Don't receive the order: receiving takes the whole order into stock. Wait until it is complete, and tell the supplier. <a href="storekeeper.html#s-receive">The Storekeeper</a></dd>
+
+  <dt>Why can't the mechanic see the customer's phone number, or the prices?</dt>
+  <dd>On purpose: a mechanic's position hides customers' details and every amount. The advisor deals with the customer and the money. <a href="mechanic.html#hidden">The Mechanic</a></dd>
+
+  <dt>I can't find a customer my colleague in Jaffna can.</dt>
+  <dd>Garage staff see only their own garage's customers, cars and jobs. To you, another garage's customer does not exist.</dd>
+
+  <dt>I sent the customer a text but they never got it.</dt>
+  <dd>The pilot sends no real texts. A text is stored and marked as a stub; emails do go out. Phone the customer. <a href="advisor.html#limits">The Service Advisor</a></dd>
+
+  <dt>A request appeared in my inbox. Why me?</dt>
+  <dd>An agent reporting to your position wants to do something it may not do alone; or the seat it reports to is vacant; or the request waited 24 hours there and moved up to you. <a href="ceo.html#i-up">The CEO</a></dd>
+
+  <dt>Someone new starts on Monday.</dt>
+  <dd>Invite their email (an administrator), have them register and confirm it, then appoint them to their position. <a href="administration.html#join">Part 5</a></dd>
+
+  <dt>Someone has left.</dt>
+  <dd>On the chart, select their position and tap <span class="btn">End</span> beside their name. Their work stays on record; they keep their sign-in but can do almost nothing. <a href="administration.html#change">Part 5</a></dd>
+
+  <dt>Can I delete a mistake?</dt>
+  <dd>Permanent records (invoices, payments, bills, cash-ups) are never deleted or edited; they are corrected with a new record, and every correction is in the audit trail. <a href="foundations.html#record">Part 2</a></dd>
+</dl>
+</section>
+
+<section id="glossary">
+<h2>Glossary</h2>
+<p>Every term used in this manual, with the part that explains it.</p>
+<dl class="words">
+  <dt>Action</dt><dd>One thing Garage Desk lets you do, such as issuing an invoice (<span class="mono">invoice:issue</span>). Technical documents call it a capability. <a href="foundations.html#groups">Part 2</a></dd>
+  <dt>Administrator</dt><dd>A position in the <em>tenant_admins</em> group: the CEO and the System Administrator. They manage invitations, groups and restrictions. <a href="administration.html#who">Part 5</a></dd>
+  <dt>Agent</dt><dd>An AI worker holding a position on the chart, beneath a person who supervises it. It does only what it has been given; anything it may not do alone goes to its supervisor's inbox. <a href="ceo.html#inbox">The CEO</a></dd>
+  <dt>Appoint / end</dt><dd>Put a person in a position / take them out of it. <a href="administration.html#join">Part 5</a></dd>
+  <dt>Approve, correct, reject, take over</dt><dd>The four ways to answer an agent's request in the inbox. <a href="ceo.html#i-other">The CEO</a></dd>
+  <dt>Assign</dt><dd>Give a checked-in job to a mechanic; it moves to <em>In the workshop</em>. <a href="foreman.html#s-assign">The Foreman</a></dd>
+  <dt>Audit trail</dt><dd>Garage Desk's record of every action by everyone, people and agents, kept seven years. <a href="foundations.html#record">Part 2</a></dd>
+  <dt>Booking</dt><dd>A day and time reserved for a car, with what the customer wants done. <a href="advisor.html#s-book">The Service Advisor</a></dd>
+  <dt>Bottleneck</dt><dd>A place where work waits; the Bottlenecks page shows where, and the oldest. <a href="ceo.html#agents">The CEO</a></dd>
+  <dt>Budget</dt><dd>How many calls an agent may make per day, week or month. Near it, its supervisor is warned; at it, the agent stops and asks. <a href="administration.html#g-new">Part 5</a></dd>
+  <dt>Cash-up</dt><dd>Closing a garage's day: takings by method, the cash counted, and any difference with its reason. Final once closed. <a href="garage-manager.html#cashup">The Garage Manager</a></dd>
+  <dt>Check-in</dt><dd>Receiving the car and opening its job. <a href="advisor.html#s-checkin">The Service Advisor</a></dd>
+  <dt>Clock on / off</dt><dd>Start and stop your timer on a job. One job at a time. <a href="mechanic.html#s-clock">The Mechanic</a></dd>
+  <dt>Colombo time</dt><dd>The time every screen shows, wherever you are. <a href="foundations.html#day">Part 2</a></dd>
+  <dt>Company</dt><dd>A business using Garage Desk, such as Nissan or Mitsubishi, sealed off from every other. Technical documents call it a tenant. <a href="foundations.html#companies">Part 2</a></dd>
+  <dt>Complaint</dt><dd>What the customer says is wrong, in their words ("squeal when braking"). Not a complaint about the garage. <a href="advisor.html#s-card">The Service Advisor</a></dd>
+  <dt>Confirm (an email)</dt><dd>Prove an address is yours by opening the link Garage Desk emails and tapping <span class="btn">Confirm my email</span>. <a href="administration.html#join">Part 5</a></dd>
+  <dt>Cost price / selling price</dt><dd>What a part costs the garage, and what the customer pays. <a href="foundations.html#earns">Part 1</a></dd>
+  <dt>Credit note</dt><dd>A correction lowering what an invoice charges, with the reason. <a href="ceo.html#b-credit">The CEO</a></dd>
+  <dt>Difference</dt><dd>Cash counted less cash expected (cash payments less cash refunds). <a href="garage-manager.html#c-diff">The Garage Manager</a></dd>
+  <dt>Estimate</dt><dd>A piece of work with a price, for the customer to agree to. <em>As booked</em> is the work the car came in for; <em>extra work found</em> is anything found on the way. <a href="advisor.html#s-estimate">The Service Advisor</a></dd>
+  <dt>Extra work</dt><dd>Work found during a job that the customer has not yet agreed to. It becomes a second (supplementary) estimate. <a href="mechanic.html#s-extra">The Mechanic</a></dd>
+  <dt>External</dt><dd>An action that reaches someone outside the company, such as an email to a customer or an order to a supplier. <a href="foundations.html#risk">Part 2</a></dd>
+  <dt>Foreman</dt><dd>The senior mechanic who assigns jobs and checks the work. <a href="foreman.html">The Foreman</a></dd>
+  <dt>Free</dt><dd>Parts on hand less parts reserved: what can still be promised. <a href="storekeeper.html#stock">The Storekeeper</a></dd>
+  <dt>Garage</dt><dd>One workshop of a company, with its own customers, jobs, stock and cash. Nissan has Colombo and Jaffna. <a href="foundations.html#companies">Part 2</a></dd>
+  <dt>Grant / revoke</dt><dd>Add an action to a group / take it away. <a href="administration.html#p-group">Part 5</a></dd>
+  <dt>Group</dt><dd>A named set of actions a kind of staff may take and fields it may not see. Positions hold groups. <a href="foundations.html#groups">Part 2</a></dd>
+  <dt>Hand-off</dt><dd>The moment a job passes from one person to the next, and how the next one learns it is their turn. <a href="full-story.html">Part 4</a></dd>
+  <dt>Hidden field</dt><dd>A piece of information a group may not see, such as a part's cost price. <a href="foundations.html#see">Part 2</a></dd>
+  <dt>Inbox</dt><dd>Requests waiting for you to decide, mostly from the agents you supervise. <a href="ceo.html#inbox">The CEO</a></dd>
+  <dt>Invitation</dt><dd>Permission for one email address to join the company, valid for a week. <a href="administration.html#join">Part 5</a></dd>
+  <dt>Invoice</dt><dd>The bill, built from the approved estimates. Permanent once issued. <a href="advisor.html#s-invoice">The Service Advisor</a></dd>
+  <dt>Irreversible</dt><dd>An action that cannot be undone, such as a refund or a supplier payment. A person always decides it. <a href="foundations.html#risk">Part 2</a></dd>
+  <dt>Job</dt><dd>Everything done to one car on one visit, from check-in to collection. <a href="advisor.html#life">The Service Advisor</a></dd>
+  <dt>Job board</dt><dd>Every unfinished job in the garage, by stage. <a href="foreman.html#board">The Foreman</a></dd>
+  <dt>Job card</dt><dd>The workshop's written instructions for a job. <a href="advisor.html#s-card">The Service Advisor</a></dd>
+  <dt>Join</dt><dd>Become part of a company after confirming an invited email. Joining gives no access by itself. <a href="administration.html#join">Part 5</a></dd>
+  <dt>Labour</dt><dd>Mechanics' time, sold at a usual time per job and an hourly rate. In Garage Desk the usual times are the <strong>Labour list</strong>, and each garage has its rate. <a href="foundations.html#earns">Part 1</a></dd>
+  <dt>Large discount</dt><dd>More than 10% off an estimate: garage managers and above only. <a href="garage-manager.html#discount">The Garage Manager</a></dd>
+  <dt>Late</dt><dd>Past its promise and not yet ready. <a href="foreman.html#s-late">The Foreman</a></dd>
+  <dt>Limit</dt><dd>A condition on what an agent may do, such as "orders up to LKR 50,000", written in words and as a rule. <a href="administration.html#g-page">Part 5</a></dd>
+  <dt>LKR</dt><dd>Sri Lankan rupees. Every amount in Garage Desk is in rupees.</dd>
+  <dt>Margin</dt><dd>Selling price less cost price. <a href="foundations.html#earns">Part 1</a></dd>
+  <dt>Member (of a group)</dt><dd>A position that holds the group. <a href="administration.html#p-member">Part 5</a></dd>
+  <dt>On hand</dt><dd>How many are physically on the shelf. <a href="storekeeper.html#stock">The Storekeeper</a></dd>
+  <dt>On order</dt><dd>A part request whose part has been ordered with <span class="btn">Order it…</span>; it is reserved for the job when the order is received. <a href="storekeeper.html#s-draft">The Storekeeper</a></dd>
+  <dt>Overdue</dt><dd>An invoice still owed after its due date: 14 days after it was issued, unless finance changed the date. <a href="finance.html#r-list">The Finance Officer</a></dd>
+  <dt>Payables</dt><dd>Money the company owes suppliers: recorded bills not yet paid. <a href="finance.html#out">The Finance Officer</a></dd>
+  <dt>Permanent record</dt><dd>A record that can never be changed once saved, such as an issued invoice or a payment. Mistakes are corrected with a new record. <a href="foundations.html#record">Part 2</a></dd>
+  <dt>Personal assistant</dt><dd>An agent beneath your own position, doing work you give it. <a href="administration.html#g-new">Part 5</a></dd>
+  <dt>Position</dt><dd>A job on the chart, such as <em>Service Advisor — Colombo</em>. You sign in as yourself and act as your position. Also called a seat. <a href="foundations.html#positions">Part 2</a></dd>
+  <dt>Pre-authorize</dt><dd>Let an agent do one kind of thing without asking first: always, or under a rule. <a href="ceo.html#agents">The CEO</a></dd>
+  <dt>Rule</dt><dd>A condition under which an agent goes ahead without asking, with the sentence people read. <a href="ceo.html#rule">The CEO</a></dd>
+  <dt>Dry run</dt><dd>Garage Desk checking whether an agent would be allowed something, without doing it; shown as "Why this is asking you". <a href="ceo.html#i-why">The CEO</a></dd>
+  <dt>Correction, lesson</dt><dd>What a person changed in an agent's proposal before approving it; taught, it is a lesson the agent reads every run. <a href="ceo.html#i-teach">The CEO</a></dd>
+  <dt>Stopped</dt><dd>An agent stopped by a person or by Garage Desk: nothing wakes it until it is resumed. <a href="ceo.html#stop">The CEO</a></dd>
+  <dt>Missing (gap report)</dt><dd>An agent's report, once, that something it needs does not exist, to whoever looks after it. <a href="ceo.html#told">The CEO</a></dd>
+  <dt>Open loops</dt><dd>What an agent is waiting on: its open requests, replies and schedules, which it reads every run so it does not ask twice. <a href="ceo.html#told">The CEO</a></dd>
+  <dt>Promise</dt><dd>The time the customer was told the car would be ready. <a href="advisor.html#s-card">The Service Advisor</a></dd>
+  <dt>Purchase order (PO)</dt><dd>An order to a supplier: parts, quantities, cost. Draft, then sent, then received. <a href="storekeeper.html#s-draft">The Storekeeper</a></dd>
+  <dt>Receivables</dt><dd>Money customers owe the company: every invoice not yet settled. <a href="finance.html#in">The Finance Officer</a></dd>
+  <dt>Receive</dt><dd>Take a delivered order into stock. <a href="storekeeper.html#s-receive">The Storekeeper</a></dd>
+  <dt>Refund</dt><dd>Money given back to a customer: only what they overpaid. <a href="ceo.html#b-refund">The CEO</a></dd>
+  <dt>Reminder</dt><dd>An email to the customer about one overdue invoice. At most once a day. <a href="finance.html#r-chase">The Finance Officer</a></dd>
+  <dt>Reorder level</dt><dd>When free stock falls to this, order more. <a href="storekeeper.html#stock">The Storekeeper</a></dd>
+  <dt>Request (inbox item)</dt><dd>What an agent wants to do, or asks, held for a person to decide. <a href="ceo.html#inbox">The CEO</a></dd>
+  <dt>Reserve / reserved</dt><dd>Set a part aside for one job, so nobody else takes it; it stays on hand but is no longer free. <a href="storekeeper.html#s-reserve">The Storekeeper</a></dd>
+  <dt>Restriction</dt><dd>A limit on one kind of record: columns hidden, or only rows matching one condition, such as <span class="mono">garage is colombo</span>. <a href="administration.html#p-garage">Part 5</a></dd>
+  <dt>Retire</dt><dd>Take a position or an agent off the chart for good. Its history stays. <a href="administration.html#change">Part 5</a></dd>
+  <dt>Schedule</dt><dd>When an agent works on its own, such as every weekday at 08:30. <a href="administration.html#g-new">Part 5</a></dd>
+  <dt>Settled</dt><dd>An invoice with nothing more owed: paid, credited or written off. <a href="finance.html#in">The Finance Officer</a></dd>
+  <dt>Statement</dt><dd>An email listing everything a customer owes. At most once a month. <a href="finance.html#r-statement">The Finance Officer</a></dd>
+  <dt>Supplier bill</dt><dd>What a supplier charges for an order. Recorded against the order, then paid by finance. <a href="storekeeper.html#bills">The Storekeeper</a></dd>
+  <dt>System agent</dt><dd>An agent that looks after the system, such as Operations Watch, rather than the garages' business. <a href="administration.html#agents">Part 5</a></dd>
+  <dt>Takings</dt><dd>The day's payments, by method: cash, card, bank. <a href="garage-manager.html#c-how">The Garage Manager</a></dd>
+  <dt>Terms</dt><dd>When a supplier expects to be paid, such as 30 days. <a href="storekeeper.html#suppliers">The Storekeeper</a></dd>
+  <dt>Under</dt><dd>Which agreed estimate a line of recorded work belongs to. <a href="mechanic.html#s-work">The Mechanic</a></dd>
+  <dt>Vacant</dt><dd>A position nobody holds. Its requests go to the nearest holder above it. <a href="foundations.html#chart">Part 2</a></dd>
+  <dt>Version</dt><dd>One form of a request. A correction makes a new version; only the version you saw is approved. <a href="ceo.html#i-other">The CEO</a></dd>
+  <dt>Walk-in</dt><dd>A customer who arrives without a booking. <a href="full-story.html">Part 4</a></dd>
+  <dt>Workshop tablet</dt><dd>The mechanic's screen: the jobs in the workshop, with big buttons. <a href="mechanic.html#screen">The Mechanic</a></dd>
+  <dt>Write-off</dt><dd>Giving up the whole of what is still owed on an invoice. <a href="ceo.html#b-writeoff">The CEO</a></dd>
+</dl>
+</section>
+
+<section id="limits">
+<h2>Every limit of the pilot</h2>
+<p>What this first version of Garage Desk does not do yet, collected from every part. Each is a known gap, not a fault in how you use it.</p>
+<div class="tbl"><table>
+<thead><tr><th>Area</th><th>Limit</th><th>Meanwhile</th></tr></thead>
+<tbody>
+<tr><td rowspan="3">Signing in</td><td>No password reset or change.</td><td>Ask whoever runs Garage Desk.</td></tr>
+<tr><td>Staff are shown by email address, not by name, on jobs, the board and the chart.</td><td>—</td></tr>
+<tr><td>An agent may act on your work within seconds: a drafted job card, a reserved part, a ready email.</td><td>Check what it did; what you save replaces an agent's draft.</td></tr>
+<tr><td rowspan="3">Customers</td><td>Texts are never really sent; they are stored and marked as a stub. <span class="btn">Customer replied…</span> is a tester's tool.</td><td>Phone the customer. Emails do go out.</td></tr>
+<tr><td>Customer Comms records a customer's text reply only when it is a clear yes to that customer's open estimate.</td><td>Anything else waits for a person: read it and decide.</td></tr>
+<tr><td><strong>Arriving today</strong> lists what each booking is for, not the plate.</td><td>Open Bookings.</td></tr>
+<tr><td rowspan="5">Workshop</td><td>Mechanics are assigned by typing a name, not chosen from a list; "Kamal" and "kamal" are two names.</td><td>Agree one spelling per person.</td></tr>
+<tr><td>No "on the clock" sign after clocking on.</td><td>—</td></tr>
+<tr><td>The foreman's check of the work is not recorded.</td><td>The foreman tells the advisor.</td></tr>
+<tr><td>A mechanic cannot see their part requests.</td><td>Ask the storekeeper.</td></tr>
+<tr><td>Extra work reported, a discount waiting for the manager, and work finished are not announced to the next person.</td><td>Tell them in person (<a href="full-story.html#handoffs">Part 4</a>).</td></tr>
+<tr><td rowspan="4">Parts</td><td>An order drafted on <strong>Purchase orders</strong> is not linked to the job's request, so receiving it does not reserve the part.</td><td>Order a job's part with <span class="btn">Order it…</span>.</td></tr>
+<tr><td>Recording a part fitted does not change stock; the <strong>Issued</strong> tab stays empty.</td><td>Reserved parts stay reserved.</td></tr>
+<tr><td>Orders are numbered by eight characters of an internal reference (347759b7), not a running number.</td><td>—</td></tr>
+<tr><td>An order is received whole; a part delivery cannot be received.</td><td>Wait for the full delivery.</td></tr>
+<tr><td rowspan="5">Money</td><td>A closed till refuses money for the rest of that day.</td><td>Take it tomorrow.</td></tr>
+<tr><td>No payment run: suppliers are paid bill by bill.</td><td>—</td></tr>
+<tr><td>No supplier statement, and no 30/60/90-day ageing report.</td><td>Use the overdue list.</td></tr>
+<tr><td>Invoice pages show an internal reference code (such as <span class="mono">invoice:24c9…</span>) beside the customer buttons.</td><td>Ignore it.</td></tr>
+<tr><td>Refusals show amounts without thousands separators (8000.00), garages by their key (colombo) and dates as 2026-10-12.</td><td>—</td></tr>
+<tr><td rowspan="4">People and access</td><td>A position's garage is copied when it is added; moving it to another garage leaves the old one.</td><td>Change its restrictions after a move (<a href="administration.html#p-garage">Part 5, step 4</a>).</td></tr>
+<tr><td>Grants to a group are one at a time.</td><td>—</td></tr>
+<tr><td>The System Administrator, as a company administrator, holds every action, including credit notes, refunds, write-offs, supplier payments and letting agents act without asking. Company policy keeps those for the CEO.</td><td>The System Administrator leaves them to the CEO.</td></tr>
+<tr><td>Some refusals name an action or a stage technically ("estimate:apply_large_discount", "open or in_progress").</td><td>See <a href="#r-say">What Garage Desk says</a>.</td></tr>
+<tr><td rowspan="6">Agents</td><td>The inbox headings use Garage Desk's terms, and requests show jobs and customers by internal id.</td><td>Read the body.</td></tr>
+<tr><td>A rule is written as a condition over facts Garage Desk knows (<span class="mono">facts.days_overdue &gt; 14</span>); a new kind of rule may need a new fact in code.</td><td>Ask the developers.</td></tr>
+<tr><td>"Would this be allowed?" is shown on requests only, not as a free question on an agent's page.</td><td>—</td></tr>
+<tr><td>A lesson repeats the whole field a person changed (an email's whole body).</td><td>Change only what is wrong.</td></tr>
+<tr><td>An agent created on <strong>My agents</strong> starts with no budget.</td><td>Add one.</td></tr>
+<tr><td>Bottlenecks names agents' piles by internal key (<span class="mono">job:customer_not_told</span>).</td><td>—</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="next"><a href="administration.html">← Part 5: Administration</a><a href="index.html">Manual home</a><a href="how-it-works.html">Part 7: How it works →</a></div>
+<footer>Garage Desk manual, Part 6: Reference. Draft 2, 16 October 2026. Who may do what was read from the practice copy's groups on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

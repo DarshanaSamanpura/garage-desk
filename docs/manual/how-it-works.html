@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#map">The whole picture</a></li>
+      <li><a href="#capability">Capabilities</a></li>
+      <li class="sub"><a href="#requires">The @requires decorator</a></li>
+      <li class="sub"><a href="#risk">The four risk classes</a></li>
+      <li><a href="#entitlement">Entitlements</a></li>
+      <li class="sub"><a href="#groups">Groups grant, positions hold</a></li>
+      <li class="sub"><a href="#rows">Hidden columns and row filters</a></li>
+      <li class="sub"><a href="#screens">Entitlements on the screen</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li class="sub"><a href="#toolkit">From service to tool</a></li>
+      <li class="sub"><a href="#adapter">The adapter</a></li>
+      <li class="sub"><a href="#tiers">Which tools a model sees</a></li>
+      <li><a href="#events">Business events</a></li>
+      <li><a href="#bus">The event bus</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li class="sub"><a href="#seat">A seat's set-up, in code</a></li>
+      <li class="sub"><a href="#wake">How an agent wakes</a></li>
+      <li class="sub"><a href="#gate">The gate, the inbox and budgets</a></li>
+      <li class="sub"><a href="#told">What an agent is told</a></li>
+      <li class="sub"><a href="#watch">Watching and stopping agents</a></li>
+      <li class="sub"><a href="#dryrun">The dry run</a></li>
+      <li class="sub"><a href="#rules">Rules</a></li>
+      <li class="sub"><a href="#lessons">Corrections and lessons</a></li>
+      <li><a href="#hippodb">HippoDb, the agents' memory</a></li>
+      <li><a href="#together">All together: one part request</a></li>
+      <li><a href="#checklist">Adding a capability: checklist</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 7</p>
+<h1>How it works: capabilities, entitlements, tools, events and agents</h1>
+<p class="lede">Five ideas carry the whole system. A <b>capability</b> is one thing that can be done. An <b>entitlement</b> is who may do it, and to which records. A <b>tool</b> is a capability offered to an AI agent. A <b>business event</b> is the record that it happened, carried by the <b>event bus</b> to whoever may hear it. An <b>agent</b> is an employee with a seat on the chart, woken by events and remembering in <b>HippoDb</b>. This part shows each one in Garage Desk's real code.</p>
+<div class="meta"><span>Draft 1 · 14 October 2026</span><span>Cradle v2.1.0 · Garage Desk Phase 1</span><span>Every sample is from the repository</span></div>
+<div class="note"><b>For developers</b>Code samples are shortened with <code>…</code>, never rewritten. Each names its file. The labels <span class="kind inh">Inherited from Cradle</span>, <span class="kind built">Built to Cradle's instructions</span> and <span class="kind own">Garage Desk's own</span> are explained in <a href="architecture.html#kinds">Part 8</a>.</div>
+
+<section id="map">
+<h2>The whole picture</h2>
+<p>Everything a person or an agent does passes through one gate, in the service layer. The gate is the <code>@requires</code> decorator on a service function. The same function serves a screen and an agent's tool, and every call through it becomes an event.</p>
+<div class="chain">
+  <div><b>Who is calling?</b>A person signed in at a screen, or an agent woken by an event. Either way a <code>Principal</code>: a person or agent, acting in one seat on the chart.</div>
+  <div><b>How do they call?</b>A screen calls a route; an agent calls a tool. Both end in the same service function.</div>
+  <div><b>The gate: <code>@requires("job:check_in")</code></b>May this seat do this? Is it within an agent's limits? Risky for an agent? Then it goes to the supervisor's inbox instead.</div>
+  <div><b>The service runs</b>Garage Desk's own code, in one transaction, reading only the rows and columns the caller may see.</div>
+  <div><b>The record and the event</b>In the same transaction, the case journal gets a line for the job. After commit, <code>job.check_in.succeeded</code> is emitted, and the bus hands a copy to each subscriber that may hear it: the audit log, and any agent seat waiting for it.</div>
+</div>
+<div class="note why"><b>Why one gate</b>If a screen and an agent used different code paths, they would drift: an agent could do what a person may not, or skip the audit. One gate means one rule, one audit trail and one place to test.</div>
+</section>
+
+<section id="capability">
+<h2>Capabilities</h2>
+<p>A <b>capability</b> is one thing that can be done, named <code>resource:action</code>: <code>job:check_in</code>, <code>estimate:apply_discount</code>, <code>purchase_order:send</code>. Garage Desk declares 138 of them, Cradle's and its own together. Each is a Python service function carrying the <code>@requires</code> decorator. Nothing else makes a capability, and a capability that isn't granted to you can't be called.</p>
+
+<h3 id="requires">The @requires decorator</h3>
+<p>Here is the real check-in, the function behind the <b>Check in</b> button:</p>
+<pre class="code"><span class="c"># backend/agent/services/workshop/jobs.py — Garage Desk's own</span>
+<span class="d">@requires(</span><span class="s">"job:check_in"</span><span class="d">,</span> <i class="n">1</i>
+          <span class="d">risk=</span><span class="s">"write"</span><span class="d">,</span> <i class="n">2</i>
+          <span class="d">entity_from_result=</span><span class="s">"id"</span><span class="d">,</span> <i class="n">3</i>
+          <span class="d">audit_fields=(</span><span class="s">"id"</span>, <span class="s">"garage"</span><span class="d">))</span> <i class="n">4</i>
+<span class="d">@transactional</span> <i class="n">5</i>
+def check_in(principal: Principal, vehicle_id: str, complaint: str = "", <i class="n">6</i>
+             mileage_in_km: int | None = None, booking_id: str | None = None) -> dict[str, Any]:
+    """The car has arrived: open its job card, from its booking or as a walk-in. Whoever
+    checks it in is the job's advisor.""" <i class="n">7</i>
+    vehicle = _vehicle(principal, vehicle_id)
+    garage = garage_for(principal, "job", vehicle["garage"])
+    …
+    with connection().cursor() as cur:
+        cur.execute(f"INSERT INTO jobs (…) VALUES (…) RETURNING {_JOB}", (…))
+        job = shaped(cur.fetchall(), "job", principal)[0] <i class="n">8</i>
+    return job</pre>
+<ol class="ann">
+  <li><b>The key</b>, <code>resource:action</code>. It is the name in groups, in delegations to agents, in events (<code>job.check_in.succeeded</code>) and on the case page.</li>
+  <li><b>The risk class</b>: what the call can do to the world. See <a href="#risk">the four risk classes</a>.</li>
+  <li><b>Which record it acted on.</b> <code>entity_from_result="id"</code> reads it from the return value, because a check-in creates the job. A call on an existing record names its parameter instead, with <code>entity="job_id"</code>. Events, the audit log and the case journal use it.</li>
+  <li><b>What the audit log may keep</b> of the return value. It keeps by allow-list, so the default keeps nothing but the header.</li>
+  <li><code>@transactional</code>: one database transaction. Events emitted inside it are released only after it commits, so a rolled-back check-in never wakes an agent.</li>
+  <li><b><code>principal</code> comes first, always.</b> Cradle refuses a <code>@requires</code> function without it. It is who is calling and in which seat. A route gets it from <code>get_principal</code>; an agent's tool call gets it from the adapter. It is never an argument a user or a model can set.</li>
+  <li><b>The docstring's first paragraph</b> becomes the capability's description: in <code>registry.json</code>, in the events catalog, and in the tool description a model reads.</li>
+  <li><code>shaped(…)</code> strips the columns the caller may not see before anything is returned. See <a href="#rows">hidden columns and row filters</a>.</li>
+</ol>
+<p>The other options, all in <code>backend/agent/authz/capabilities.py</code> <span class="kind inh">Inherited</span>:</p>
+<div class="tbl"><table>
+<thead><tr><th>Option</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>entity</code></td><td>The parameter holding the record's id</td><td><code>@requires("job:read", risk="read", entity="job_id")</code></td></tr>
+<tr><td><code>ledger</code></td><td>What an agent's call adds to its running totals, for budgets and limits</td><td>Cradle's own example, <code>{"messages_sent": 1}</code>; Garage Desk uses only the built-in <code>calls</code> count</td></tr>
+<tr><td><code>related</code></td><td>Other cases the call touches, so it shows in their history too</td><td><code>invoice:issue</code> has <code>related={"job": "job_id"}</code>: the invoice appears in the job's history</td></tr>
+<tr><td><code>preauthorizable=False</code></td><td>External only: no manager may let an agent do it alone; a person always confirms</td><td><code>purchase_order:send</code></td></tr>
+<tr><td><code>outside=True</code></td><td>It calls a model or an outside service, so it runs with no transaction held (implied by <code>risk="external"</code>)</td><td><code>supplier_bill:read_document</code>: a vision model reads the bill</td></tr>
+</tbody>
+</table></div>
+<p>Here is the sending of a purchase order, which a person must always confirm:</p>
+<pre class="code"><span class="c"># backend/agent/services/parts/orders.py — Garage Desk's own</span>
+<span class="d">@requires(</span><span class="s">"purchase_order:send"</span><span class="d">, risk=</span><span class="s">"external"</span><span class="d">, entity=</span><span class="s">"purchase_order_id"</span><span class="d">,</span>
+          <span class="d">preauthorizable=False, audit_fields=(</span><span class="s">"id"</span>, <span class="s">"status"</span><span class="d">))</span>
+def send_purchase_order(principal: Principal, purchase_order_id: str) -> dict[str, Any]:
+    …</pre>
+<p>What the decorator does on every call, in order (<code>capabilities.py</code>):</p>
+<ol class="steps">
+  <li><b>Authorize:</b> does the principal's seat hold <code>purchase_order:send</code>? If not, <code>NotPermitted</code>, which a screen shows as "Not permitted: this needs purchase_order:send."</li>
+  <li><b>Limits</b>, for an agent only: the risk gate, then its conditions and budgets. See <a href="#gate">the gate</a>.</li>
+  <li><b>Run</b> the function. A successful call that changes a named record also writes a line to the <b>case journal</b>, inside the same transaction: if the call rolls back, so does the line. The journal, not the event stream, is the truth for a case's history, since events are wake-ups and may be lost.</li>
+  <li><b>Emit</b> <code>purchase_order.send.succeeded</code>, or <code>.failed</code> with the exception's class name.</li>
+</ol>
+<div class="note"><b>The registry</b><code>make register-functions</code> reads every <code>@requires</code> in the code and writes <code>backend/agent/authz/registry.json</code>: 138 capabilities and 276 events (two each). It is generated, never edited by hand. A capability's row in the database is what groups grant; the registry keeps code and database in step.</div>
+
+<h3 id="risk">The four risk classes</h3>
+<div class="tbl"><table>
+<thead><tr><th>Class</th><th>Meaning</th><th>What happens when an agent calls it</th><th>Garage Desk examples</th></tr></thead>
+<tbody>
+<tr><td><code>read</code></td><td>Looks, changes nothing</td><td>Runs</td><td><code>job:list</code>, <code>stock:read</code></td></tr>
+<tr><td><code>write</code></td><td>Changes a record; can be corrected</td><td>Runs, within the agent's limits</td><td><code>job:check_in</code>, <code>purchase_order:draft</code></td></tr>
+<tr><td><code>irreversible</code></td><td>Cannot be undone</td><td>Always goes to the supervisor's inbox</td><td><code>invoice:issue</code>, <code>payable:pay</code>, <code>refund:issue</code></td></tr>
+<tr><td><code>external</code></td><td>Leaves the building: an email, an SMS, a supplier</td><td>Goes to the inbox unless a manager pre-authorized it</td><td><code>customer:sms</code>, <code>purchase_order:send</code>; only <code>customer:notify_ready</code> is pre-authorized</td></tr>
+</tbody>
+</table></div>
+<p>For a person the class changes nothing: if you hold it, you may do it. The class matters for agents, and for the audit: <code>make audit</code> Task 9d fails if a function's class is lower than its code shows, for example a "read" that writes to the database.</p>
+</section>
+
+<section id="entitlement">
+<h2>Entitlements</h2>
+<p>An <b>entitlement</b> is the answer to "what may this principal do, here, now?". It has three parts: the <b>capabilities</b> it holds, the <b>columns hidden</b> from it, and the <b>rows</b> it may see. Cradle works it out from the groups of the seat you are acting in <span class="kind inh">Inherited</span>. Garage Desk decides what the groups are <span class="kind built">Built</span>.</p>
+
+<h3 id="groups">Groups grant, positions hold</h3>
+<p>Capabilities are never granted to a person directly. A <b>group</b> grants them; a <b>position</b> holds groups; a <b>person</b> holds a position. Garage Desk's groups are data:</p>
+<pre class="code"><span class="c"># backend/agent/garage_groups.py — Built to Cradle's instructions</span>
+GroupSpec(<span class="s">"advisors"</span>, <span class="s">"Front desk: customers, bookings, jobs, estimates (discounts up to "</span>
+          <span class="s">"10%), invoices and payments at collection, customer contact."</span>,
+          (<span class="s">"customer:*"</span>, <span class="s">"vehicle:*"</span>, <span class="s">"booking:*"</span>, *_JOBS, <span class="s">"estimate:create"</span>, … <i class="n">1</i>
+           <span class="s">"invoice:issue"</span>, <span class="s">"invoice:read"</span>, <span class="s">"invoice:list"</span>, <span class="s">"payment:take"</span>, <span class="s">"stock:read"</span>, …),
+          {<span class="s">"stock"</span>: (<span class="s">"cost_price"</span>,), <span class="s">"supplier"</span>: (<span class="s">"terms"</span>,)}), <i class="n">2</i></pre>
+<ol class="ann">
+  <li>The capabilities it grants. <code>customer:*</code> means every capability on customers, including ones added later.</li>
+  <li>The columns it hides: an advisor never sees what a part costs the garage, or a supplier's terms.</li>
+</ol>
+<p><code>backend/scripts/garage_groups.py</code> creates these groups through Cradle's own admin services, as an administrator would on the Groups page. After that the database is the truth, and people change groups in the app.</p>
+
+<h3 id="rows">Hidden columns and row filters</h3>
+<p>Ask the server what Kumari may do (<code>GET /api/me/entitlements</code>, which needs no capability) and it answers, from the practice copy:</p>
+<pre class="code">{
+  "kind": "human",
+  "seat_id": "de8c092d-…",            <span class="c">// her Service Advisor — Colombo seat</span>
+  "capabilities": ["booking:create", "booking:list", "customer:create", … ],  <span class="c">// 70 of them</span>
+  "denied_columns": { "stock": ["cost_price"] },
+  "row_filters": {
+    "job": { "all_of": [{ "field": "garage", "op": "eq", "value": "colombo" }], "any_of": [] },
+    "invoice": { "all_of": [{ "field": "garage", "op": "eq", "value": "colombo" }], "any_of": [] },
+    …
+  }
+}</pre>
+<p>The row filter is the garage boundary: her seat sees Colombo's records only. Cradle holds it; each Garage Desk query applies it, through one helper used everywhere:</p>
+<pre class="code"><span class="c"># backend/agent/services/workshop/_scope.py — Built to Cradle's instructions</span>
+def visible(principal: Principal, resource: str) -> tuple[str, list[Any]]:
+    """``tenant_id = … AND &lt;row filter&gt;`` for ``resource``, with its parameters."""
+    clause, params = "tenant_id = %s", [tenant_of(principal)]
+    row_filter = … principal.permissions.filter_for(resource)
+    extra, extra_params = compile_filter(row_filter) <i class="n">1</i>
+    …
+
+def shaped(rows, resource: str, principal: Principal) -> list[dict[str, Any]]:
+    """Rows as plain JSON-ready dicts, minus the columns the caller may not see."""
+    …
+    return plain if permissions is None else project(plain, resource, permissions) <i class="n">2</i></pre>
+<ol class="ann">
+  <li><code>compile_filter</code> is Cradle's: the row filter becomes SQL (<code>garage = %s</code>).</li>
+  <li><code>project</code> is Cradle's: it removes the hidden columns.</li>
+</ol>
+<div class="note stop"><b>A rule developers must keep</b>Every query on a business table goes through <code>visible</code> and <code>shaped</code>. A query that skipped them would leak another garage's records or a hidden price, and no other layer would catch it. That is why they sit in one file that every workshop service imports.</div>
+
+<h3 id="screens">Entitlements on the screen</h3>
+<p>The screens read the same entitlements to hide what you cannot use. Cradle supplies the hook and the wrapper <span class="kind inh">Inherited</span>; Garage Desk uses them on every page <span class="kind built">Built</span>:</p>
+<pre class="code"><span class="c">// frontend/src/App.tsx — a page shows only if the seat holds its capability</span>
+&lt;Route path="/jobs" element={&lt;RequireCapability capability="job:list"&gt;&lt;JobBoard /&gt;&lt;/RequireCapability&gt;} /&gt;
+
+<span class="c">// frontend/src/pages/Workshop/VehicleDetail.tsx — so does a button</span>
+const can = { checkIn: useCan("job:check_in"), book: useCan("booking:create"), … };
+{can.checkIn &amp;&amp; &lt;Button size="sm" onClick={…}&gt;Check in&lt;/Button&gt;}</pre>
+<div class="note why"><b>A courtesy, never a control</b>Cradle's <code>lib/entitlements.ts</code> says it plainly: "the server checks every call again, so hiding a button does not protect anything". Forget to hide a button, and the user gets a readable refusal. Forget <code>@requires</code>, and there is a hole.</div>
+</section>
+
+<section id="tools">
+<h2>Tools</h2>
+<p>A <b>tool</b> is a capability offered to an AI agent: a name, a description the model reads, and the service function it calls. A tool is not a second implementation. It calls the same function as the screen, behind the same <code>@requires</code>.</p>
+
+<h3 id="toolkit">From service to tool</h3>
+<pre class="code"><span class="c"># backend/agent/toolkits/parts.py — Built to Cradle's instructions</span>
+from agent.services.parts import (…, draft_purchase_order, send_purchase_order, …)
+from agent.tools import CustomTool, register_tool
+
+PARTS_TOOLS = [
+    CustomTool(<span class="s">"draft_purchase_order"</span>, <span class="s">"Draft a purchase order to a supplier for parts the "</span> <i class="n">1</i>
+               <span class="s">"garage is short of."</span>, draft_purchase_order, parameters=_LINES), <i class="n">2</i>
+    CustomTool(<span class="s">"send_purchase_order"</span>, <span class="s">"Send a drafted purchase order to its supplier — a person "</span>
+               <span class="s">"always confirms this."</span>, send_purchase_order), <i class="n">3</i>
+    …
+]
+
+for _tool in PARTS_TOOLS:
+    register_tool(_tool) <i class="n">4</i></pre>
+<ol class="ann">
+  <li>The tool's name and the description the model reads to choose it.</li>
+  <li>The handler is the service function itself. <code>parameters</code> gives the model a JSON schema when the function's own parameters aren't the right shape for it; otherwise it is derived from the function.</li>
+  <li>The description warns the model honestly; the gate enforces it whatever the model believes.</li>
+  <li>Registration. Cradle finds every file in <code>agent/toolkits/</code> by itself (CRADLE-DECISIONS #67), so this file is all a project writes.</li>
+</ol>
+<p>A tool with no capability behind it is not allowed: <code>make audit</code> Task 9f fails on one. The only exceptions are the memory tools, which are Cradle's and the SDK's (see <a href="#tiers">below</a>).</p>
+
+<h3 id="adapter">The adapter: who the agent is, and what it may call</h3>
+<p>Cradle's tool adapter <span class="kind inh">Inherited</span> stands between the model and the services. Two of its methods carry the whole idea:</p>
+<pre class="code"><span class="c"># backend/agent/toolkits/adapter.py — Inherited from Cradle</span>
+def tools(self, principal: Principal) -> list[CustomTool]:
+    """The project's tools this agent may call now. …"""
+    …
+    for tool in self._tools:
+        spec = capability_of(tool.handler)
+        if spec is not None and permissions.allows(spec.key): <i class="n">1</i>
+            offered.append(tool)
+    return offered
+
+def call(self, principal: Principal, tool_name: str, arguments: dict[str, Any]) -> ToolResult:
+    """Run one tool call as ``principal``. The arguments are the model's; the
+    principal never is."""
+    if "principal" in arguments: <i class="n">2</i>
+        return ToolResult(ok=False, error="invalid",
+                          detail="a tool call cannot name who it runs as")
+    …
+    try:
+        return ToolResult(ok=True, result=tool.handler(principal, **kwargs)) <i class="n">3</i>
+    except SentToOwner as refusal: <i class="n">4</i>
+        item_id, _ = raise_refusal(principal, refusal)
+        return ToolResult(ok=False, error="sent_to_owner", item_id=str(item_id), …)</pre>
+<ol class="ann">
+  <li>An agent is offered a tool only if its <b>seat</b> holds the capability. The Parts agent never even sees <code>invoice:issue</code>.</li>
+  <li>The agent's identity comes from the database (its seat), never from the model. A prompt-injected model can choose which tool to call, but not who it is.</li>
+  <li>The handler runs with the agent's principal, so <code>@requires</code> checks it exactly as it checks a person.</li>
+  <li>A call the agent may not make alone becomes an inbox item for its supervisor, and the model is told to park the case.</li>
+</ol>
+<p>Every agent also gets Cradle's platform tools, each again only while it holds their capability: <code>ask_owner</code>, <code>reply_to_owner</code>, <code>read_my_item</code>, its own schedules and saying that a case waits on someone outside.</p>
+
+<h3 id="tiers">Which tools a model sees</h3>
+<p>Sending all 77 tools' descriptions to the model on every turn would cost money and confuse it. There are three tiers:</p>
+<div class="tbl"><table>
+<thead><tr><th>Tier</th><th>Which</th><th>When the model sees it</th></tr></thead>
+<tbody>
+<tr><td>Always on</td><td>The memory tools (<code>memory_remember</code>, <code>memory_think</code>, <code>memory_list_conflicts</code>, <code>memory_resolve_conflict</code> …), <code>memory_anchor</code></td><td>Every turn</td></tr>
+<tr><td>Found through memory</td><td>Every business tool: <code>draft_purchase_order</code>, <code>check_in</code> …</td><td>When the message touches a concept bridged to it in HippoDb (<a href="#hippodb">below</a>)</td></tr>
+<tr><td>Escape hatch</td><td><code>discover_more_tools</code></td><td>Always; the model calls it when nothing offered fits</td></tr>
+</tbody>
+</table></div>
+<p>Of the 77 tools on <code>GET /api/admin/tools</code>, 65 are backed by a capability and 12 are the memory tools and <code>discover_more_tools</code>, which need none. Whatever tier a tool is in, the adapter only ever offers what the seat holds.</p>
+</section>
+
+<section id="events">
+<h2>Business events</h2>
+<p>Every capability emits two <b>business events</b>, one for each outcome. Nobody writes them: <code>@requires</code> emits them <span class="kind inh">Inherited</span>. Their names follow one rule:</p>
+<pre class="code"><span class="c"># backend/agent/events/event.py — Inherited from Cradle</span>
+def event_key(capability: str, outcome: Outcome) -> str:
+    """``employee:read`` + ``succeeded`` -> ``employee.read.succeeded``."""
+    return f"{capability.replace(':', '.')}.{outcome}"</pre>
+<p>So <code>job:check_in</code> gives <code>job.check_in.succeeded</code> and <code>job.check_in.failed</code>. 138 capabilities make 276 events. An event has a <b>header</b> of facts, the same shape for every event:</p>
+<pre class="code"><span class="c"># backend/agent/events/event.py</span>
+@dataclass(frozen=True)
+class Header:
+    capability: str          <span class="c"># "job:check_in"</span>
+    outcome: Outcome         <span class="c"># "succeeded" | "failed"</span>
+    actor: Actor             <span class="c"># who called: id, kind (human/agent), acting_for</span>
+    entity: EntityRef        <span class="c"># the record: type "job", id from entity_from_result</span>
+    source: str
+    tenant_id: str | None
+    correlation_id: str | None   <span class="c"># ties everything one request caused together</span>
+    failure: str | None      <span class="c"># an exception's class name, never its message</span>
+    id: str                  <span class="c"># fixed at emission; survives redelivery</span>
+    occurred_at: datetime</pre>
+<p>…and a <b>body</b>: the function's return value <i>as the caller saw it</i>, already without the columns the caller may not see. For a check-in, the new job card.</p>
+<ul>
+  <li><b>After commit, never before.</b> A check-in that rolls back emits nothing that wakes anyone.</li>
+  <li><b>A failed call is an event too.</b> <code>.failed</code> carries no body, only the failure's class name. That is how refusals appear on a case's history.</li>
+  <li><b><code>actor.acting_for</code></b> is the seat an agent acts for, so the audit can always say which person answers for what an agent did.</li>
+</ul>
+<p>The catalog of events is served at <code>GET /api/admin/events</code>. One entry, from the practice copy, shortened:</p>
+<pre class="code">{
+  "key": "job.check_in.succeeded",
+  "description": "The car has arrived: open its job card, … — succeeded",
+  "source": { "key": "job:check_in", "kind": "service", "risk_class": "write" },
+  "declaration": { "entity_from_result": "id", "audit_fields": ["id", "garage"], … },
+  "subscribable_by": [ { "name": "advisors", … }, { "name": "garage_managers", … }, … ]
+}</pre>
+<p><code>subscribable_by</code> lists the groups that hold <code>job:check_in</code>: only they may hear about check-ins.</p>
+</section>
+
+<section id="bus">
+<h2>The event bus</h2>
+<p>The <b>event bus</b> <span class="kind inh">Inherited</span> carries events from the gate to their subscribers. Garage Desk never calls it directly; it only declares capabilities and subscriptions.</p>
+<div class="tbl"><table>
+<thead><tr><th>Setting</th><th>Bus</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>EVENT_BUS=memory</code> (default)</td><td>In-process queues</td><td>One server process; needs nothing installed. The practice copy uses it.</td></tr>
+<tr><td><code>EVENT_BUS=redis</code> + <code>REDIS_URL</code></td><td>Redis Streams, one consumer group per subscription</td><td>Several processes; events not yet handled survive a restart. The Docker stack runs a Redis container for it, used once <code>.env</code> selects it.</td></tr>
+</tbody>
+</table></div>
+<p>Receiving an event is an authorization decision, exactly like calling a capability, because an event carries data. So the bus checks twice (<code>backend/agent/events/delivery.py</code>):</p>
+<ol class="steps">
+  <li><b>At subscribe time:</b> may this owner hear this event at all? If not, the subscription is refused with a reason.</li>
+  <li><b>At every delivery</b>, against the owner's <i>current</i> permissions: someone who lost a group last week, or a Jaffna seat and a Colombo job. Each subscriber gets <b>its own copy</b>: skipped, or stripped of columns it may not see. The stored event never changes.</li>
+</ol>
+<p>The check lives in the bus, just before each handler, so no subscriber can forget it. The bus delivers <b>at least once</b>: a subscriber may see an event twice and uses <code>header.id</code> to ignore the repeat.</p>
+<p>Who subscribes in Garage Desk:</p>
+<div class="tbl"><table>
+<thead><tr><th>Subscriber</th><th>Hears</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>The audit log <span class="kind inh">Inherited</span></td><td>Every event, unfiltered (a system owner)</td><td>Keeps the header and only the <code>audit_fields</code> each capability allowed, in an append-only table (an update is refused by a trigger)</td></tr>
+<tr><td>The seat runtime <span class="kind inh">Inherited</span></td><td>One system subscription that routes to every agent seat</td><td>Wakes each agent seat whose subscription matches, running the same delivery check with that seat's agent as owner</td></tr>
+</tbody>
+</table></div>
+<p>The case history you open from a job is <b>not</b> a bus subscriber: <code>@requires</code> writes it in the call's own transaction (<code>backend/agent/authz/journal.py</code>). Its refusals are the <code>.failed</code> events, read back from the audit log.</p>
+<div class="note stop"><b>Never beside the bus</b>A subscriber that read events some other way would skip the delivery check. Cradle allows only <code>bus.subscribe(Subscription(…))</code>, and <code>make audit</code> Task 9 fails on anything else.</div>
+</section>
+
+<section id="agents">
+<h2>Agents</h2>
+<p>An <b>agent</b> is a virtual employee. It holds an <b>agent seat</b>: a position on the chart, beneath a person's position, that reports to it. The agent is a principal of kind <code>agent</code>, owned by its seat. Everything above applies to it unchanged: its seat's capabilities, its garage's rows, its tools, its events.</p>
+<p>An agent seat can hold only what its supervisor's seat holds, and only what it was <b>delegated</b>. Authority shrinks downward; it never grows. Garage Desk's Nissan chart has seven agent seats: Intake, Customer Comms, Customer Care, a Parts agent in each garage, Receivables and Operations Watch.</p>
+
+<h3 id="seat">A seat's set-up, in code</h3>
+<p>Each agent seat's job, delegations, wake-ups, limits and schedule are Garage Desk's data <span class="kind built">Built</span>, applied through Cradle's services:</p>
+<pre class="code"><span class="c"># backend/agent/garage_agents.py — the Parts agent (one per garage)</span>
+AgentSpec(<span class="s">"_parts"</span>,
+    <span class="s">"When a part is requested for a job, check your garage's stock. If it is "</span> … <i class="n">1</i>
+    (<span class="s">"job:read"</span>, <span class="s">"stock:read"</span>, <span class="s">"stock:reserve"</span>, <span class="s">"part_request:list"</span>, <span class="s">"supplier:list"</span>, <i class="n">2</i>
+     <span class="s">"purchase_order:draft"</span>, <span class="s">"purchase_order:read"</span>, <span class="s">"purchase_order:list"</span>,
+     <span class="s">"purchase_order:send"</span>, <span class="s">"supplier_bill:list"</span>, …, <span class="s">"inbox:ask"</span>),
+    (Subscription(<span class="s">"job.request_parts.succeeded"</span>, <span class="s">"part_request:requested"</span>, STUCK_AFTER_HOURS), <i class="n">3</i>
+     Subscription(<span class="s">"supplier_bill.upload.succeeded"</span>)),
+    conditions={<span class="s">"purchase_order:draft"</span>: ( <i class="n">4</i>
+        <span class="s">"facts.po_value &lt;= 50000"</span>,
+        <span class="s">"Purchase orders up to LKR 50,000; a larger one goes to your supervisor."</span>)},
+    schedule=(<span class="s">"FREQ=DAILY;BYHOUR=17;BYMINUTE=0"</span>, <i class="n">5</i>
+              <span class="s">"Check stock against reorder levels and draft purchase orders for anything low."</span>))</pre>
+<ol class="ann">
+  <li><b>The job description.</b> The agent's prompt reads it as "Your job: …".</li>
+  <li><b>Delegations:</b> the capabilities it may use. They are its tools too.</li>
+  <li><b>What wakes it.</b> The event <code>job.request_parts.succeeded</code>, plus a <b>pile</b> named <code>part_request:requested</code> and a time after which a waiting case counts as stuck. The pile is how nothing gets lost; see below.</li>
+  <li><b>A limit</b>, written in CEL: it may draft a purchase order worth up to LKR 50,000 alone. Above that the call becomes an inbox item for its supervisor, the Storekeeper.</li>
+  <li><b>A schedule</b> as an RRULE: every day at 17:00, in the organisation's time zone (<code>BUSINESS_TIMEZONE=Asia/Colombo</code>).</li>
+</ol>
+<p>A pile and a fact are two more decorators, on Garage Desk's own functions:</p>
+<pre class="code"><span class="c"># backend/agent/services/parts/_records.py — a pile: what is still to do</span>
+<span class="d">@pile(</span><span class="s">"part_request:requested"</span><span class="d">)</span>
+def _requested(conn, principal):
+    """Part requests waiting to be reserved or ordered, in the seat's garages."""
+    clause, params = visible(principal, "part_request")
+    … "SELECT id, requested_at FROM part_requests WHERE {clause} AND status = 'requested' …"
+
+<span class="c"># backend/agent/services/parts/orders.py — a fact a limit can read</span>
+<span class="d">@fact(</span><span class="s">"po_value"</span><span class="d">)</span>
+def _po_value(conn, args) -> float:
+    """A drafted PO's value at cost, for the ``facts.po_value &lt;= 50000`` limit."""
+    … sum of cost_price × quantity over the call's lines …</pre>
+<p>The pile answers "what is still waiting?" from the records, not from the event. If an event is missed, or the agent was off, the <b>sweep</b> <span class="kind inh">Inherited</span> finds the requests still in the pile and wakes the seat anyway. Cradle's rule: <i>events wake, records decide</i>.</p>
+
+<h3 id="wake">How an agent wakes</h3>
+<p>From Cradle's seat runtime (<code>backend/agent/seats/runtime.py</code>) <span class="kind inh">Inherited</span>:</p>
+<ol class="steps">
+  <li><b>Routing.</b> An event arrives. The runtime finds the seats subscribed to it and runs the delivery check for each seat's agent. A seat is never woken by its own agent's actions.</li>
+  <li><b>Queueing.</b> Each wake-up goes on a bounded queue. If the queue is full, the wake is dropped and logged; the pile still holds the work for the sweep.</li>
+  <li><b>Claiming.</b> A worker claims the case for the seat, so two workers never handle it at once.</li>
+  <li><b>Running.</b> The seat handler runs one agent turn: the model, the seat's prompt, its tools from the adapter, its own HippoDb memory. Every tool call opens its own transaction through the gate; nothing is held while the model thinks.</li>
+</ol>
+<p>Agents need a language model. The practice copy has one (the key and models in <code>backend/.env</code>, AGENT.md §7): an event wakes the seat and one agent turn runs. Without a key, events still fire and piles still fill, but no agent turn runs, and chat only repeats what you said.</p>
+
+<h3 id="gate">The gate, the inbox and budgets</h3>
+<p>For an agent, <code>@requires</code> does more than check the capability (<code>backend/agent/authz/limits.py</code>) <span class="kind inh">Inherited</span>:</p>
+<ul>
+  <li><b>The risk gate.</b> <code>irreversible</code>: always to the supervisor's inbox. <code>external</code>: to the inbox unless pre-authorized for this seat, always or under a <a href="#rules">rule</a> (and never if <code>preauthorizable=False</code>).</li>
+  <li><b>Conditions</b> such as <code>facts.po_value &lt;= 50000</code>. Failing one is not a refusal: the agent may do this kind of thing, but not this one alone, so it goes to the inbox with the exact call attached.</li>
+  <li><b>Budgets.</b> Every agent call adds 1 to <code>calls</code>; Garage Desk's seats may make 200 a day (Operations Watch, 50). The count reserves before the service runs and is given back if it fails, so two calls can't both squeeze past the last unit.</li>
+</ul>
+<p>When the supervisor approves an inbox item, the call runs exactly as proposed. Since Cradle #76, the decision is saved first and the call runs afterwards with nothing held. An item a supervisor leaves undecided moves up the chart after 24 hours.</p>
+
+<h3 id="told">What an agent is told every run</h3>
+<p>Each run starts with three sections Cradle writes from the database, never from a job description <span class="kind inh">Inherited</span> (Cradle #84–#88, Garage Desk Decision 100):</p>
+<ul>
+  <li><b>What you may do</b>, generated from the seat's delegations, limits, rules and budget. So a job description says the work ("when a job is closed, send a follow-up"), never the permissions; <code>tests/test_garage_agents.py</code> fails if one restates them.</li>
+  <li><b>What you are waiting on</b>, the seat's <b>open loops</b>: items it raised that are still open, replies it waits for (<code>wait_for_outside_reply</code>), its schedules. With them, an agent stops asking the same thing five times.</li>
+  <li><b>What people corrected</b>: the five newest lessons (below).</li>
+</ul>
+<p>An agent that needs something nobody gave it calls <code>report_gap</code> with a topic. Garage Desk declares the topics and who owns each (<code>customer_contact</code> to the Service Manager or Finance Officer, <code>labour_list</code> to the Service Manager…). One report per gap, counted each time it is hit, instead of an agent drafting around what is missing. A person sees all three, exactly as the agent reads them, under <b>What it is told</b> on the agent's page.</p>
+
+<h3 id="watch">Watching and stopping agents</h3>
+<p>Cradle #89–#93 <span class="kind inh">Inherited</span>, with Garage Desk's choices in Decision 101 <span class="kind built">Built</span>:</p>
+<ul>
+  <li><b>Every run is recorded</b> (<code>seat_runs</code>): what woke it, the outcome, model rounds, tokens and tool calls. <code>GET /api/org/agents/{id}/activity</code> and <code>/runs</code> feed the <b>Activity</b> section.</li>
+  <li><b>Model use is measured, not capped</b>: <code>COMPUTE_AT_CAP=measure</code> in <code>backend/.env</code>. The administrator may set one agent to stop at its tokens cap (<code>org_agent:set_compute_policy</code>).</li>
+  <li><b>Stop switches.</b> One seat (<code>org_agent:stop</code>, managers and assistant owners) or the whole company (<code>org_tenant:stop_agents</code>, administrators only). The two are kept apart, so resuming the company never restarts an agent someone stopped by hand. The practice copy's course server uses the company switch to put a learner's agents to sleep after 30 minutes away.</li>
+  <li><b>Runaway protection.</b> A pile rechecked for nothing backs off, up to once a day. An agent raising more than 60 events a minute is refused, and in three such minutes in an hour it is stopped and its supervisor told.</li>
+</ul>
+
+<h3 id="dryrun">Would this be allowed? The dry run</h3>
+<p>Cradle #94 <span class="kind inh">Inherited</span> split the gate into a <b>check</b> that only reads and a <b>reservation</b> that counts budgets. Every real call runs both; a dry run runs only the check:</p>
+<pre class="code">POST /api/org/agents/{seat}/dry-run   {"capability": "invoice:send_reminder", "arguments": {"invoice_id": "…"}}
+→ {"verdict": "needs_approval",            <span class="c"># allowed | needs_approval | refused | stopped</span>
+   "reason": {"kind": "risk", "risk": "external and not pre-authorized", …},
+   "approver": {"title": "Finance Officer", "holder": "anoma@…"}}</pre>
+<p>Because it is the same check, the dry run cannot disagree with the real call; a Cradle test asserts that for every kind of refusal. It writes nothing: no ledger, no inbox item, no run record. It is for people only (<code>org_agent:dry_run</code>): an agent given it could probe its own limits, splitting 1,000 into two 500s. Garage Desk shows it as <b>Why this is asking you</b> on a request, and <b>Would the agent be allowed this?</b> in Correct… <span class="kind built">Built</span>.</p>
+
+<h3 id="rules">Rules: pre-approval when a condition holds</h3>
+<p>Cradle #95 <span class="kind inh">Inherited</span> lets a pre-authorization carry a condition, in the same language as limits. Garage Desk's first rule is set at import by <code>backend/agent/garage_agents.py</code> <span class="kind built">Built</span>:</p>
+<pre class="code">AgentSpec(<span class="s">"_receivables"</span>, …,
+          rules={<span class="s">"invoice:send_reminder"</span>: (
+              <span class="s">"facts.days_overdue &gt; 14 &amp;&amp; facts.reminders_in_last_7_days == 0"</span>, <i class="n">1</i>
+              <span class="s">"The invoice is more than 14 days overdue and no reminder "</span>
+              <span class="s">"went in the last 7 days."</span>)})
+
+<span class="c"># backend/agent/services/accounts/receivables.py</span>
+@fact(<span class="s">"days_overdue"</span>)                                         <i class="n">2</i>
+def _days_overdue(conn, args) -&gt; int:
+    …  <span class="c"># today − the invoice's due date, read inside the gate's transaction</span></pre>
+<ol class="ann">
+  <li>The condition runs after the limits, and fails closed: an error or a missing fact means "ask".</li>
+  <li>A rule can only use facts declared in code with <code>@fact</code>. A model never writes one, so generated code never runs in the gate.</li>
+</ol>
+<p>A rule never lifts a limit, and Cradle refuses one on anything <code>irreversible</code> or <code>preauthorizable=False</code> (so sending a purchase order always asks, Decision 62). Only <code>tenant_admins</code> hold <code>org_agent:preauthorize</code>. A call made under a rule is recorded with the rule and who set it, and shows in the case's history.</p>
+
+<h3 id="lessons">Corrections and lessons</h3>
+<p>Cradle #96–#97 <span class="kind inh">Inherited</span>. A <b>correction</b> is kept whenever the version a person approves differs from the agent's first: by Correct…, or by approving a version the agent revised. It records what changed, before and after, and who. Unless the person unticks <b>Teach the agent this</b> (<code>teach: false</code> on the decision), it is taught: written to the seat's HippoDb memory as a lesson, and the five newest go into every run under "What people corrected". <code>POST …/corrections/{id}/withdraw</code> takes a lesson back.</p>
+<p>A capability whose corrections are one-offs says so in code <span class="kind built">Built</span>:</p>
+<pre class="code">@requires(<span class="s">"invoice:send_reminder"</span>, risk=<span class="s">"external"</span>, entity=<span class="s">"invoice_id"</span>,
+          audit_fields=(<span class="s">"id"</span>, <span class="s">"status"</span>), learns=False)   <span class="c"># Decision 102</span></pre>
+<p>Garage Desk marks purchase orders (draft and send), reminders and statements <code>learns=False</code>: a change there is a figure or which record. Customer emails and texts are taught: there, a correction is exactly the wording the agent should learn.</p>
+</section>
+
+<section id="hippodb">
+<h2>HippoDb, the agents' memory</h2>
+<p><b>HippoDb</b> is the agents' memory: a separate engine (on :7700, with Elasticsearch behind it) that stores concepts and the links between them. It is not the business database. PostgreSQL holds the records: jobs, invoices, stock. HippoDb holds what an agent has learnt.</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>PostgreSQL</th><th>HippoDb</th></tr></thead>
+<tbody>
+<tr><td>Holds</td><td>Business records, the chart, groups, the audit log</td><td>An agent's memory: concepts, links, its conversation log</td></tr>
+<tr><td>Is the truth for</td><td>Everything a decision rests on</td><td>Nothing; it is context</td></tr>
+<tr><td>Read through</td><td>Services, behind <code>@requires</code></td><td>The memory tools, inside an agent turn</td></tr>
+</tbody>
+</table></div>
+<p><b>One memory per seat, called a fabric.</b> Each agent seat has its own, named after its position: <code>seat_&lt;position id&gt;</code>. Each person's personal chat has one too, named by <code>backend/agent/fabric.py</code>:</p>
+<pre class="code"><span class="c"># backend/agent/fabric.py — Inherited from Cradle</span>
+<span class="c">#   FABRIC_NAME set     → "{fabric_name}_shared"  /  "{fabric_name}_user_{user_id}"</span>
+<span class="c">#   FABRIC_NAME not set → "{app_env}_{agent_name}_shared"  /  "{app_env}_{agent_name}_user_{user_id}"</span>
+
+<span class="c"># the practice copy sets FABRIC_NAME=garagedesk_manual, so on :7700 you find e.g.</span>
+garagedesk_manual_user_262db668-…   <span class="c"># a person's chat, 69 concepts (the seed)</span></pre>
+<p>A seat's memory stays with the seat when its holder changes. A seat only ever remembers what it could read through the gate.</p>
+<p><b>Lessons</b> are written into the seat's fabric by Cradle's teach job after the decision commits, and retried while HippoDb is down. HippoDb deletes nothing, so a withdrawn lesson gets a "withdrawn" fact beside it, and leaves the "What people corrected" section at once.</p>
+<p><b>The seed.</b> Every new fabric starts from Garage Desk's seed <span class="kind built">Built</span>: 75 concepts of the garage's world, and 38 <b>bridges</b> from concepts to tools:</p>
+<pre class="code"><span class="c"># backend/agent/seed/concepts.py</span>
+SeedConcept(label=<span class="s">'estimate'</span>, type=<span class="s">'HUB'</span>, tags=(<span class="s">'workshop'</span>, …),
+            description=<span class="s">'The price of work, shared with the customer before it is done.'</span>,
+            aliases=(<span class="s">'quote'</span>, <span class="s">'quotation'</span>)), <i class="n">1</i>
+
+<span class="c"># backend/agent/seed/bridges.py</span>
+SeedBridge(concept_label=<span class="s">'purchase order'</span>, tool_name=<span class="s">'draft_purchase_order'</span>, weight=0.85), <i class="n">2</i>
+SeedBridge(concept_label=<span class="s">'purchase order'</span>, tool_name=<span class="s">'send_purchase_order'</span>, weight=0.75),</pre>
+<ol class="ann">
+  <li>Aliases let "quote" and "quotation" reach the same concept, in any language.</li>
+  <li>A bridge says "when a message touches <i>purchase order</i>, this tool is a good route". This is how the business tools reach a model (<a href="#tiers">the second tier</a>): HippoDb's search activates the concept, and the bridges surface the tools. The adapter still offers only what the seat holds.</li>
+</ol>
+<p><b>What an agent may remember</b> is Garage Desk's decision (AGENT.md §6) <span class="kind built">Built</span>: a car's repeated complaint, a customer's preferences, a supplier's habits. Never contact or payment details, and never money amounts or stock levels as facts to act on: those are always re-read from the records.</p>
+<div class="note stop"><b>One memory store</b>Cradle's locked rule: HippoDb is the only memory store. No project adds Redis, a vector database or a table "for the agent's memory" beside it. Business records belong in PostgreSQL behind the gate; what an agent learns belongs in HippoDb.</div>
+</section>
+
+<section id="together">
+<h2>All together: one part request</h2>
+<p>Kamal finds worn brake pads and asks for parts. Follow one request through all five ideas:</p>
+<div class="chain">
+  <div><b>Capability</b>On the workshop tablet, Kamal asks for brake pads: <code>job:request_parts</code>. The gate checks his seat holds it (mechanics do) and that the job is in Colombo.</div>
+  <div><b>Event</b>The case journal adds a line to the job in the same transaction. After commit, <code>job.request_parts.succeeded</code> goes out on the bus, and the audit keeps it.</div>
+  <div><b>Bus → agent</b>The Colombo Parts agent's seat subscribes to that event. The bus checks it may hear Colombo's request (its row filter), and the runtime wakes it. If the wake were lost, the pile <code>part_request:requested</code> would still show the request to the sweep.</div>
+  <div><b>Memory → tools</b>The agent's turn runs on its own fabric. "Brake pads" and "purchase order" activate concepts; their bridges surface <code>reserve_part</code> and <code>draft_purchase_order</code>, among the tools its seat holds.</div>
+  <div><b>Tool → capability</b>Stock is short, so it calls <code>draft_purchase_order</code>. Same gate: its seat holds it, and <code>facts.po_value &lt;= 50000</code> holds, so it runs. Then <code>send_purchase_order</code>: <code>external</code> and never pre-authorizable, so the gate raises <code>SentToOwner</code>.</div>
+  <div><b>Inbox</b>An item lands in the Storekeeper's inbox, Sunil's, with the exact call. The agent parks the case.</div>
+  <div><b>A person decides</b>Sunil approves. The decision is saved, the call runs as Sunil approved it, and <code>purchase_order.send.succeeded</code> goes to the audit and the job's history: requested by Kamal, drafted by the Parts agent, sent on Sunil's approval.</div>
+</div>
+</section>
+
+<section id="checklist">
+<h2>Adding a capability: checklist</h2>
+<p>For a developer adding a new action to Garage Desk, in order:</p>
+<ol class="steps">
+  <li><b>AGENT.md first.</b> Add the action to §5, and to §10 if it changes who sees what. The change and the code ship in one commit.</li>
+  <li><b>The service function</b> in <code>services/&lt;domain&gt;/</code>: <code>principal</code> first, <code>@requires("resource:action", risk=…)</code> with <code>entity</code> or <code>entity_from_result</code> and <code>audit_fields</code>, <code>@transactional</code> if it writes (not if it calls a model or an outside service), every query through <code>visible</code> and <code>shaped</code>, and a docstring whose first paragraph describes it.</li>
+  <li><b>The route,</b> if a screen needs it: thin, taking <code>principal: Principal = Depends(get_principal)</code> and calling the service. No permission check of its own.</li>
+  <li><b><code>make register-functions</code></b>, and commit <code>registry.json</code> with the code.</li>
+  <li><b>Grant it</b> to the right groups in <code>garage_groups.py</code>, and hide any new sensitive columns there.</li>
+  <li><b>If agents should use it:</b> a <code>CustomTool</code> in <code>toolkits/&lt;domain&gt;.py</code>, a <code>SeedBridge</code> from the concepts it belongs to, and a delegation to the agent seats that need it in <code>garage_agents.py</code>.</li>
+  <li><b>If a seat should react to it:</b> a <code>Subscription</code> on its event, and a <code>@pile</code> for "still to do".</li>
+  <li><b>The screen:</b> a page or button behind <code>RequireCapability</code> or <code>useCan</code>.</li>
+  <li><b>Tests,</b> then <code>make audit</code>: Task 9 checks the declaration, the risk class floor, tools backed by capabilities, and that nothing bypasses the gate.</li>
+</ol>
+<div class="note ok"><b>What to take away</b>Write the service once, with <code>@requires</code>. From that one line, Cradle derives the permission check, the audit, two events, the agent tool's eligibility, the inbox gate and the screen's hiding. Garage Desk decides the rest: who holds it, which agent uses it, and what happens to the car.</div>
+</section>
+
+<div class="next"><a href="reference.html">← Part 6: Reference</a><a href="index.html">Manual home</a><a href="architecture.html">Part 8: Architecture →</a></div>
+<footer>Garage Desk manual, Part 7: How it works. Draft 1, 14 October 2026. Code samples taken from the repository on the same day; JSON samples from the practice copy.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mechanic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#role">The mechanic's job</a></li>
+      <li><a href="#hidden">What a mechanic does not see</a></li>
+      <li><a href="#screen">Your screen</a></li>
+      <li><a href="#story">A job on the tablet</a></li>
+      <li class="sub"><a href="#s-find">1. Find your job</a></li>
+      <li class="sub"><a href="#s-read">2. Read the job card</a></li>
+      <li class="sub"><a href="#s-clock">3. Clock on</a></li>
+      <li class="sub"><a href="#s-parts">4. Ask for parts</a></li>
+      <li class="sub"><a href="#s-work">5. Record the work</a></li>
+      <li class="sub"><a href="#s-extra">6. Report extra work</a></li>
+      <li class="sub"><a href="#s-photo">7. Add a photo</a></li>
+      <li class="sub"><a href="#s-yes">8. Wait for the yes</a></li>
+      <li class="sub"><a href="#s-off">9. Clock off and hand back</a></li>
+      <li><a href="#stock">Looking up stock</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this chapter</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 3 · Chapter 2</p>
+<h1>The Mechanic</h1>
+<p class="lede">What a mechanic is responsible for, what Garage Desk shows them and hides from them, and how they work a job on the workshop tablet, from clocking on to the customer's yes for extra work.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan, Colombo garage</span></div>
+
+<div class="note"><b>Before this chapter</b>Read <a href="foundations.html">Parts 1 and 2</a> and <a href="advisor.html">The Service Advisor</a>. This chapter follows the other side of the same work: the advisor sells and explains it, and the mechanic does it.</div>
+
+<section id="role">
+<h2>The mechanic's job</h2>
+<p>The mechanic, also called a technician, does the work on the car. In a garage with a foreman, the foreman gives each job to a mechanic; at a small garage such as Mitsubishi's, the advisor does.</p>
+<ul>
+  <li><strong>Do the work on the job card</strong>, and nothing beyond it without approval.</li>
+  <li><strong>Inspect</strong> what the customer complained of and find the cause.</li>
+  <li><strong>Record</strong> what was done, as it is done. The record is what the customer is invoiced from and what the next mechanic reads in the car's history.</li>
+  <li><strong>Ask the stores for parts</strong> the job needs.</li>
+  <li><strong>Report extra work</strong>: anything else found wrong, so the advisor can price it and ask the customer.</li>
+  <li><strong>Clock time</strong> against the job, so the garage knows how long work really takes.</li>
+</ul>
+<div class="note why"><b>Why "report before replacing"</b>The most common instruction on a job card is "find the cause and report before replacing anything". A mechanic who finds a seized motor and fits a new one has done work nobody agreed to pay for. The customer may refuse to pay, and the garage loses the part and the time. Garage Desk enforces this: work under extra work cannot be recorded until the customer has said yes.</div>
+</section>
+
+<section id="hidden">
+<h2>What a mechanic does not see</h2>
+<p>A mechanic sees the job, the car and the work to do. Garage Desk hides:</p>
+<ul>
+  <li><strong>Every price and total</strong>: estimate amounts, discounts, invoices, payments, and both the cost and selling price of every part.</li>
+  <li><strong>Customers' phone number, email and address.</strong> The customer's name is shown, so the mechanic knows whose car it is.</li>
+</ul>
+<p>This is not a matter of trust. A mechanic's work does not need prices, and a mechanic who quotes a price to a customer in the yard can contradict what the advisor agreed. Contact with the customer goes through the advisor. The fields are not greyed out: they are absent from every screen (see <a href="foundations.html#see">Part 2</a>).</p>
+</section>
+
+<section id="screen">
+<h2>Your screen</h2>
+<p>A mechanic's menu is short: <strong>Home</strong>, the <strong>Job board</strong>, the <strong>Workshop tablet</strong> and <strong>Stock</strong>. There is no search box in the top bar, because mechanics do not look up customers.</p>
+<figure><a href="img/62-mech-home.jpg" target="_blank" rel="noopener"><img src="img/62-mech-home.jpg" alt="A mechanic's home page with cards for waiting items, jobs by stage and parts" loading="lazy"></a><figcaption><b>Screen M1</b>Kamal's home page: what waits on him, jobs at each stage, and parts at or below their reorder level.</figcaption></figure>
+<p>The <strong>Workshop tablet</strong> is made for a screen in the workshop: big text, big buttons for gloved hands, and only what a mechanic needs. The <strong>Job board</strong> shows the same jobs in the advisor's layout. Use whichever suits the screen in front of you; both do the same things.</p>
+</section>
+
+<section id="story">
+<h2>A job on the tablet</h2>
+<div class="note"><b>The example</b><strong>Nimal Perera</strong>'s <strong>Nissan Navara</strong>, <span class="plate">CAD-3390</span>, is in for its 60,000 km service, and the rear wiper does not work. Kumari has checked it in, the customer has approved the service, and she has given the job to <strong>Kamal</strong>.</div>
+
+<h3 id="s-find">1. Find your job</h3>
+<p>Open <strong>Workshop tablet</strong>. It shows a card for each job in the garage that is not yet finished, with the plate, the car, what the customer said and who has it.</p>
+<figure><a href="img/63-tablet-two.jpg" target="_blank" rel="noopener"><img src="img/63-tablet-two.jpg" alt="The workshop tablet with one card: CAD-3390, Nissan Navara, with Kamal" loading="lazy"></a><figcaption><b>Screen M2</b>The tablet lists every job that is <span class="chip attention">Checked in</span> ("Not assigned yet") or <span class="chip info">In the workshop</span> ("With Kamal"). Finished jobs are not here.</figcaption></figure>
+
+<h3 id="s-read">2. Read the job card</h3>
+<p>Tap the card. The top line in quotation marks is <strong>what the customer said</strong>, in their words. Below it are the advisor's <strong>instructions</strong>: what to do, and what to check and report.</p>
+<figure><a href="img/64-tablet-job.jpg" target="_blank" rel="noopener"><img src="img/64-tablet-job.jpg" alt="The tablet's job view for CAD-3390 with the complaint, instructions and big buttons" loading="lazy"></a><figcaption><b>Screen M3</b>The job on the tablet. The service is approved work; the wiper is to be <em>diagnosed and reported</em>, not repaired yet.</figcaption></figure>
+
+<h3 id="s-clock">3. Clock on</h3>
+<p>Tap <span class="btn">Clock on</span> when you start work on the car, and <span class="btn">Clock off</span> when you stop, for a break, for another job or because you have finished. The total appears beside the buttons as "<em>h min on this job</em>".</p>
+<ul>
+  <li>You can be clocked on to <strong>one job at a time</strong>. Clocking on to a second job is refused: "you are clocked on to CAD-3390 — clock off first".</li>
+  <li>Clocking off a job you are not clocked on to is refused: "you are not clocked on to this job".</li>
+  <li>Time counts in whole minutes and is added when you clock off.</li>
+</ul>
+<div class="note stop"><b>The screen does not show that you are on the clock</b>After <span class="btn">Clock on</span>, the page looks the same, and the total changes only when you clock off. If you are unsure, tap <span class="btn">Clock on</span> again: if you are already on, Garage Desk refuses and tells you which job.</div>
+<div class="note why"><b>Why clock time</b>The customer pays the usual time for a job (<a href="foundations.html#earns">Part 1</a>), whatever it actually took. Clocked time shows the garage manager how long jobs really take, and how many paid hours each mechanic produces. It is never shown to the customer.</div>
+
+<h3 id="s-parts">4. Ask for parts</h3>
+<p>Tap <span class="btn">Ask for parts</span>, type part of a name or number, choose the part and the quantity, and tap <span class="btn">Ask the stores</span>.</p>
+<figure><a href="img/66-ask-parts.jpg" target="_blank" rel="noopener"><img src="img/66-ask-parts.jpg" alt="The Ask for parts dialog with Oil filter, 12 free, quantity 1" loading="lazy"></a><figcaption><b>Screen M4</b>Asking for an oil filter. "12 free" is what is on the shelf and not already set aside for another job.</figcaption></figure>
+<p>Kamal asks for the oil filter, the engine oil and the cabin filter for the service. Then, while diagnosing the wiper, he checks whether a rear wiper motor is in stock:</p>
+<figure><a href="img/71-out-of-stock.jpg" target="_blank" rel="noopener"><img src="img/71-out-of-stock.jpg" alt="The Ask for parts dialog with Rear wiper motor, 0 free" loading="lazy"></a><figcaption><b>Screen M5</b>"0 free": none on the shelf. You can still ask, and the storekeeper will order it.</figcaption></figure>
+<p>Asking does not take the part off the shelf. The request goes to the <strong>storekeeper</strong>, who sets the part aside for your job (<em>reserves</em> it), or orders it from a supplier if there is none. Collect parts from the stores as your garage normally does.</p>
+<div class="note"><b>You cannot see your requests afterwards</b>The job's <strong>Parts</strong> tab tells a mechanic "Your seat does not see part requests". To find out whether a part has been reserved or ordered, ask the storekeeper.</div>
+
+<h3 id="s-work">5. Record the work</h3>
+<p>Tap <span class="btn">Record work</span> each time you finish a piece of work. Choose its <strong>kind</strong>:</p>
+<div class="tbl"><table>
+<thead><tr><th>Kind</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Labour</td><td>Work done: "Engine oil and filter changed".</td></tr>
+<tr><td>A part fitted</td><td>A part that went onto the car: "Rear wiper motor replaced".</td></tr>
+<tr><td>A note</td><td>Something the next person should know: "Rear tyres at 3 mm; advise replacing at next service".</td></tr>
+</tbody></table></div>
+<p><strong>Under</strong> says which agreed work this belongs to: the job as booked, or one of the approved estimates.</p>
+<figure><a href="img/67-record-work.jpg" target="_blank" rel="noopener"><img src="img/67-record-work.jpg" alt="The Record work dialog with a description of the service work" loading="lazy"></a><figcaption><b>Screen M6</b>Recording the service. Write it so that someone who never saw the car understands what was done.</figcaption></figure>
+<ul>
+  <li>Each line is stamped with your name and the time, and appears under <strong>Work done</strong>.</li>
+  <li>A line cannot be edited or removed. If you get something wrong, record a note that corrects it.</li>
+  <li>Recording a part fitted does not change the stock count; the stores handle stock.</li>
+  <li>Work is recorded only while the job is in the workshop. Once the advisor marks it ready, recording is refused: "job is completed — work is recorded while it is in progress".</li>
+</ul>
+
+<h3 id="s-extra">6. Report extra work</h3>
+<p>Kamal finds the cause of the wiper fault: the motor hums but does not turn, and the fuse and wiring are fine. That is new work, so he does not replace the motor. He taps <span class="btn">Report extra work</span> and describes what he found.</p>
+<figure><a href="img/68-report-extra.jpg" target="_blank" rel="noopener"><img src="img/68-report-extra.jpg" alt="The Report extra work dialog describing a seized rear wiper motor" loading="lazy"></a><figcaption><b>Screen M7</b>Say what is wrong, how you know, and what it needs. The advisor will read this to the customer, so write it plainly.</figcaption></figure>
+<p>The report becomes a new estimate, shown under <strong>Extra work found</strong> as <span class="chip attention">Not priced yet</span>. It now waits for the advisor to price it and the customer to answer. Carry on with the approved work meanwhile.</p>
+
+<h3 id="s-photo">7. Add a photo</h3>
+<p>Under the extra work, tap <span class="btn">Add a photo</span>. On a tablet or phone it opens the camera. A photo of a worn part helps the advisor explain it to the customer.</p>
+<figure><a href="img/72-tablet-after.jpg" target="_blank" rel="noopener"><img src="img/72-tablet-after.jpg" alt="The tablet showing the extra work with a photo, and the service work recorded" loading="lazy"></a><figcaption><b>Screen M8</b>The extra work with its photo, and the service recorded under Work done. (The grey image is a placeholder; in use it would be a real photo of the motor.)</figcaption></figure>
+<ul>
+  <li>JPEG or PNG, at most 5 MB, up to five photos per estimate.</li>
+  <li>Photos are for the garage: customers never see them.</li>
+</ul>
+
+<h3 id="s-yes">8. Wait for the yes</h3>
+<p>Kumari prices the motor, asks Nimal, and records his yes. On the tablet, the label changes:</p>
+<figure><a href="img/77-extra-approved.jpg" target="_blank" rel="noopener"><img src="img/77-extra-approved.jpg" alt="The extra work now labelled Customer said yes — go ahead" loading="lazy"></a><figcaption><b>Screen M9</b><span class="chip good">Customer said yes — go ahead</span>. Only now may the motor be replaced. The price is still not shown.</figcaption></figure>
+<p>When the new motor is fitted, record it with <strong>Under</strong> set to the extra work:</p>
+<figure><a href="img/78-record-under-extra.jpg" target="_blank" rel="noopener"><img src="img/78-record-under-extra.jpg" alt="Record work, kind A part fitted, under the rear wiper motor estimate" loading="lazy"></a><figcaption><b>Screen M10</b>Extra work appears under <strong>Under</strong> only once the customer has approved it. If the customer says no, it never appears, and the work is not done.</figcaption></figure>
+
+<h3 id="s-off">9. Clock off and hand back</h3>
+<p>When the work is finished, clock off and tell the advisor (or your foreman) that the car is done. A mechanic cannot mark a job ready: the advisor does, after checking the work and the record. On the job board's view of the job, the bottom of <strong>Work done</strong> shows the time clocked by everyone on the job.</p>
+<figure><a href="img/73-mech-jobcard.jpg" target="_blank" rel="noopener"><img src="img/73-mech-jobcard.jpg" alt="The job card on the Job board as a mechanic sees it, with estimates but no prices" loading="lazy"></a><figcaption><b>Screen M11</b>The same job from the <strong>Job board</strong>. The estimates are listed with their stage but no amounts.</figcaption></figure>
+</section>
+
+<section id="stock">
+<h2>Looking up stock</h2>
+<p><strong>Stock</strong> lists the garage's parts: how many are on hand, how many are reserved for jobs, how many are free, and the level at which the stores reorder. A free count at or below the reorder level is shown in orange. Mechanics see no prices here.</p>
+<figure><a href="img/75-mech-stock.jpg" target="_blank" rel="noopener"><img src="img/75-mech-stock.jpg" alt="The stock list as a mechanic sees it, without prices" loading="lazy"></a><figcaption><b>Screen M12</b>Colombo's stock. Kamal's four requests have not changed it: nothing is reserved until the storekeeper reserves it.</figcaption></figure>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Clock on to a second job</td><td class="say">you are clocked on to CAD-3390 — clock off first</td><td>Clock off the first job.</td></tr>
+<tr><td>Clock off a job you are not on</td><td class="say">you are not clocked on to this job</td><td>Nothing: your time is not running.</td></tr>
+<tr><td>Record work under extra work not yet approved</td><td class="say">the customer has not approved this extra work yet — it cannot start until they do</td><td>Wait for the advisor. (The screen does not offer it, so you will rarely see this.)</td></tr>
+<tr><td>Record work after the job is marked ready</td><td class="say">job is completed — work is recorded while it is in progress</td><td>Tell the advisor what is missing.</td></tr>
+<tr><td>Ask for parts after the job is marked ready</td><td class="say">job is completed — parts are for open work</td><td>Tell the advisor.</td></tr>
+<tr><td>Ask for a part from another garage's stock</td><td class="say">the part must come from the job's own garage</td><td>Ask your storekeeper to order it.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>Words used in this chapter</h2>
+<dl class="words">
+  <dt>Workshop tablet</dt><dd>The mechanic's screen: the jobs in the workshop, with big buttons.</dd>
+  <dt>Clock on / off</dt><dd>Start and stop your timer on a job. One job at a time.</dd>
+  <dt>Free</dt><dd>Parts on hand less parts reserved for jobs.</dd>
+  <dt>Reserve</dt><dd>Set a part aside for one job, so nobody else takes it. The storekeeper does this.</dd>
+  <dt>Reorder level</dt><dd>When free stock falls to this, the stores order more.</dd>
+  <dt>Extra work</dt><dd>Work found during a job that the customer has not yet agreed to. It becomes a supplementary estimate.</dd>
+  <dt>Under</dt><dd>Which agreed work a recorded line belongs to.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>kamal@nissan.example</code>. Nimal Perera's Navara, <span class="plate">CAD-3390</span>, is in the workshop with Kamal.</p>
+
+<div class="ex"><h4>1. One job at a time</h4>
+<p>Open CAD-3390 on the tablet. Tap <span class="btn">Clock off</span>, then <span class="btn">Clock on</span> twice, then <span class="btn">Clock off</span>.</p>
+<details><summary>What to expect</summary><p>The first clock-off is refused ("you are not clocked on to this job"). The first clock-on is accepted with no visible change; the second is refused ("you are clocked on to CAD-3390 — clock off first"). The last clock-off is accepted, and the total rises if a minute or more passed.</p></details></div>
+
+<div class="ex"><h4>2. Asking is not taking</h4>
+<p>Open <strong>Stock</strong> and note the free count of rear wiper blades. Ask for two for CAD-3390, then look at Stock again.</p>
+<details><summary>What to expect</summary><p>Within half a minute the free count usually drops by two: the Parts agent reserved the blades for the job, as the storekeeper would have. A request on its own is not a reservation; with no agent, the count changes only when the storekeeper reserves them.</p></details></div>
+
+<div class="ex"><h4>3. Report and wait</h4>
+<p>Report extra work on CAD-3390: "Rear wiper blade split; replace". Then open <span class="btn">Record work</span> and look at the <strong>Under</strong> list.</p>
+<details><summary>What to expect</summary><p>The new item shows <span class="chip attention">Not priced yet</span>. It is not in the Under list: only the booked work and the approved wiper motor are. It will appear there once Kumari has priced it and recorded the customer's yes.</p></details></div>
+
+<div class="ex"><h4>4. Two views of one estimate</h4>
+<p>As Kamal, open CAD-3390 from the <strong>Job board</strong>. Then sign in as Kumari, search <span class="plate">CAD-3390</span> and open the same job.</p>
+<details><summary>What to expect</summary><p>Kamal sees the wiper motor estimate as approved, with no amount. Kumari sees it priced at LKR 31,500, with the customer's phone number on the customer's page.</p></details></div>
+
+<div class="ex"><h4>5. Finish the job</h4>
+<p>As Kamal, record "Rear wiper motor replaced; tested at both speeds" as <em>A part fitted</em>, under the wiper motor. Clock off. Then, as Kumari, mark the job <span class="btn">Work done — ready</span>, and as Kamal try to record another line.</p>
+<details><summary>What to expect</summary><p>The line appears under Work done with your name and time. After the advisor marks the job ready, it leaves the tablet's list; from the Job board, the work buttons are gone. (The storekeeper chapter shows the motor being ordered, received and reserved for this job.)</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>No "on the clock" sign.</strong> After you clock on, nothing on screen changes until you clock off.</li>
+  <li><strong>A mechanic cannot see their part requests</strong>, or whether a part has been reserved or ordered. Ask the storekeeper.</li>
+  <li><strong>Recording a part fitted does not change stock.</strong> The stores keep the count.</li>
+  <li>The job card shows the advisor by email address, not by name.</li>
+  <li><span class="btn">Assistant</span>: <span class="btn">This screen</span> answers how to do something on the job card, from Garage Desk's help; it fills no form a mechanic uses. <span class="btn">My agents</span> lists personal assistants you set up; a mechanic supervises no garage agent.</li>
+</ul>
+</section>
+
+<div class="next"><a href="advisor.html">← Chapter 1: The Service Advisor</a><a href="storekeeper.html">Chapter 3: The Storekeeper →</a></div>
+<footer>Garage Desk manual, Part 3, Chapter 2: The Mechanic. Draft 1, 12 October 2026. Screens taken from a fresh Garage Desk deployment on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

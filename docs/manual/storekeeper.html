@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Storekeeper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#role">The storekeeper's job</a></li>
+      <li><a href="#screen">Your screen</a></li>
+      <li><a href="#story">A part from request to shelf</a></li>
+      <li class="sub"><a href="#s-requests">1. See what was asked for</a></li>
+      <li class="sub"><a href="#s-reserve">2. Reserve from stock</a></li>
+      <li class="sub"><a href="#s-short">3. When there is not enough</a></li>
+      <li class="sub"><a href="#s-draft">4. Draft a purchase order</a></li>
+      <li class="sub"><a href="#s-send">5. Send it to the supplier</a></li>
+      <li class="sub"><a href="#s-receive">6. The parts arrive</a></li>
+      <li class="sub"><a href="#s-reserve2">7. Reserve for the job</a></li>
+      <li><a href="#stock">Keeping stock</a></li>
+      <li><a href="#suppliers">Suppliers</a></li>
+      <li><a href="#bills">Supplier bills</a></li>
+      <li><a href="#agent">Your agent: Parts — Colombo</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this chapter</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 3 · Chapter 3</p>
+<h1>The Storekeeper</h1>
+<p class="lede">How a garage's stores work, and how Garage Desk runs them: reserving parts for jobs, ordering what is missing, receiving deliveries and keeping stock at the right level.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan, Colombo garage</span></div>
+
+<div class="note"><b>Before this chapter</b>Read <a href="foundations.html#parts">Part 1: the flow of parts</a> and <a href="mechanic.html">The Mechanic</a>. This chapter picks up the parts Kamal asked for on Nimal Perera's Navara, <span class="plate">CAD-3390</span>.</div>
+
+<section id="role">
+<h2>The storekeeper's job</h2>
+<p>The storekeeper looks after one garage's stock of parts. In a small garage it is a part-time job for someone else; at Mitsubishi the Owner does it.</p>
+<ul>
+  <li><strong>Answer part requests</strong> from the workshop: set the part aside for the job, or order it.</li>
+  <li><strong>Order from suppliers</strong> with purchase orders, and <strong>receive</strong> deliveries into stock.</li>
+  <li><strong>Keep stock at the right level</strong>: enough that jobs are not held up, not so much that money sits on the shelf.</li>
+  <li><strong>Keep the supplier list</strong>: who supplies what, where to send orders, and their terms.</li>
+  <li><strong>File suppliers' bills</strong> against the orders they are for.</li>
+</ul>
+<p>The storekeeper sees what parts <em>cost</em> the garage, because ordering is about cost. Like mechanics, storekeepers do not see customers' phone numbers, emails or addresses.</p>
+<div class="note why"><b>Why stock levels matter</b>Every part on a shelf is money the garage has already spent and not yet earned back. Too little stock and a car waits days for a filter; too much and the garage's cash is tied up in boxes. The <strong>reorder level</strong> is the storekeeper's balance between the two.</div>
+</section>
+
+<section id="screen">
+<h2>Your screen</h2>
+<figure><a href="img/80-store-home.jpg" target="_blank" rel="noopener"><img src="img/80-store-home.jpg" alt="A storekeeper's home page with parts asked for and money to pay suppliers" loading="lazy"></a><figcaption><b>Screen S1</b>Sunil's home page. Four parts are asked for and not yet reserved; one part is at or below its reorder level. The two buttons are shortcuts to ordering and to supplier bills.</figcaption></figure>
+<p>The menu has the stores' four pages, <strong>Part requests</strong>, <strong>Stock</strong>, <strong>Purchase orders</strong> and <strong>Suppliers</strong>, plus <strong>Supplier bills</strong> under Money.</p>
+</section>
+
+<section id="story">
+<h2>A part from request to shelf</h2>
+<div class="note"><b>The example</b><strong>Sunil</strong> is the Colombo storekeeper. Kamal has asked for an oil filter, engine oil and a cabin filter for the 60,000 km service on <span class="plate">CAD-3390</span>, and a rear wiper motor, which is not in stock.</div>
+
+<h3 id="s-requests">1. See what was asked for</h3>
+<p>Open <strong>Part requests</strong>. The <strong>Asked for</strong> tab lists every request not yet dealt with, oldest first: the part, the quantity, a link to the job and when it was asked for.</p>
+<figure><a href="img/81-part-requests.jpg" target="_blank" rel="noopener"><img src="img/81-part-requests.jpg" alt="Part requests, Asked for tab, with four requests" loading="lazy"></a><figcaption><b>Screen S2</b>Kamal's four requests. "the job" opens the job, so you can see which car it is for.</figcaption></figure>
+
+<h3 id="s-reserve">2. Reserve from stock</h3>
+<p>For each part that is on the shelf, tap <span class="btn">Reserve from stock</span>. The part is set aside for that job: it still counts as <em>on hand</em>, but no longer as <em>free</em>, so nobody can promise it to another car. The request moves to the <strong>Reserved</strong> tab.</p>
+<figure><a href="img/83-reserved.jpg" target="_blank" rel="noopener"><img src="img/83-reserved.jpg" alt="Part requests, Reserved tab, with the oil filter, engine oil and cabin filter" loading="lazy"></a><figcaption><b>Screen S3</b>The three service parts, reserved for CAD-3390.</figcaption></figure>
+<p>Hand the reserved parts to the mechanic as your garage normally does.</p>
+
+<h3 id="s-short">3. When there is not enough</h3>
+<p>The rear wiper motor has none free. Reserving it is refused:</p>
+<figure><a href="img/82-reserve-refused.jpg" target="_blank" rel="noopener"><img src="img/82-reserve-refused.jpg" alt="Reserving the rear wiper motor refused: not enough free stock — draft a purchase order for it" loading="lazy"></a><figcaption><b>Screen S4</b>"not enough free stock — draft a purchase order for it". The request stays under <strong>Asked for</strong> until it can be reserved.</figcaption></figure>
+
+<h3 id="s-draft">4. Draft a purchase order</h3>
+<p>Open <strong>Purchase orders</strong> and tap <span class="btn">Draft an order</span>. Choose the supplier, search for each part, set the quantity, and <span class="btn">Save the draft</span>. Sunil orders two motors: one for Nimal's car, and one for the shelf, since the reorder level is one.</p>
+<figure><a href="img/85-draft-po.jpg" target="_blank" rel="noopener"><img src="img/85-draft-po.jpg" alt="Draft a purchase order: Lanka Auto Parts, rear wiper motor, quantity 2" loading="lazy"></a><figcaption><b>Screen S5</b>Drafting. Each line is priced at the part's cost price from the stock list.</figcaption></figure>
+<div class="note"><b>Ordering for one job</b>On <strong>Part requests</strong>, <span class="btn">Order it…</span> opens the same form with the job's part already on it, at the quantity asked for. An order drafted this way is linked to the request: the request moves to <strong>On order</strong>, and receiving the order reserves the part for the job, so step 7 is not needed. To order more for the shelf, add the part again as its own line. An order drafted from <strong>Purchase orders</strong>, as here, is not linked.</div>
+<p>A draft can be checked before anything leaves the garage. Nothing has been sent yet: the label says <span class="chip attention">Draft — not sent</span>.</p>
+
+<h3 id="s-send">5. Send it to the supplier</h3>
+<p>Open the draft and tap <span class="btn">Send to the supplier…</span>. Garage Desk asks you to confirm, because a sent order cannot be called back:</p>
+<figure><a href="img/87-send-confirm.jpg" target="_blank" rel="noopener"><img src="img/87-send-confirm.jpg" alt="Send this order? This emails the order to Lanka Auto Parts now. It cannot be unsent." loading="lazy"></a><figcaption><b>Screen S6</b>Sending is an <em>external</em> action: it reaches someone outside the company.</figcaption></figure>
+<p><span class="btn">Email it to the supplier</span> emails the order to the supplier's address on record, and the order is marked <span class="chip info">Sent</span>. The supplier receives this:</p>
+<figure><a href="img/97-po-email.jpg" target="_blank" rel="noopener"><img src="img/97-po-email.jpg" alt="The purchase order email as the supplier receives it" loading="lazy"></a><figcaption><b>Screen S7</b>The email, seen in the test mailbox the practice copy uses. The order's number is the first eight characters of its reference, here <span class="mono">347759b7</span>.</figcaption></figure>
+
+<h3 id="s-receive">6. The parts arrive</h3>
+<p>When the delivery comes, check it against the order. Then open the order, tap <span class="btn">The parts arrived…</span> and confirm with <span class="btn">Put the parts into stock</span>. Every line is added to stock at once.</p>
+<figure><a href="img/90-po-received.jpg" target="_blank" rel="noopener"><img src="img/90-po-received.jpg" alt="The purchase order marked Received, with drafted, sent and received times" loading="lazy"></a><figcaption><b>Screen S8</b>The order, <span class="chip good">Received</span>. Its header records when it was drafted, sent and received.</figcaption></figure>
+<div class="note stop"><b>Receive only what arrived</b>Receiving takes the whole order into stock. If part of a delivery is missing, do not receive the order until it is complete, and tell the supplier.</div>
+
+<h3 id="s-reserve2">7. Reserve for the job</h3>
+<p>The motors are now on the shelf, but Nimal's request is still under <strong>Asked for</strong>: an order drafted from <strong>Purchase orders</strong> is not linked to the request, so receiving it does not reserve the part. Go back to <strong>Part requests</strong> and tap <span class="btn">Reserve from stock</span> on the wiper motor. Then tell the mechanic it is ready.</p>
+<figure><a href="img/91-motor-reserved.jpg" target="_blank" rel="noopener"><img src="img/91-motor-reserved.jpg" alt="Part requests, Reserved tab, now including the rear wiper motor" loading="lazy"></a><figcaption><b>Screen S9</b>All four of Kamal's parts are reserved.</figcaption></figure>
+</section>
+
+<section id="stock">
+<h2>Keeping stock</h2>
+<p><strong>Stock</strong> lists every part the garage keeps. A storekeeper sees cost and selling prices, and can add parts and set reorder levels.</p>
+<figure><a href="img/84-store-stock.jpg" target="_blank" rel="noopener"><img src="img/84-store-stock.jpg" alt="The stock list with on hand, reserved, free, reorder level and cost and sell prices" loading="lazy"></a><figcaption><b>Screen S10</b>Stock as the storekeeper sees it. <strong>Free</strong> is on hand less reserved; a free count at or below the reorder level is shown in orange.</figcaption></figure>
+<ul>
+  <li><span class="btn">Add a part</span>: a new part number with its cost and selling price. It starts with none on hand; stock arrives only by receiving an order.</li>
+  <li><span class="btn">Reorder…</span>: the free level at which to order more, and the usual supplier.</li>
+  <li><strong>Only at or below the reorder level</strong>: tick this to see what needs ordering. Your home page counts the same parts.</li>
+</ul>
+<figure><a href="img/93-reorder.jpg" target="_blank" rel="noopener"><img src="img/93-reorder.jpg" alt="The reorder dialog for the rear wiper motor" loading="lazy"></a><figcaption><b>Screen S11</b>Setting the reorder level and usual supplier for one part.</figcaption></figure>
+</section>
+
+<section id="suppliers">
+<h2>Suppliers</h2>
+<p><strong>Suppliers</strong> lists the companies the garage buys from. Each has a name, an <strong>email for orders</strong> and its <strong>terms</strong>, such as "30 days" to pay. A supplier with no email address cannot be sent an order.</p>
+<figure><a href="img/92-suppliers.jpg" target="_blank" rel="noopener"><img src="img/92-suppliers.jpg" alt="The suppliers list" loading="lazy"></a><figcaption><b>Screen S12</b>Nissan's suppliers. Suppliers are shared by all the company's garages.</figcaption></figure>
+</section>
+
+<section id="bills">
+<h2>Supplier bills</h2>
+<p>A supplier bills for what it delivered. The storekeeper records each bill against the purchase order it is for; finance then pays it (the finance chapter covers paying). Recording is the check that the garage is charged only for what it ordered.</p>
+<p>Open <strong>Supplier bills → Enter a bill</strong>. The screen has two halves:</p>
+<figure><a href="img/103-enter-a-bill.jpg" target="_blank" rel="noopener"><img src="img/103-enter-a-bill.jpg" alt="The Enter a bill screen: an optional upload on the left, the bill's fields on the right" loading="lazy"></a><figcaption><b>Screen S13</b>Enter a bill. On the left, an optional upload of the supplier's bill; on the right, the bill itself.</figcaption></figure>
+<ol class="steps">
+  <li><strong>Choose the purchase order</strong> the bill is for. Garage Desk never guesses: nothing is chosen until you choose, unless the bill names its order.</li>
+  <li>Type the <strong>bill number</strong>, its <strong>date</strong>, one <strong>line</strong> per item (what, quantity, amount) and the <strong>total</strong>, as printed on the bill.</li>
+  <li>Optionally, <span class="btn">Upload the bill</span> first. It is kept with the bill, so anyone can check the figures against the paper later.</li>
+  <li>Tap <span class="btn">Record the bill…</span> and confirm.</li>
+</ol>
+<p>As you type, Garage Desk adds up the lines and warns you when they do not match the total:</p>
+<figure><a href="img/99-bill-mismatch.jpg" target="_blank" rel="noopener"><img src="img/99-bill-mismatch.jpg" alt="An uploaded bill beside its fields; the lines add up to 33,600 but the total says 36,000" loading="lazy"></a><figcaption><b>Screen S14</b>Sunil enters the bill for the two wiper motors beside its upload. A mistyped total shows at once: "Lines add up to LKR 33,600.00, not the total of LKR 36,000.00."</figcaption></figure>
+<figure><a href="img/100-bill-confirm.jpg" target="_blank" rel="noopener"><img src="img/100-bill-confirm.jpg" alt="Record this bill? A recorded bill cannot be changed." loading="lazy"></a><figcaption><b>Screen S15</b>Recording asks first: a recorded bill is permanent.</figcaption></figure>
+<p>Garage Desk then checks the bill against its order, and refuses it, naming every reason, unless:</p>
+<ul>
+  <li>its lines add up to its total;</li>
+  <li>the order was sent (or already received);</li>
+  <li>the total is no more than 1% above the order's;</li>
+  <li>this supplier's bill number has not been recorded before.</li>
+</ul>
+<p>The supplier is always the order's, so you never type it. Recorded bills appear on <strong>Supplier bills</strong> with what is still to pay:</p>
+<figure><a href="img/102-bills-to-pay.jpg" target="_blank" rel="noopener"><img src="img/102-bills-to-pay.jpg" alt="Supplier bills: LAP-20417 from Lanka Auto Parts, 33,600 still to pay" loading="lazy"></a><figcaption><b>Screen S16</b>Bill LAP-20417, recorded and waiting to be paid.</figcaption></figure>
+<div class="note"><b>"Read it for me"</b>An uploaded bill has a <span class="btn">Read it</span> button: the AI reads the document and fills the fields in for you to check and correct before you record it. The Parts agent reads each uploaded bill by itself too. Without the AI features the button says so plainly: "reading bills needs the AI features, which are not set up here — enter the bill by hand". Typing the bill in does the same job.</div>
+<div class="note why"><b>Why a person checks every figure</b>A bill is a demand for money. Recording it against the right order, at the right total, is what stops the garage paying twice, paying for parts it never ordered, or paying a price nobody agreed. That is why the order must be chosen deliberately, and why a recorded bill can never be edited.</div>
+</section>
+
+<section id="agent">
+<h2>Your agent: Parts — Colombo</h2>
+<p>The Parts agent does the storekeeper's routine work, under the storekeeper's eye. What it may not do alone comes to the storekeeper's <strong>Inbox</strong>.</p>
+<ul>
+  <li><strong>A part is asked for and it is on the shelf:</strong> it reserves it for the job, usually within seconds. <span class="btn">Reserve from stock</span> is then no longer offered: the request is already <em>Reserved</em>.</li>
+  <li><strong>It is not on the shelf:</strong> it drafts a purchase order to the part's usual supplier, linked to the request so the part is reserved when it arrives, and asks to send it. Sending to a supplier always needs a person's yes, so the request to send waits in your inbox. Approve it, and the order goes out as you.</li>
+  <li><strong>An order over LKR 50,000</strong> is beyond its limit: it asks you instead. So does anything odd, such as a request for 50 oil filters on one car.</li>
+  <li><strong>A supplier's bill is uploaded:</strong> it reads the document, matches it to its order by the reference on it, and records it, from what it read, never from figures it was told. If it cannot match it, or the lines do not add up, it asks you. You correct a bill with <span class="btn">Enter a bill</span>.</li>
+  <li><strong>Every day at 17:00</strong> it checks stock against reorder levels and drafts orders for anything low.</li>
+</ul>
+<figure><a href="img/302-parts-send-po.jpg" target="_blank" rel="noopener"><img src="img/302-parts-send-po.jpg" alt="An approved request from Parts — Colombo to send a purchase order, with what the agent did first: reserve refused, stock and suppliers read, order drafted, send stopped for confirmation" loading="lazy"></a><figcaption><b>Screen S17</b>The Parts agent's request to send an order, after Sunil approved it. <em>What the agent did first</em> tells the story: it tried to reserve (refused: not enough on the shelf), looked at stock and suppliers, drafted the order, and was stopped at sending.</figcaption></figure>
+<figure><a href="img/303-parts-bill-question.jpg" target="_blank" rel="noopener"><img src="img/303-parts-bill-question.jpg" alt="A question from Parts — Colombo: bill LAP-21005 totals 19,500 but its one line and the order are 16,800; it has not recorded it and asks what to do" loading="lazy"></a><figcaption><b>Screen S18</b>A bill the agent would not record: its total is LKR 2,700 more than its line and its order. It says what it found, what it did not do, and asks.</figcaption></figure>
+<div class="note"><b>Why the agent may not send an order</b>An order commits the company's money to a supplier, and an email cannot be unsent. Drafting is safe: a draft costs nothing. So the agent drafts freely within its limit, and a person sends. That holds even for rules: the CEO can let some agents act without asking under a rule, but never for sending an order ("purchase_order:send always asks a person").</div>
+<p>On the agent's page (under <strong>My agents</strong>) you can stop it with a reason and resume it, see its activity, and read what it is told every run (<a href="ceo.html#told">The CEO → An agent's page</a>). A request's <strong>Why this is asking you</strong> says which limit sent it to you, such as "Beyond its limit: Purchase orders up to LKR 50,000". When you correct an order before sending it, the change is kept but not taught: quantities and prices are true only for that order.</p>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Reserve more than is free</td><td class="say">not enough free stock — draft a purchase order for it</td><td>Order it, receive it, then reserve.</td></tr>
+<tr><td>Send an order to a supplier with no email</td><td class="say">this supplier has no email address — add one before sending</td><td>Add the email under Suppliers.</td></tr>
+<tr><td>Send an order twice</td><td class="say">purchase order is sent — only a draft can be sent</td><td>Nothing: it has gone.</td></tr>
+<tr><td>Receive an order not yet sent, or received already</td><td class="say">purchase order is draft — only a sent order is received</td><td>Send it first; or nothing, if already received.</td></tr>
+<tr><td>Draft an order with no lines, or a quantity of zero</td><td class="say">a purchase order needs at least one line</td><td>Add a part with a quantity.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>Words used in this chapter</h2>
+<dl class="words">
+  <dt>On hand</dt><dd>How many are physically on the shelf.</dd>
+  <dt>Reserved</dt><dd>On hand, but set aside for a job.</dd>
+  <dt>Free</dt><dd>On hand less reserved: what can still be promised.</dd>
+  <dt>Reorder level</dt><dd>When free stock falls to this, order more.</dd>
+  <dt>Purchase order</dt><dd>An order to a supplier: parts, quantities, cost. Draft, then sent, then received.</dd>
+  <dt>Receive</dt><dd>Take a delivered order into stock.</dd>
+  <dt>Supplier bill</dt><dd>What a supplier charges for an order. Recorded against the order, then paid by finance.</dd>
+  <dt>Terms</dt><dd>When a supplier expects to be paid, such as 30 days.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>sunil@nissan.example</code> (Storekeeper — Colombo).</p>
+
+<div class="ex"><h4>1. A part for the shelf</h4>
+<p>Add a new part: <span class="mono">26060-4BA0A</span> "Headlamp bulb H11", cost LKR 850, selling price LKR 1,500. Set its reorder level to 4 with Lanka Auto Parts as usual supplier. Then tick <strong>Only at or below the reorder level</strong>.</p>
+<details><summary>What to expect</summary><p>The bulb appears with 0 on hand and 0 free, in orange, and is in the filtered list. Your home page's count of parts at or below the reorder level goes up by one.</p></details></div>
+
+<div class="ex"><h4>2. Order, send, receive</h4>
+<p>Draft an order to Lanka Auto Parts for 10 headlamp bulbs. Look at the Drafts tab, then send it and receive it.</p>
+<details><summary>What to expect</summary><p>The draft totals LKR 8,500 (10 × 850). After sending it moves to the Sent tab; after receiving, to Received, and Stock shows 10 on hand and 10 free, no longer orange.</p></details></div>
+
+<div class="ex"><h4>3. A request that cannot be met</h4>
+<p>Sign in as Kamal and ask for 20 headlamp bulbs for Mohamed Rizwan's Leaf, <span class="plate">CBA-9020</span>, still checked in. Sign in as Sunil and try to reserve them.</p>
+<details><summary>What to expect</summary><p>Refused: "not enough free stock — draft a purchase order for it". Only 10 are free.</p></details></div>
+
+<div class="ex"><h4>4. An order with no email</h4>
+<p>Add a supplier "Jaffna Tyres" with no email address. Draft an order to it and try to send it.</p>
+<details><summary>What to expect</summary><p>The supplier shows "(no email)" in the drafting list. Sending is refused: "this supplier has no email address — add one before sending".</p></details></div>
+
+<div class="ex"><h4>5. Two views of the shelf</h4>
+<p>As Sunil, open <strong>Stock</strong> and note the columns. Then sign in as Kamal and open <strong>Stock</strong>.</p>
+<details><summary>What to expect</summary><p>Sunil sees a <em>Cost / sell</em> column, <span class="btn">Add a part</span> and <span class="btn">Reorder…</span>. Kamal sees the same parts and counts, with no prices and no buttons.</p></details></div>
+
+<div class="ex"><h4>6. A bill for the bulbs</h4>
+<p>Enter Lanka Auto Parts' bill LAP-20590 for the 10 headlamp bulbs from exercise 2: one line, 10 × LKR 850 = 8,500. Before choosing an order, look at <span class="btn">Record the bill…</span>. Type the total as 9,000, then correct it to 8,500. Choose the bulbs' order and record it.</p>
+<details><summary>What to expect</summary><p>The button stays disabled until an order is chosen: Garage Desk never picks one for you, because a bill under another order's total would be accepted against the wrong order, and could never be changed. With 9,000 the screen warns that the lines add up to LKR 8,500.00. Against the bulbs' order the bill records, and appears under Supplier bills with 8,500 to pay. (Exercise 2's order must exist first.)</p></details></div>
+<div class="ex"><h4>7. The agent orders, you send</h4>
+<p>As Kamal, ask for two rear wiper motors on a job in the workshop (one more than is free). Wait a minute, then as Sunil open <strong>Inbox</strong>, read what the Parts agent wants to send, and approve it. On <strong>Purchase orders</strong>, receive it.</p>
+<details><summary>What to expect</summary><p>The agent drafted an order for the one missing motor (LKR 16,800, within its limit), linked to Kamal's request, and asked to send it. After your approval it is <em>Sent</em>; once received, the motor is reserved for the job without you touching the request.</p></details></div>
+
+<div class="ex"><h4>8. A bill read for you</h4>
+<p>Photograph or scan a bill for the order from exercise 7 (or make one: supplier Lanka Auto Parts, a bill number, the order's reference, one rear wiper motor, LKR 16,800) and upload it: <strong>Supplier bills → Enter a bill</strong>, <span class="btn">Upload the bill</span>, then leave the page without recording anything. Wait two minutes and look at the bills to pay.</p>
+<details><summary>What to expect</summary><p>The Parts agent read the document and recorded the bill against its order: it appears with 16,800 to pay, and nothing waits under bills to record. Upload one whose lines do not add up to its total, and the agent asks you instead of recording it.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>Receiving does not reserve for waiting jobs</strong> when the order was drafted on this screen. Reserve each waiting request by hand afterwards.</li>
+  <li><strong>The Issued tab stays empty.</strong> Nothing records a part leaving the stores to be fitted; reserved parts stay reserved.</li>
+  <li>Orders are numbered by the first eight characters of an internal reference (<span class="mono">347759b7</span>), not by a running number.</li>
+  <li>An order is received whole; a part delivery cannot be received.</li>
+</ul>
+</section>
+
+<div class="next"><a href="mechanic.html">← Chapter 2: The Mechanic</a><a href="foreman.html">Chapter 4: The Foreman →</a></div>
+<footer>Garage Desk manual, Part 3, Chapter 3: The Storekeeper. Draft 1, 12 October 2026. Screens taken from a fresh Garage Desk deployment on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

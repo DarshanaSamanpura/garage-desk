@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garage Desk Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#parts">The eight parts</a></li>
+      <li><a href="#order">Reading order</a></li>
+      <li><a href="#copy">The practice copy</a></li>
+      <li><a href="#deploy">The deployment described</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual</p>
+<h1>Garage Desk Manual</h1>
+<p class="lede">A manual for someone who has never worked in a garage and has never seen Garage Desk. It explains the business first and the software second, because a screen makes sense only once you know what the work behind it is for.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>People and AI agents</span></div>
+
+<section id="parts">
+<h2>The eight parts</h2>
+<div class="parts" role="list">
+  <a class="part" role="listitem" href="foundations.html#part1"><b>Part 1 · The business</b><span>What a service station does, its people, and how cars, parts and money flow through it.</span></a>
+  <a class="part" role="listitem" href="foundations.html#part2"><b>Part 2 · How Garage Desk is organised</b><span>Companies, garages, the chart, positions, groups, hidden fields, permanent records.</span></a>
+  <a class="part" role="listitem" href="advisor.html"><b>Part 3 · A day in each role</b><span>The Service Advisor, the Mechanic, the Storekeeper, the Foreman, the Garage Manager, the Finance Officer and the CEO.</span></a>
+  <a class="part" role="listitem" href="full-story.html"><b>Part 4 · The full story</b><span>One car through every role over two days, then a second car for you to run yourself. About an hour.</span></a>
+  <a class="part" role="listitem" href="administration.html"><b>Part 5 · Administration</b><span>Bringing people in, groups and restrictions, a new post from start to finish, agents. For the CEO, the System Administrator and garage managers. About 45 minutes.</span></a>
+  <a class="part" role="listitem" href="reference.html"><b>Part 6 · Reference</b><span>Where to find each screen, who may do what, every rule and what Garage Desk says, common questions, the glossary and every limit of the pilot. For looking things up.</span></a>
+  <a class="part" role="listitem" href="how-it-works.html"><b>Part 7 · How it works</b><span>For developers: capabilities and the @requires decorator, entitlements, tools, business events, the event bus, agents and HippoDb, each shown in Garage Desk's own code, and how they work together. About 60 minutes.</span></a>
+  <a class="part" role="listitem" href="architecture.html"><b>Part 8 · Architecture</b><span>For developers: which parts of Garage Desk come from Cradle, the platform it is built on, which were built to Cradle's instructions, and which are Garage Desk's own. How the two fit together and how Cradle's changes arrive. About 30 minutes.</span></a>
+</div>
+</section>
+
+<section id="order">
+<h2>Reading order</h2>
+<ol class="steps">
+  <li><a href="foundations.html#part1">Part 1</a>, to learn the business. About 20 minutes.</li>
+  <li><a href="foundations.html#part2">Part 2</a>, to learn the ideas every screen rests on: positions, groups and what each position sees. About 25 minutes, plus five short exercises.</li>
+  <li><a href="advisor.html">The Service Advisor</a>, the role that touches every job, from booking to collection. About an hour with its exercises.</li>
+  <li><a href="mechanic.html">The Mechanic</a>, the same work from the workshop floor. About 30 minutes.</li>
+  <li><a href="storekeeper.html">The Storekeeper</a>, parts from request to shelf. About 30 minutes.</li>
+  <li><a href="foreman.html">The Foreman</a>, running the workshop floor. About 20 minutes.</li>
+  <li><a href="garage-manager.html">The Garage Manager</a>, large discounts, the cash-up and the week's numbers. About 30 minutes.</li>
+  <li><a href="finance.html">The Finance Officer</a>, receivables, paying suppliers and the company's numbers. About 25 minutes.</li>
+  <li><a href="ceo.html">The CEO</a>, the agents' requests, giving money back and appointing managers. About 30 minutes.</li>
+  <li><a href="full-story.html">Part 4</a>, one car through every role. About an hour.</li>
+  <li><a href="administration.html">Part 5</a>, if you will administer Garage Desk. About 45 minutes.</li>
+  <li><a href="reference.html">Part 6</a>, whenever you need to look something up.</li>
+  <li><a href="how-it-works.html">Part 7</a>, if you will develop Garage Desk: how capabilities, entitlements, tools, events, agents and memory work together. About 60 minutes.</li>
+  <li><a href="architecture.html">Part 8</a>, then, to see which of it comes from Cradle and which from Garage Desk. About 30 minutes.</li>
+</ol>
+<p>Each chapter ends with exercises and what you should see. Do them: Garage Desk is learned by using it.</p>
+</section>
+
+<section id="copy">
+<h2>The practice copy</h2>
+<p>The exercises run on a separate copy of Garage Desk with its own data, so nothing you do there touches real work. Ask whoever runs your Garage Desk for its address and the practice password.</p>
+<p><b>Each learner has a company of their own</b> there, so your work never mixes with anyone else's. Create it from the course's sidebar (<b>Your practice company</b>), and start a new one from the same place whenever you want a clean slate. It starts as the Nissan company below, with the same people, cars and history, but each person's sign-in carries your name: <code>kumari.ravi@nissan.example</code> for a learner called Ravi. The course shows your own sign-ins in every exercise.</p>
+<p>The names in this manual, and in its screenshots, are the original shared company's. In your own company, add your part before the <code>@</code>. The shared company has these people already appointed:</p>
+<div class="tbl"><table>
+<thead><tr><th>Sign in as</th><th>Position</th></tr></thead>
+<tbody>
+<tr><td><code>ceo@nissan.example</code></td><td>CEO</td></tr>
+<tr><td><code>kumari@nissan.example</code></td><td>Service Advisor — Colombo</td></tr>
+<tr><td><code>kamal@nissan.example</code></td><td>Mechanic — Colombo</td></tr>
+<tr><td><code>sunil@nissan.example</code></td><td>Storekeeper — Colombo</td></tr>
+<tr><td><code>nuwan@nissan.example</code></td><td>Foreman — Colombo</td></tr>
+<tr><td><code>priya@nissan.example</code></td><td>Garage Manager — Colombo</td></tr>
+<tr><td><code>anoma@nissan.example</code></td><td>Finance Officer</td></tr>
+<tr><td><code>dilani@nissan.example</code></td><td>Service Manager (appointed in <a href="ceo.html#appoint">The CEO</a>)</td></tr>
+<tr><td><code>ruwan@nissan.example</code></td><td>System Administrator (from <a href="administration.html#join">Part 5</a>)</td></tr>
+<tr><td><code>nadeesha@nissan.example</code></td><td>Receptionist — Colombo (from <a href="administration.html#post">Part 5</a>)</td></tr>
+</tbody></table></div>
+<p>Every other position is vacant. The cars followed through the chapters are already there: Ruwan Fernando's X-Trail (<span class="plate">CBH-7712</span>, the advisor), Nimal Perera's Navara (<span class="plate">CAD-3390</span>, the mechanic and the storekeeper), and Shanthi Jayasinghe's Sunny and Mohamed Rizwan's Leaf (<span class="plate">CAE-1185</span> and <span class="plate">CBA-9020</span>, the foreman and the garage manager). Each chapter's exercises say what they expect to find.</p>
+</section>
+
+<section id="deploy">
+<h2>The deployment this manual describes</h2>
+<p>People and agents work side by side in this garage. Each agent holds a position on the chart, beneath the person who supervises it: Intake drafts job cards, Customer Comms asks customers to approve prices and tells them their car is ready, Parts reserves and orders parts, Customer Care follows up, Receivables chases what is overdue, Operations Watch checks the company's health. An agent does only what it has been given, and anything it may not do alone (a text to a customer, an order over its limit) waits in its supervisor's <strong>Inbox</strong> for a person's yes. Each role's chapter shows the agent you will meet in that work. <span class="btn">Assistant</span> in the top bar helps with the screen you are on, and lets you talk to your agents (<a href="foundations.html#ai">Part 1</a>). <a href="ceo.html#agents">The CEO</a> and <a href="administration.html#agents">Part 5</a> cover managing the agents.</p>
+<div class="note why"><b>Every screen here is real</b>The screenshots come from a working copy of Garage Desk, set up from scratch as a new garage would be. The customers are made-up examples, but every step was actually done, in order.</div>
+</section>
+
+<footer>Garage Desk manual. Draft 1, 12 October 2026.</footer>
+</main>
+</div>
+</body>
+</html>

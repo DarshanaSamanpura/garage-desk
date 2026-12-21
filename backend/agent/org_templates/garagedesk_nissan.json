@@ -1,0 +1,377 @@
+{
+  "key": "garagedesk_nissan",
+  "name": "Garage Desk — Nissan",
+  "version": 2,
+  "description": "Nissan's starting chart (AGENT.md §3): a CEO, head office, a System Administrator and two garages (Colombo, Jaffna); business agents do intake, customer contact, follow-ups, parts and receivables, and one system agent watches the company's health.",
+  "positions": [
+    {
+      "key": "nissan_ceo",
+      "title": "CEO",
+      "description": "Runs Nissan and answers for the whole company.",
+      "reports_to": null,
+      "responsibilities": [
+        "Approves refunds, credit notes, write-offs and supplier payments",
+        "Pre-authorizes the agents' routine outside actions"
+      ],
+      "groups": [
+        "tenant_admins",
+        "company_managers",
+        "finance",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_service_manager",
+      "title": "Service Manager",
+      "description": "Service across both garages; supervises Intake, Customer Comms and Customer Care.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Oversees service quality and customer contact",
+        "Approves customer messages the agents draft"
+      ],
+      "groups": [
+        "company_managers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_finance_officer",
+      "title": "Finance Officer",
+      "description": "Invoices, payments, receivables, supplier bills and cash-ups across the garages; supervises Receivables.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Approves reminders and statements",
+        "Oversees cash-ups"
+      ],
+      "groups": [
+        "finance",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_system_admin",
+      "title": "System Administrator",
+      "system_administrator": true,
+      "description": "Runs the system for Nissan: access, the chart and the system agents.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Invites and removes people",
+        "Supervises Operations Watch and the Screen Assistant"
+      ],
+      "groups": [
+        "tenant_admins",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_vendor_support",
+      "title": "Vendor Support",
+      "description": "Read-only support account, invited and removable by the CEO; every action audited.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Reads to help diagnose problems",
+        "Changes nothing"
+      ],
+      "groups": [
+        "vendor_support"
+      ]
+    },
+    {
+      "key": "nissan_intake",
+      "title": "Intake",
+      "description": "Turns a booking or a check-in into a draft job card from the vehicle's history and due services.",
+      "reports_to": "nissan_service_manager",
+      "responsibilities": [
+        "Draft the job card's working notes",
+        "Never assigns or prices"
+      ],
+      "seat_type": "agent",
+      "pattern": "intake_and_triage"
+    },
+    {
+      "key": "nissan_customer_comms",
+      "title": "Customer Comms",
+      "description": "Drafts every customer message about a job and reads customers' SMS replies.",
+      "reports_to": "nissan_service_manager",
+      "responsibilities": [
+        "Ask customers to approve priced extra work",
+        "Tell customers their car is ready",
+        "Read YES replies: approval only for a clear yes"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "nissan_customer_care",
+      "title": "Customer Care",
+      "description": "Drafts follow-ups after a visit and service reminders when a vehicle is due.",
+      "reports_to": "nissan_service_manager",
+      "responsibilities": [
+        "Follow up after each visit",
+        "Remind customers when a service is due"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "nissan_receivables",
+      "title": "Receivables",
+      "description": "Chases overdue invoices and prepares month-start statements.",
+      "reports_to": "nissan_finance_officer",
+      "responsibilities": [
+        "Remind customers of overdue invoices",
+        "Send monthly statements"
+      ],
+      "seat_type": "agent",
+      "pattern": "chase_and_coordinate"
+    },
+    {
+      "key": "nissan_operations_watch",
+      "title": "Operations Watch",
+      "description": "A daily read-only health check of the company: stuck work, overdue inbox items, agents near budget and data gaps, summarised for the System Administrator.",
+      "reports_to": "nissan_system_admin",
+      "responsibilities": [
+        "Report jobs, part requests and purchase orders waiting too long",
+        "Report overdue inbox items and agents near their budget",
+        "Report missing data (no next-service date, no contact details)"
+      ],
+      "seat_type": "agent",
+      "pattern": "watch_and_alert",
+      "layer": "system"
+    },
+    {
+      "key": "nissan_colombo_garage_manager",
+      "title": "Garage Manager — Colombo",
+      "description": "Runs the Colombo garage: its people, its work and its takings.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Approves discounts above 10%",
+        "Closes the day's cash-up",
+        "Changes the chart beneath this seat"
+      ],
+      "groups": [
+        "garage_managers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_advisor_1",
+      "title": "Service Advisor — Colombo",
+      "description": "Front desk: bookings, check-in, estimates, customer contact, invoices and payment at collection.",
+      "reports_to": "nissan_colombo_garage_manager",
+      "responsibilities": [
+        "Book cars in and check them in",
+        "Keep the customer informed",
+        "Invoice and take payment at collection"
+      ],
+      "groups": [
+        "advisors",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_advisor_2",
+      "title": "Service Advisor — Colombo",
+      "description": "Front desk: bookings, check-in, estimates, customer contact, invoices and payment at collection.",
+      "reports_to": "nissan_colombo_garage_manager",
+      "responsibilities": [
+        "Book cars in and check them in",
+        "Keep the customer informed",
+        "Invoice and take payment at collection"
+      ],
+      "groups": [
+        "advisors",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_foreman",
+      "title": "Foreman — Colombo",
+      "description": "Leads the workshop: assigns jobs to mechanics and signs off work.",
+      "reports_to": "nissan_colombo_garage_manager",
+      "responsibilities": [
+        "Assign jobs",
+        "Sign off work"
+      ],
+      "groups": [
+        "foremen",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_mechanic_1",
+      "title": "Mechanic — Colombo",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "nissan_colombo_foreman",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_mechanic_2",
+      "title": "Mechanic — Colombo",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "nissan_colombo_foreman",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_storekeeper",
+      "title": "Storekeeper — Colombo",
+      "description": "Garage stock, purchase orders, receiving parts and supplier bills.",
+      "reports_to": "nissan_colombo_garage_manager",
+      "responsibilities": [
+        "Approve purchase orders and their sending",
+        "Receive parts",
+        "Check supplier bills"
+      ],
+      "groups": [
+        "storekeepers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_colombo_parts",
+      "title": "Parts — Colombo",
+      "description": "Reserves parts for a job, drafts purchase orders when stock is short, and files supplier bills against their PO.",
+      "reports_to": "nissan_colombo_storekeeper",
+      "responsibilities": [
+        "Reserve requested parts from stock",
+        "Draft purchase orders up to LKR 50,000",
+        "Read and record supplier bills"
+      ],
+      "seat_type": "agent",
+      "pattern": "match_and_reconcile"
+    },
+    {
+      "key": "nissan_jaffna_garage_manager",
+      "title": "Garage Manager — Jaffna",
+      "description": "Runs the Jaffna garage: its people, its work and its takings.",
+      "reports_to": "nissan_ceo",
+      "responsibilities": [
+        "Approves discounts above 10%",
+        "Closes the day's cash-up",
+        "Changes the chart beneath this seat"
+      ],
+      "groups": [
+        "garage_managers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_advisor_1",
+      "title": "Service Advisor — Jaffna",
+      "description": "Front desk: bookings, check-in, estimates, customer contact, invoices and payment at collection.",
+      "reports_to": "nissan_jaffna_garage_manager",
+      "responsibilities": [
+        "Book cars in and check them in",
+        "Keep the customer informed",
+        "Invoice and take payment at collection"
+      ],
+      "groups": [
+        "advisors",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_advisor_2",
+      "title": "Service Advisor — Jaffna",
+      "description": "Front desk: bookings, check-in, estimates, customer contact, invoices and payment at collection.",
+      "reports_to": "nissan_jaffna_garage_manager",
+      "responsibilities": [
+        "Book cars in and check them in",
+        "Keep the customer informed",
+        "Invoice and take payment at collection"
+      ],
+      "groups": [
+        "advisors",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_foreman",
+      "title": "Foreman — Jaffna",
+      "description": "Leads the workshop: assigns jobs to mechanics and signs off work.",
+      "reports_to": "nissan_jaffna_garage_manager",
+      "responsibilities": [
+        "Assign jobs",
+        "Sign off work"
+      ],
+      "groups": [
+        "foremen",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_mechanic_1",
+      "title": "Mechanic — Jaffna",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "nissan_jaffna_foreman",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_mechanic_2",
+      "title": "Mechanic — Jaffna",
+      "description": "Works job cards: records work and parts, reports extra work found.",
+      "reports_to": "nissan_jaffna_foreman",
+      "responsibilities": [
+        "Record work done",
+        "Ask for parts",
+        "Report extra work"
+      ],
+      "groups": [
+        "mechanics",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_storekeeper",
+      "title": "Storekeeper — Jaffna",
+      "description": "Garage stock, purchase orders, receiving parts and supplier bills.",
+      "reports_to": "nissan_jaffna_garage_manager",
+      "responsibilities": [
+        "Approve purchase orders and their sending",
+        "Receive parts",
+        "Check supplier bills"
+      ],
+      "groups": [
+        "storekeepers",
+        "assistant_owners"
+      ]
+    },
+    {
+      "key": "nissan_jaffna_parts",
+      "title": "Parts — Jaffna",
+      "description": "Reserves parts for a job, drafts purchase orders when stock is short, and files supplier bills against their PO.",
+      "reports_to": "nissan_jaffna_storekeeper",
+      "responsibilities": [
+        "Reserve requested parts from stock",
+        "Draft purchase orders up to LKR 50,000",
+        "Read and record supplier bills"
+      ],
+      "seat_type": "agent",
+      "pattern": "match_and_reconcile"
+    }
+  ]
+}

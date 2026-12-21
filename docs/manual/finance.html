@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Finance Officer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#role">The finance officer's job</a></li>
+      <li><a href="#screen">Your screen</a></li>
+      <li><a href="#in">Money in: receivables</a></li>
+      <li class="sub"><a href="#r-list">Who owes what</a></li>
+      <li class="sub"><a href="#r-chase">Chasing an overdue invoice</a></li>
+      <li class="sub"><a href="#r-due">Changing when an invoice is due</a></li>
+      <li class="sub"><a href="#r-statement">Statements</a></li>
+      <li><a href="#out">Money out: paying suppliers</a></li>
+      <li><a href="#cash">Cash-ups across garages</a></li>
+      <li><a href="#numbers">The company's numbers</a></li>
+      <li><a href="#back">Giving money back</a></li>
+      <li><a href="#agent">Your agent: Receivables</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this chapter</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 3 · Chapter 6</p>
+<h1>The Finance Officer</h1>
+<p class="lede">The finance officer looks after the company's money across every garage: what customers owe, what the company owes its suppliers, and whether each day's cash adds up.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan, head office</span></div>
+
+<div class="note"><b>Before this chapter</b>Read <a href="foundations.html#money">Part 1: the flow of money</a>, and the cash-up in <a href="garage-manager.html#cashup">The Garage Manager</a>.</div>
+
+<section id="role">
+<h2>The finance officer's job</h2>
+<p>The finance officer works at head office, not in a garage, so they see the money of every garage in the company. They do not see the workshop: jobs, the job board and stock are not theirs.</p>
+<ul>
+  <li><strong>Receivables:</strong> know who owes the company money, chase what is overdue, and send monthly statements.</li>
+  <li><strong>Payables:</strong> pay suppliers' bills once they are recorded against their orders.</li>
+  <li><strong>Cash-ups:</strong> check each garage's days, and close a day for a garage when needed.</li>
+  <li><strong>Numbers:</strong> the company's week: invoiced, collected, overdue.</li>
+</ul>
+<div class="note why"><b>Why chase so carefully</b>A garage has already paid for the parts and the mechanics' time on every job it invoices. An unpaid invoice is the garage's own money, lent to a customer for nothing. Fourteen days is the agreed credit; after that, a polite and prompt reminder is part of good service.</div>
+</section>
+
+<section id="screen">
+<h2>Your screen</h2>
+<figure><a href="img/130-fin-home.jpg" target="_blank" rel="noopener"><img src="img/130-fin-home.jpg" alt="The finance officer's home page: money overdue and supplier bills to pay, and the week" loading="lazy"></a><figcaption><b>Screen N1</b>Anoma's home page. The <strong>Money</strong> card shows LKR 64,000 overdue, in red, and LKR 33,600 to pay on one supplier bill.</figcaption></figure>
+<p>The menu is mostly <strong>Money</strong>: invoices and receivables, cash-up, supplier bills and reports. <strong>Customers &amp; vehicles</strong> is there to look a customer up.</p>
+</section>
+
+<section id="in">
+<h2>Money in: receivables</h2>
+
+<h3 id="r-list">Who owes what</h3>
+<p><strong>Invoices &amp; receivables</strong> has three tabs: <strong>Owed</strong> (anything not yet settled), <strong>Overdue</strong> (owed and past its due date) and <strong>All</strong>.</p>
+<figure><a href="img/131-receivables.jpg" target="_blank" rel="noopener"><img src="img/131-receivables.jpg" alt="Invoices and receivables, Owed: COL-00003, due 6 Oct, overdue, 64,000 owed" loading="lazy"></a><figcaption><b>Screen N2</b>One invoice is still owed, and it is overdue. (In the practice copy its due date was moved into the past with <span class="btn">Change due date…</span>, so that one would be overdue.)</figcaption></figure>
+<p>An invoice is due 14 days after it is issued. The day after that, it is overdue, counted in Colombo's calendar.</p>
+
+<h3 id="r-chase">Chasing an overdue invoice</h3>
+<p>Open the invoice. It shows the lines, what has been paid, the balance and every payment or correction so far.</p>
+<figure><a href="img/133-overdue-invoice.jpg" target="_blank" rel="noopener"><img src="img/133-overdue-invoice.jpg" alt="Invoice COL-00003: 64,000 owed, due 6 Oct, with Remind them and Send a statement" loading="lazy"></a><figcaption><b>Screen N3</b>Invoice COL-00003, Dinesh Wickramasinghe's timing chain: LKR 64,000 owed, nothing paid.</figcaption></figure>
+<p>Under <strong>The customer</strong>, tap <span class="btn">Remind them…</span>. Garage Desk shows what will happen and asks first, because an email cannot be unsent:</p>
+<figure><a href="img/134-remind.jpg" target="_blank" rel="noopener"><img src="img/134-remind.jpg" alt="Remind the customer? This emails the customer now about the LKR 64,000 owed on COL-00003." loading="lazy"></a><figcaption><b>Screen N4</b>The reminder is emailed straight away.</figcaption></figure>
+<ul>
+  <li>Only an <strong>overdue</strong> invoice with something still owed gets a reminder.</li>
+  <li>At most <strong>one reminder a day</strong> per invoice; a second the same day is refused.</li>
+  <li>When the customer phones to pay, take the payment on the invoice as the advisor does (<span class="btn">Take a payment</span>).</li>
+</ul>
+
+<h3 id="r-due">Changing when an invoice is due</h3>
+<p>Sometimes fourteen days is not what was agreed: a regular customer is given thirty days, or a customer who phones with a good reason is given another week. Finance and the CEO can change when an issued invoice falls due. It is the one thing about an issued invoice that can change; its lines and total never do.</p>
+<ol>
+  <li>Open the invoice and tap <span class="btn">Change due date…</span> at the top. It is offered only while something is still owed.</li>
+  <li>Choose the new <strong>Due on</strong> date, and under <strong>Why</strong> write who agreed what.</li>
+  <li>Tap <span class="btn">Change the due date</span>.</li>
+</ol>
+<figure><a href="img/134b-due-date.jpg" target="_blank" rel="noopener"><img src="img/134b-due-date.jpg" alt="Change when COL-00003 is due: the Due on date and Why, with Change the due date" loading="lazy"></a><figcaption><b>Screen N5</b>New terms for COL-00003. Any date can be chosen: a date before today makes the invoice overdue at once.</figcaption></figure>
+<p>The change counts straight away. A date in the future takes the invoice off the Overdue tab, and a reminder is refused until it falls due again. Every change stays on the invoice under <strong>Due date changes</strong>: the old date, the new one, the reason and when.</p>
+<figure><a href="img/134c-due-changes.jpg" target="_blank" rel="noopener"><img src="img/134c-due-changes.jpg" alt="Due date changes on COL-00003: each change with its old and new date and the reason" loading="lazy"></a><figcaption><b>Screen N6</b>Under the payments, every change to the due date, oldest first. Nothing is overwritten.</figcaption></figure>
+<div class="note"><b>Why the reason is kept</b>Moving a due date changes what gets chased. Without a written reason, an overdue debt could quietly leave the Overdue tab. The record shows who moved it, when and why. No agent is given this: terms are agreed by a person.</div>
+
+<h3 id="r-statement">Statements</h3>
+<p><span class="btn">Send a statement…</span> emails the customer a list of <em>every</em> invoice they still owe on, with the total. A statement goes once a month per customer, and never to a customer who owes nothing.</p>
+<figure><a href="img/140-reminder-email.jpg" target="_blank" rel="noopener"><img src="img/140-reminder-email.jpg" alt="The statement email to Dinesh Wickramasinghe, with the reminder below it in the mailbox" loading="lazy"></a><figcaption><b>Screen N7</b>What the customer receives: the statement for October, and below it in the list, "Invoice COL-00003 is overdue". (Seen in the practice copy's test mailbox.)</figcaption></figure>
+</section>
+
+<section id="out">
+<h2>Money out: paying suppliers</h2>
+<p>The storekeeper records each supplier's bill against its purchase order (<a href="storekeeper.html#bills">The Storekeeper</a>). Finance pays it. <strong>Supplier bills</strong> lists the recorded bills still to pay:</p>
+<figure><a href="img/136-bills-to-pay.jpg" target="_blank" rel="noopener"><img src="img/136-bills-to-pay.jpg" alt="Supplier bills: LAP-20417 from Lanka Auto Parts, 33,600 still to pay, with Pay" loading="lazy"></a><figcaption><b>Screen N8</b>The bill for the two wiper motors, LKR 33,600, still to pay.</figcaption></figure>
+<p>Tap <span class="btn">Pay…</span>, check the amount (it defaults to what is still owed; a part payment is allowed), choose how it was paid, and confirm:</p>
+<figure><a href="img/137-pay-supplier.jpg" target="_blank" rel="noopener"><img src="img/137-pay-supplier.jpg" alt="Pay Lanka Auto Parts for LAP-20417: amount 33,600, by bank, Pay — it cannot be undone" loading="lazy"></a><figcaption><b>Screen N9</b>Paying is permanent: the button says so.</figcaption></figure>
+<figure><a href="img/138-bill-paid.jpg" target="_blank" rel="noopener"><img src="img/138-bill-paid.jpg" alt="Supplier bills with Only bills still to pay unticked: LAP-20417, 0.00 still to pay" loading="lazy"></a><figcaption><b>Screen N10</b>Paid. Untick <strong>Only bills still to pay</strong> to see paid bills: LAP-20417 now has 0.00 still to pay.</figcaption></figure>
+<div class="note why"><b>Why the storekeeper records and finance pays</b>Two people, two checks: the storekeeper confirms the bill matches what was ordered and delivered, and finance decides when the money leaves. Neither alone can both approve a bill and pay it.</div>
+</section>
+
+<section id="cash">
+<h2>Cash-ups across garages</h2>
+<p>Finance sees every garage's closed days on <strong>Cash-up</strong>, and can close a day for any garage: choose the <strong>Garage</strong> first. Everything else works as in <a href="garage-manager.html#cashup">the garage manager's chapter</a>: the takings and expected cash are shown before the count, closing asks first, and a closed day takes no more money.</p>
+<p>Read the <strong>Why</strong> column of every closed day with a difference. The same explanation week after week from the same garage deserves a question.</p>
+</section>
+
+<section id="numbers">
+<h2>The company's numbers</h2>
+<p><strong>Reports</strong> shows the same weekly figures as a garage manager sees, for <em>every</em> garage together.</p>
+<figure><a href="img/139-fin-reports.jpg" target="_blank" rel="noopener"><img src="img/139-fin-reports.jpg" alt="Reports for the whole company: 58,490 invoiced and collected, one overdue invoice of 64,000" loading="lazy"></a><figcaption><b>Screen N11</b>The company's week: Colombo and Jaffna together. The overdue invoice shows in red. Finance can export <em>Invoices</em> and <em>Customers</em> as CSV; the workshop's lists are not finance's.</figcaption></figure>
+</section>
+
+<section id="back">
+<h2>Giving money back</h2>
+<p>Refunds, credit notes and write-offs all give money back, or give up money owed. In Garage Desk only the <strong>CEO</strong> (the Owner at Mitsubishi) can make them, even though finance often prepares the case: what went wrong, how much, and why.</p>
+<p>When a customer was overcharged, or will never pay, write the case up and pass it to the CEO. <a href="ceo.html#back">The CEO's chapter</a> covers the three corrections.</p>
+</section>
+
+<section id="agent">
+<h2>Your agent: Receivables</h2>
+<p>Receivables chases what customers owe. It never takes a payment, gives a refund or writes a debt off.</p>
+<ul>
+  <li><strong>When an invoice becomes overdue</strong> it asks to send the customer a reminder. A reminder is an email to a customer, so the request waits in the finance officer's <strong>Inbox</strong>; approve it and it goes, once that day, as you.</li>
+  <li><strong>Once an invoice is more than 14 days overdue</strong>, and no reminder went in the last 7 days, it sends the reminder <em>without asking</em>, under the CEO's reminder rule. Each one shows in the invoice's history: "without asking, under the rule … set by …". Earlier reminders, and every statement, still ask you.</li>
+  <li><strong>On the 1st of each month at 08:00</strong> it prepares a statement for every customer with an open balance, each waiting for your yes.</li>
+  <li><strong>It reads what you changed.</strong> When a due date was moved, it can ask you about it before chasing; in the practice copy it asked whether COL-00003's due-date history looked right.</li>
+</ul>
+<figure><a href="img/304-receivables-reminder.jpg" target="_blank" rel="noopener"><img src="img/304-receivables-reminder.jpg" alt="Receivables asks to send the reminder for one invoice: what will happen if approved, and what it did first" loading="lazy"></a><figcaption><b>Screen N12</b>Receivables' request to send a reminder. It names the invoice; the email is Garage Desk's standard reminder, the same as <span class="btn">Remind them…</span> sends.</figcaption></figure>
+<figure><a href="img/323-reminder-asks.jpg" target="_blank" rel="noopener"><img src="img/323-reminder-asks.jpg" alt="A reminder request for COL-00003 with Why this is asking you: a person decides, it reaches outside Garage Desk" loading="lazy"></a><figcaption><b>Screen N13</b>COL-00003 is 12 days overdue, under the rule's 14, so <strong>Why this is asking you</strong> says a person decides. (In the practice copy this one waited past its 24 hours and moved up to the CEO.)</figcaption></figure>
+<p>Reminders and statements are never taught from a correction: the text is fixed, so a change can only be to which invoice or customer, true only that once. On Receivables' page (under <strong>My agents</strong>) you can stop it, see its activity, and read what it is told every run, as the CEO can (<a href="ceo.html#told">The CEO → An agent's page</a>).</p>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Remind about an invoice not yet overdue, or paid</td><td class="say">only an overdue invoice with something still owed gets a reminder</td><td>Wait until it is overdue.</td></tr>
+<tr><td>Send the same reminder twice in a day, or a second statement in a month</td><td class="say">this message was already sent for this case — not sending it twice</td><td>Nothing: it has gone. Phone the customer instead.</td></tr>
+<tr><td>Send a statement to a customer who owes nothing</td><td class="say">this customer owes nothing — no statement to send</td><td>Nothing to chase.</td></tr>
+<tr><td>Change the due date of an invoice with nothing owed</td><td class="say">nothing is owed on this invoice, so when it falls due no longer matters</td><td>Nothing to change.</td></tr>
+<tr><td>Pay a supplier more than the bill still owes</td><td class="say">that is more than the LKR 0.00 outstanding</td><td>Check Still to pay first.</td></tr>
+<tr><td>Take a payment after that garage's day is closed</td><td class="say">today's cash-up for colombo is already closed — no more payments or refunds there until tomorrow</td><td>Take it tomorrow.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>Words used in this chapter</h2>
+<dl class="words">
+  <dt>Receivables</dt><dd>Money customers owe the company: every invoice not yet settled.</dd>
+  <dt>Due date</dt><dd>The day an invoice must be paid by: 14 days after issue, unless finance or the CEO changed it, with a reason.</dd>
+  <dt>Overdue</dt><dd>Owed and past its due date.</dd>
+  <dt>Reminder</dt><dd>An email to the customer about one overdue invoice. At most once a day.</dd>
+  <dt>Statement</dt><dd>An email listing everything a customer owes. At most once a month.</dd>
+  <dt>Payables</dt><dd>Money the company owes suppliers: recorded bills not yet paid.</dd>
+  <dt>Settled</dt><dd>Nothing more owed: paid, credited or written off.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>anoma@nissan.example</code> (Finance Officer).</p>
+
+<div class="ex"><h4>1. Twice in one day</h4>
+<p>Open COL-00003 and remind Dinesh again.</p>
+<details><summary>What to expect</summary><p>If a reminder already went today: "this message was already sent for this case — not sending it twice". Tomorrow it would go.</p></details></div>
+
+<div class="ex"><h4>2. A paid invoice</h4>
+<p>On the <strong>All</strong> tab, open COL-00001 (Ruwan Fernando's, paid by card) and look for <span class="btn">Remind them…</span>.</p>
+<details><summary>What to expect</summary><p>The invoice shows nothing owed, and there is no <span class="btn">Remind them…</span>: there is nothing to chase.</p></details></div>
+
+<div class="ex"><h4>3. Pay a supplier in two parts</h4>
+<p>If the storekeeper recorded the headlamp bulbs bill (LAP-20590, LKR 8,500, the storekeeper's exercise 6), pay LKR 5,000 by bank, then try to pay LKR 5,000 again.</p>
+<details><summary>What to expect</summary><p>The first payment leaves LKR 3,500 still to pay. The second is refused: "that is more than the LKR 3,500.00 outstanding". Pay 3,500 to settle it.</p></details></div>
+
+<div class="ex"><h4>4. Close Jaffna's day</h4>
+<p>On <strong>Cash-up</strong>, choose Garage <em>Jaffna</em>. What does Garage Desk expect in the drawer? Count exactly that and close the day.</p>
+<details><summary>What to expect</summary><p>LKR 0 expected: Thanuja Sivakumar paid for her battery by card, and her refund went to her bank, so neither touches the drawer. (On the day your practice company was created, the takings list them; on a later day Jaffna has taken nothing.) Counted 0 matches, so no reason is needed. After closing, Jaffna takes no more payments today.</p></details></div>
+
+<div class="ex"><h4>5. Not finance's</h4>
+<p>Look for the job board, stock, and a refund button on an invoice.</p>
+<details><summary>What to expect</summary><p>None are there: the workshop and stock are the garages', and refunds are the CEO's. <strong>My access</strong> lists exactly what finance holds.</p></details></div>
+
+<div class="ex"><h4>6. New terms</h4>
+<p>Open COL-00003 and read <strong>Due date changes</strong>: why is it overdue? Then tap <span class="btn">Change due date…</span>, move it to a day next month with a reason ("Mr Wickramasinghe will pay in full at the month end"), and look at the Overdue tab. Try <span class="btn">Remind them…</span>. Then change it back to a day before today, with a reason: other exercises chase it.</p>
+<details><summary>What to expect</summary><p>The first change is your practice company's starting data, moving it into the past. Moved into next month, COL-00003 leaves the Overdue tab, and the reminder is refused: "only an overdue invoice with something still owed gets a reminder". Moved back, it is overdue again. The invoice now lists three changes, each with its reason.</p></details></div>
+<div class="ex"><h4>7. Approve a reminder</h4>
+<p>Open <strong>Inbox</strong>. Find Receivables' request to remind Dinesh Wickramasinghe about COL-00003, check which invoice it names, and approve it. Then open COL-00003 and press <span class="btn">Remind them…</span> yourself.</p>
+<details><summary>What to expect</summary><p>Approving sends the reminder as you; find it in the practice mailbox at <strong>http://localhost:8025</strong>. Your own reminder is then refused: "this message was already sent for this case — not sending it twice". One reminder a day, whoever sends it.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>No payment run.</strong> Suppliers are paid bill by bill; there is no "pay everything due this week".</li>
+  <li><strong>No supplier statement or ageing report.</strong> Overdue customers are listed; there is no 30/60/90-day breakdown.</li>
+  <li>The invoice page shows an internal reference code (such as <span class="mono">invoice:24c9…</span>) beside the customer buttons; ignore it.</li>
+</ul>
+</section>
+
+<div class="next"><a href="garage-manager.html">← Chapter 5: The Garage Manager</a><a href="ceo.html">Chapter 7: The CEO →</a></div>
+<footer>Garage Desk manual, Part 3, Chapter 6: The Finance Officer. Draft 1, 12 October 2026. Screens taken from a fresh Garage Desk deployment on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

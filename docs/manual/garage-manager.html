@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Garage Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#role">The garage manager's job</a></li>
+      <li><a href="#screen">Your screen</a></li>
+      <li><a href="#discount">Approving a large discount</a></li>
+      <li><a href="#rate">Your garage's labour rate</a></li>
+      <li><a href="#cashup">Closing the day: the cash-up</a></li>
+      <li class="sub"><a href="#c-why">Why a cash-up</a></li>
+      <li class="sub"><a href="#c-how">How to close a day</a></li>
+      <li class="sub"><a href="#c-diff">When the cash does not match</a></li>
+      <li><a href="#week">The week's numbers</a></li>
+      <li><a href="#people">Your people and the chart</a></li>
+      <li><a href="#cover">Covering for your staff</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this chapter</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 3 · Chapter 5</p>
+<h1>The Garage Manager</h1>
+<p class="lede">The garage manager runs one garage: its people, its daily money, the decisions above the staff's limits, and the numbers that show how the garage is doing.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan, Colombo garage</span></div>
+
+<div class="note"><b>Before this chapter</b>Read the four chapters before it. A garage manager can do everything an advisor, a foreman and a storekeeper can, in their own garage, so this chapter covers only what is theirs alone.</div>
+
+<section id="role">
+<h2>The garage manager's job</h2>
+<ul>
+  <li><strong>Decide above the staff's limits.</strong> A discount above 10% is the manager's call.</li>
+  <li><strong>Close each day's money.</strong> The cash-up: is the cash in the drawer what the day's payments say it should be?</li>
+  <li><strong>Watch the numbers.</strong> Jobs, money invoiced and collected, how much of the mechanics' time was sold, and what is stuck.</li>
+  <li><strong>Look after the people</strong> and their part of the chart: who holds which position in the garage.</li>
+  <li><strong>Cover</strong> for any member of staff who is away.</li>
+</ul>
+<p>A garage manager sees everything in their own garage, including what parts cost and the cash-up, and nothing in any other garage. Paying suppliers, refunds, credit notes and write-offs belong to head office (finance and the CEO).</p>
+</section>
+
+<section id="screen">
+<h2>Your screen</h2>
+<figure><a href="img/120-gm-home.jpg" target="_blank" rel="noopener"><img src="img/120-gm-home.jpg" alt="The garage manager's home page with quick actions and cards for jobs, parts, money and the week" loading="lazy"></a><figcaption><b>Screen G1</b>Priya's home page. The quick actions are the advisor's and the storekeeper's. The cards add <strong>Money</strong> (overdue invoices, supplier bills to pay) and <strong>This week</strong>.</figcaption></figure>
+<p>The menu is the widest in the garage: Workshop, Parts, Money (including <strong>Cash-up</strong> and <strong>Reports</strong>) and Organisation.</p>
+</section>
+
+<section id="discount">
+<h2>Approving a large discount</h2>
+<p>An advisor may give up to 10% off an estimate. Above that, Garage Desk refuses the advisor with "Not permitted: this needs estimate:apply_large_discount.", the permission only garage managers (and head office) hold. The advisor asks the manager, who opens the job and applies it.</p>
+<div class="note"><b>The example</b>On Shanthi Jayasinghe's Sunny, <span class="plate">CAE-1185</span>, Kamal found a frayed handbrake cable. Kumari priced it at LKR 12,000. Shanthi is a regular customer, and the car was already late, so Priya, the Colombo garage manager, agrees 15% off.</div>
+<figure><a href="img/121-large-discount.jpg" target="_blank" rel="noopener"><img src="img/121-large-discount.jpg" alt="Apply a discount: 15%" loading="lazy"></a><figcaption><b>Screen G2</b>On the estimate, <span class="btn">Apply a discount</span>, then 15. For a garage manager there is no 10% ceiling.</figcaption></figure>
+<figure><a href="img/122-discounted.jpg" target="_blank" rel="noopener"><img src="img/122-discounted.jpg" alt="The estimate now 10,200, shown as 12,000 less 15%, and the job's money panel" loading="lazy"></a><figcaption><b>Screen G3</b>The estimate reads LKR 10,200.00, "12,000.00 less 15%". The <strong>Money on this job</strong> panel shows what the invoice will be if the customer agrees. The customer still has to say yes to the new price.</figcaption></figure>
+<div class="note why"><b>Why discounts have a ceiling</b>A discount is margin given away. Ten per cent lets the front desk keep a customer happy without asking; beyond that it is a business decision, and the person accountable for the garage's results makes it.</div>
+</section>
+
+<section id="rate">
+<h2>Your garage's labour rate</h2>
+<p>Estimates price labour at each operation's standard hours times the garage's hourly rate. The operations are the company's <strong>Labour list</strong> (under Workshop), kept by the Service Manager; the rate is yours to set. Open the Labour list and press <span class="btn">Set</span> beside your garage's rate. You see and set only your own garage's. Estimates already priced keep the rate they were priced with; until a rate is set, an advisor who prices labour is told "colombo has no labour rate yet".</p>
+</section>
+
+<section id="cashup">
+<h2>Closing the day: the cash-up</h2>
+
+<h3 id="c-why">Why a cash-up</h3>
+<p>Every payment taken during the day is recorded in Garage Desk. At the end of the day, the cash in the drawer should equal the cash payments recorded, less any cash refunds. If it does not, something happened: wrong change, a payment recorded as card that was cash, or worse. The cash-up finds out the same day, while people still remember.</p>
+
+<h3 id="c-how">How to close a day</h3>
+<ol class="steps">
+  <li>When the garage has shut and no more payments will be taken, open <strong>Money → Cash-up</strong>.</li>
+  <li>Check the <strong>Day</strong>. It defaults to today, in Colombo. (Head office, who cover every garage, also choose the <strong>Garage</strong>.)</li>
+  <li>Garage Desk shows what the day's payments say: cash in, cash refunded, card and bank, and the cash <strong>expected in the drawer</strong>.</li>
+  <li>Count the drawer and type how many of each note and coin. Garage Desk adds them up, and says at once if you are short or over.</li>
+  <li>If the cash differs, write why under <strong>Why it differs</strong>.</li>
+  <li>Tap <span class="btn">Close the day…</span>, read the summary, and confirm.</li>
+</ol>
+<figure><a href="img/123-cashup-preview.jpg" target="_blank" rel="noopener"><img src="img/123-cashup-preview.jpg" alt="The cash-up form: Jaffna, the takings so far with LKR 9,500 expected, and 9,000 counted, 500 short" loading="lazy"></a><figcaption><b>Screen G4</b>Counting against what is expected. (This is the CEO closing the Jaffna garage, so the Garage choice shows; a garage manager sees the same form without it.) LKR 9,500 was taken in cash; 9,000 is counted, and Garage Desk says "LKR 500.00 short: give the reason below."</figcaption></figure>
+<figure><a href="img/124b-cashup-confirm.jpg" target="_blank" rel="noopener"><img src="img/124b-cashup-confirm.jpg" alt="Close Mon 12 Oct? Counted 9,000 against 9,500 expected. A closed day cannot be changed, and no more payments or refunds can be taken in this garage today." loading="lazy"></a><figcaption><b>Screen G5</b>Closing asks first, and says what it means.</figcaption></figure>
+<figure><a href="img/125-cashup-closed.jpg" target="_blank" rel="noopener"><img src="img/125-cashup-closed.jpg" alt="Closed days: Mon 12 Oct, Colombo, cash in 17,000, card 31,990, counted 16,500, difference −500 with the reason" loading="lazy"></a><figcaption><b>Screen G6</b>Priya closed Colombo's day: LKR 17,000 cash expected, 16,500 counted, the shortfall explained. <strong>Closed days</strong> keeps the takings by method, the count, the difference and the reason.</figcaption></figure>
+<div class="note stop"><b>A closed day is closed</b>A closed day can never be reopened or changed, and the garage takes no more payments or refunds that day: "today's cash-up for colombo is already closed — no more payments or refunds there until tomorrow". That way every payment is in some cash-up. So close only once the garage has shut. A day that has not happened yet cannot be closed at all.</div>
+
+<h3 id="c-diff">When the cash does not match</h3>
+<p>A difference is allowed, but it must be explained. Without a reason Garage Desk refuses, saying by how much: "the cash is -500.00 against what was taken — give a reason". Leaving every count empty is a count of zero, so it is refused the same way. Write what you know, plainly; the reason is kept with the day for good, and head office reads it.</p>
+</section>
+
+<section id="week">
+<h2>The week's numbers</h2>
+<p><strong>Reports</strong> shows one week, Monday to Sunday, for your garage. Choose another week with <strong>Week of</strong>.</p>
+<figure><a href="img/126-reports.jpg" target="_blank" rel="noopener"><img src="img/126-reports.jpg" alt="Reports: the week's jobs, money, hours and what is waiting, with CSV exports" loading="lazy"></a><figcaption><b>Screen G7</b>The Colombo garage's week in the practice copy. "Invoiced per clocked hour" shows "—" until at least an hour has been clocked: the practice data has almost none. In a real week it is one of the most useful numbers on the page.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Figure</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>Jobs opened, completed, open now</td><td>How busy the week was, and how much is still in the workshop.</td></tr>
+<tr><td>Invoices issued, invoiced, collected</td><td>What the garage charged, and how much of it has come in.</td></tr>
+<tr><td>Hours clocked</td><td>How long mechanics were on the clock on jobs.</td></tr>
+<tr><td>Invoiced per clocked hour</td><td>Money invoiced for each hour of mechanics' time. Falling means time spent that was not sold (see <a href="foundations.html#earns">Part 1</a>).</td></tr>
+<tr><td>Waiting on parts, waiting on customers</td><td>Work that is stuck, and on whom.</td></tr>
+<tr><td>Overdue invoices</td><td>Customers past their 14 days to pay.</td></tr>
+</tbody></table></div>
+<p><strong>Export as CSV</strong> downloads jobs, invoices, stock or customers as a spreadsheet file, named with today's date. Only the lists your position may read are offered.</p>
+</section>
+
+<section id="people">
+<h2>Your people and the chart</h2>
+<p><strong>Org chart</strong> shows the whole company. A garage manager can change only the part beneath their own position: who holds each position in their garage.</p>
+<figure><a href="img/127-gm-chart.jpg" target="_blank" rel="noopener"><img src="img/127-gm-chart.jpg" alt="The chart as a list, with Priya as Garage Manager — Colombo and her staff beneath" loading="lazy"></a><figcaption><b>Screen G8</b>The chart now that Colombo has a manager. Look at the vacancies: the empty Mechanic position now says "requests go to Foreman — Colombo", and the empty advisor position "requests go to Garage Manager — Colombo". Work for an empty position goes to the nearest person above it.</figcaption></figure>
+<p>Appointing people, and how someone joins the company in the first place, are covered in Part 5, Administration.</p>
+<p><strong>Agents beneath you</strong> (the garage's Parts agent, and anyone's personal assistant you manage) are yours to watch: under <strong>My agents</strong>, open one to stop it with a reason and resume it, see its activity, read what it is told every run, and see what people corrected and withdraw a lesson that turned out wrong. Letting an agent act without asking (a rule) stays with the CEO. See <a href="ceo.html#told">The CEO → An agent's page</a>.</p>
+</section>
+
+<section id="cover">
+<h2>Covering for your staff</h2>
+<p>When the advisor is off sick, the manager can check cars in, price estimates, issue invoices and take payments. When the storekeeper is away, the manager can reserve parts, order, receive and enter supplier bills. Everything works as described in those chapters, from the same screens.</p>
+<p>Two things are not the manager's, even when covering: <strong>paying a supplier</strong> (finance) and <strong>giving money back</strong>, whether as a refund, a credit note or a write-off (the CEO).</p>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Close a day when the cash differs, with no reason</td><td class="say">the cash is -500.00 against what was taken — give a reason</td><td>Write what you know, then close.</td></tr>
+<tr><td>Close a day twice</td><td class="say">colombo is already closed for 2026-10-12</td><td>Nothing: it is final.</td></tr>
+<tr><td>Close a day that has not happened yet</td><td class="say">2026-10-13 is still to come — close a day once the garage has shut</td><td>Wait until that day is over.</td></tr>
+<tr><td>Take a payment or refund after today is closed</td><td class="say">today's cash-up for colombo is already closed — no more payments or refunds there until tomorrow</td><td>Take it tomorrow.</td></tr>
+<tr><td>Close a day with nothing counted</td><td class="say">the cash is -17,000.00 against what was taken — give a reason</td><td>An empty count is a count of zero: count the drawer first.</td></tr>
+<tr><td>(As an advisor) give more than 10% off</td><td class="say">Not permitted: this needs estimate:apply_large_discount.</td><td>Ask the garage manager to apply it.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>Words used in this chapter</h2>
+<dl class="words">
+  <dt>Cash-up</dt><dd>Closing a garage's day: takings by method, the cash counted, and any difference with its reason. Final once closed.</dd>
+  <dt>Takings</dt><dd>The day's payments, by method: cash, card, bank.</dd>
+  <dt>Difference</dt><dd>Cash counted less cash expected (cash payments less cash refunds).</dd>
+  <dt>Large discount</dt><dd>More than 10% off an estimate: garage managers (and above) only.</dd>
+  <dt>Invoiced per clocked hour</dt><dd>Money invoiced for each hour mechanics were on the clock.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>priya@nissan.example</code> (Garage Manager — Colombo).</p>
+
+<div class="ex"><h4>1. The advisor asks, the manager decides</h4>
+<p>As Kumari, add an estimate to Mohamed Rizwan's Leaf (<span class="plate">CBA-9020</span>): "Air conditioning regas", LKR 9,000. Try 20% off. Then sign in as Priya and apply 20%.</p>
+<details><summary>What to expect</summary><p>Kumari is refused: "Not permitted: this needs estimate:apply_large_discount.". Priya's 20% is applied: LKR 7,200.00, "9,000.00 less 20%".</p></details></div>
+
+<div class="ex"><h4>2. Read today's takings</h4>
+<p>Open <strong>Cash-up</strong> for today, without closing it. Compare cash in, card and the cash expected in the drawer. Why is card money not expected in the drawer?</p>
+<details><summary>What to expect</summary><p>Card and bank payments never pass through the drawer, so only cash is expected, and only cash can differ. On the day your practice company was created, card shows LKR 88,190: Ruwan Fernando's LKR 31,990 and Chaminda Rathnayake's LKR 56,200, paid by card when its starting data was loaded. Cash in is 0 unless you took cash yourself, for example in the course's Lesson 6.</p></details></div>
+
+<div class="ex"><h4>3. A closed till</h4>
+<p>Do this at the end of a session: Colombo takes no more money today once it is done. As Priya, close today's Colombo day, counting exactly what Garage Desk expects. Then, as Kumari, try to take a payment on COL-00003 (Dinesh Wickramasinghe's, still owed).</p>
+<details><summary>What to expect</summary><p>Refused: "today's cash-up for colombo is already closed — no more payments or refunds there until tomorrow". On the Cash-up page, the day shows as already closed and <span class="btn">Close the day…</span> is disabled.</p></details></div>
+
+<div class="ex"><h4>4. Try to close it again</h4>
+<p>With the Day still today, count anything and tap <span class="btn">Close the day</span>. Then set the Day to tomorrow and try again.</p>
+<details><summary>What to expect</summary><p>Refused, naming the day: "colombo is already closed for …" with today's date. Tomorrow is refused too: "… is still to come — close a day once the garage has shut". Nothing changes.</p></details></div>
+
+<div class="ex"><h4>5. Last week's numbers</h4>
+<p>In <strong>Reports</strong>, choose a date in the week before your practice company was created. Then download <em>Invoices</em> as CSV and open it.</p>
+<details><summary>What to expect</summary><p>That week shows no jobs and no invoices: your company did not exist yet. The CSV opens in a spreadsheet, one invoice per row, its file name ending in today's date.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>A closed till refuses money for the rest of the day.</strong> A customer who arrives after closing pays the next day.</li>
+  <li>Refusals use the garage's key ("colombo") and ISO dates (2026-10-12), not names and local dates.</li>
+</ul>
+</section>
+
+<div class="next"><a href="foreman.html">← Chapter 4: The Foreman</a><a href="finance.html">Chapter 6: The Finance Officer →</a></div>
+<footer>Garage Desk manual, Part 3, Chapter 5: The Garage Manager. Draft 1, 12 October 2026. Screens taken from a fresh Garage Desk deployment on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

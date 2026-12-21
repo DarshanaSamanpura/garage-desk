@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Foreman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#role">The foreman's job</a></li>
+      <li><a href="#screen">Your screen</a></li>
+      <li><a href="#board">The job board</a></li>
+      <li><a href="#story">Running the floor</a></li>
+      <li class="sub"><a href="#s-look">1. See what is waiting</a></li>
+      <li class="sub"><a href="#s-late">2. Deal with the late one first</a></li>
+      <li class="sub"><a href="#s-assign">3. Give it to a mechanic</a></li>
+      <li class="sub"><a href="#s-promise">4. Move a promise</a></li>
+      <li class="sub"><a href="#s-follow">5. Follow the work</a></li>
+      <li class="sub"><a href="#s-hand">6. Hand it back</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this chapter</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 3 · Chapter 4</p>
+<h1>The Foreman</h1>
+<p class="lede">The foreman runs the workshop floor: which mechanic works on which car, in what order, and whether the work will be done by the time the customer was promised.</p>
+<div class="meta"><span>Draft 1 · 12 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan, Colombo garage</span></div>
+
+<div class="note"><b>Before this chapter</b>Read <a href="advisor.html">The Service Advisor</a> and <a href="mechanic.html">The Mechanic</a>. The foreman sits between them: the advisor promises the customer a time, the mechanics do the work, and the foreman makes the two meet.</div>
+
+<section id="role">
+<h2>The foreman's job</h2>
+<p>A workshop has more cars than mechanics at any moment. Someone must decide the order: which car goes on which lift, which mechanic has the skills for an electrical fault, which job can wait an hour. That is the foreman, usually the most experienced mechanic in the garage.</p>
+<ul>
+  <li><strong>Assign</strong> each checked-in car to a mechanic, and reassign when plans change.</li>
+  <li><strong>Watch the promises.</strong> Every job carries the time the customer was told. The foreman sees which are at risk and acts early.</li>
+  <li><strong>Help on the floor.</strong> A foreman can work a job too: record work, ask for parts, report extra work, clock time.</li>
+  <li><strong>Check the work</strong> before the car goes back, and tell the advisor it is done.</li>
+</ul>
+<p>Like a mechanic, the foreman never sees prices, totals or customers' phone numbers, emails or addresses. A foreman can see a customer's name, which car it is and what they said.</p>
+<div class="note why"><b>Why the promise matters so much</b>A customer who was told "ready at 5" has planned their evening around it. A car ready at 7 without warning costs more goodwill than the repair earned. A late job that the advisor knows about at 3 can be explained to the customer; one discovered at 5 cannot.</div>
+</section>
+
+<section id="screen">
+<h2>Your screen</h2>
+<figure><a href="img/110-foreman-home.jpg" target="_blank" rel="noopener"><img src="img/110-foreman-home.jpg" alt="The foreman's home page: jobs by stage and parts" loading="lazy"></a><figcaption><b>Screen F1</b>Nuwan's home page. Two cars are checked in and waiting for a mechanic; one is in the workshop.</figcaption></figure>
+<p>The menu is the mechanic's, plus <strong>Part requests</strong>, so the foreman can see what the workshop is waiting on from the stores.</p>
+</section>
+
+<section id="board">
+<h2>The job board</h2>
+<p>The <strong>Job board</strong> is the foreman's main screen. It shows every unfinished job in the garage, in three columns by stage:</p>
+<figure><a href="img/111-board.jpg" target="_blank" rel="noopener"><img src="img/111-board.jpg" alt="The job board: two jobs checked in, one in the workshop, none ready" loading="lazy"></a><figcaption><b>Screen F2</b>The board. Each card shows the plate, the car and customer, what the customer said, the mechanic and the advisor, and the promised time. <span class="chip bad">late</span> in red means the promised time has passed and the job is not done. The header counts them: "1 past their promised time".</figcaption></figure>
+<ul>
+  <li><span class="chip attention">Checked in</span>: waiting for a mechanic. This column is the foreman's to empty.</li>
+  <li><span class="chip info">In the workshop</span>: assigned and being worked on.</li>
+  <li><span class="chip good">Ready for collection</span>: done; the advisor invoices and hands back.</li>
+</ul>
+<p>The <strong>List</strong> tab shows the same jobs as a table, and the <strong>Mechanic</strong> and <strong>Advisor</strong> filters narrow either view, for example to everything Kamal has:</p>
+<div class="pair">
+<figure><a href="img/112-board-list.jpg" target="_blank" rel="noopener"><img src="img/112-board-list.jpg" alt="The job board as a list" loading="lazy"></a><figcaption><b>Screen F3</b>The list.</figcaption></figure>
+<figure><a href="img/113-board-kamal.jpg" target="_blank" rel="noopener"><img src="img/113-board-kamal.jpg" alt="The job board filtered to Kamal" loading="lazy"></a><figcaption><b>Screen F4</b>Filtered to Kamal: his workload at a glance.</figcaption></figure>
+</div>
+</section>
+
+<section id="story">
+<h2>Running the floor</h2>
+<div class="note"><b>The example</b><strong>Nuwan</strong> is the Colombo foreman. Kumari has checked in two cars: <strong>Shanthi Jayasinghe</strong>'s Nissan Sunny, <span class="plate">CAE-1185</span>, for a brake fluid change and a loose handbrake, and <strong>Mohamed Rizwan</strong>'s Nissan Leaf, <span class="plate">CBA-9020</span>, whose air conditioning blows warm. Kamal is already working on the Navara, <span class="plate">CAD-3390</span>.</div>
+
+<h3 id="s-look">1. See what is waiting</h3>
+<p>Open the <strong>Job board</strong> (Screen F2). Two cars wait in <em>Checked in</em>. One of them, CAE-1185, is already marked late.</p>
+
+<h3 id="s-late">2. Deal with the late one first</h3>
+<p>Open CAE-1185. The header says when it was promised, in red: <em>promised 12 Oct, 16:42 — late</em>.</p>
+<figure><a href="img/114-late-job.jpg" target="_blank" rel="noopener"><img src="img/114-late-job.jpg" alt="CAE-1185's job card, checked in and late, with Assign a mechanic and Change the promise" loading="lazy"></a><figcaption><b>Screen F5</b>The job card as the foreman sees it: the complaint, the approved work, no prices. The foreman's buttons are at the top: <span class="btn">Assign a mechanic</span>, <span class="btn">Change the promise</span>, <span class="btn">Clock on</span>, <span class="btn">Clock off</span>.</figcaption></figure>
+
+<h3 id="s-assign">3. Give it to a mechanic</h3>
+<p>Tap <span class="btn">Assign a mechanic</span>, type the mechanic's name and tap <span class="btn">Assign</span>. The job moves to <span class="chip info">In the workshop</span>, and appears on the mechanic's tablet with their name.</p>
+<figure><a href="img/115-assign.jpg" target="_blank" rel="noopener"><img src="img/115-assign.jpg" alt="Assign CAE-1185: Mechanic Kamal" loading="lazy"></a><figcaption><b>Screen F6</b>Assigning. Type the name exactly as your garage writes it; Garage Desk does not check it against a list.</figcaption></figure>
+<figure><a href="img/116-assigned.jpg" target="_blank" rel="noopener"><img src="img/116-assigned.jpg" alt="CAE-1185 now In the workshop, with Reassign and the work buttons" loading="lazy"></a><figcaption><b>Screen F7</b>Now <span class="chip info">In the workshop</span>. <span class="btn">Assign a mechanic</span> has become <span class="btn">Reassign</span>, and the work buttons appear, because a foreman can work a job too.</figcaption></figure>
+
+<h3 id="s-promise">4. Move a promise</h3>
+<p>If a car will not be ready in time, change the promise <strong>after the advisor has agreed it with the customer</strong>. Tap <span class="btn">Change the promise</span> and set the new time. Times are Colombo time.</p>
+<figure><a href="img/117-change-promise.jpg" target="_blank" rel="noopener"><img src="img/117-change-promise.jpg" alt="The Change the promise dialog with Ready by (Colombo time)" loading="lazy"></a><figcaption><b>Screen F8</b>Changing the promise. The new time replaces the old on the board, and the job is no longer late.</figcaption></figure>
+<div class="note stop"><b>A promise is a statement to the customer</b>Changing it in Garage Desk does not tell the customer. The advisor speaks to them; the foreman only records the time agreed.</div>
+
+<h3 id="s-follow">5. Follow the work</h3>
+<p>Through the day, keep the board in view:</p>
+<ul>
+  <li>a job that sits in <em>Checked in</em> is a car nobody is working on;</li>
+  <li>a <span class="chip bad">late</span> card needs a decision now: more hands, a different mechanic, or a new promise;</li>
+  <li><strong>Part requests</strong> shows what the workshop is waiting on from the stores (see <a href="storekeeper.html">The Storekeeper</a>);</li>
+  <li>extra work reported by a mechanic waits for the advisor and the customer; nobody starts it before the yes (see <a href="mechanic.html#s-extra">The Mechanic</a>).</li>
+</ul>
+<figure><a href="img/118-board-after.jpg" target="_blank" rel="noopener"><img src="img/118-board-after.jpg" alt="The job board after assigning CAE-1185: one checked in, two in the workshop" loading="lazy"></a><figcaption><b>Screen F9</b>After assigning: one car still waits, two are in the workshop.</figcaption></figure>
+
+<h3 id="s-hand">6. Hand it back</h3>
+<p>When the mechanic says a car is done, check it: drive it, look at what was recorded under <strong>Work done</strong>, and confirm that every approved piece of work was recorded. Then tell the advisor. The advisor marks the job <span class="btn">Work done — ready</span>; a foreman cannot.</p>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Assign with no name</td><td class="say">name the mechanic</td><td>Type the mechanic's name.</td></tr>
+<tr><td>Assign or change the promise on a job that is ready or closed</td><td class="say">job is completed — this needs it open or in_progress</td><td>Nothing to do on the floor; speak to the advisor if work was missed.</td></tr>
+<tr><td>Give a promise in a form that is not a date and time</td><td class="say">give the time as ISO 8601, e.g. 2026-10-11T17:00</td><td>Use the date and time picker.</td></tr>
+</tbody></table></div>
+<p>Everything a mechanic can be refused (clocking, extra work, parts) applies to a foreman working a job; see <a href="mechanic.html#rules">The Mechanic</a>.</p>
+</section>
+
+<section id="words">
+<h2>Words used in this chapter</h2>
+<dl class="words">
+  <dt>Job board</dt><dd>Every unfinished job in the garage, by stage.</dd>
+  <dt>Assign</dt><dd>Give a checked-in job to a mechanic; it moves to <em>In the workshop</em>.</dd>
+  <dt>Promise</dt><dd>The time the customer was told the car would be ready. Colombo time.</dd>
+  <dt>Late</dt><dd>Past its promise and not yet ready.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>nuwan@nissan.example</code> (Foreman — Colombo).</p>
+
+<div class="ex"><h4>1. Read the floor</h4>
+<p>Open the Job board. How many jobs are open, how many are late, and who has the most work? Use the Mechanic filter to check.</p>
+<details><summary>What to expect</summary><p>The header gives open and late counts. Filtering by Kamal shows his jobs; "Everyone" shows them all. A job with no mechanic shows "Not assigned".</p></details></div>
+
+<div class="ex"><h4>2. Assign the Leaf</h4>
+<p>Assign Mohamed Rizwan's Leaf, <span class="plate">CBA-9020</span>, to Kamal. Then sign in as Kamal and open the Workshop tablet.</p>
+<details><summary>What to expect</summary><p>On the board the Leaf moves to <em>In the workshop</em>. On Kamal's tablet its card reads "With Kamal".</p></details></div>
+
+<div class="ex"><h4>3. A promise that slips</h4>
+<p>As Nuwan, change the promise on <span class="plate">CAE-1185</span> to two hours from now.</p>
+<details><summary>What to expect</summary><p>The red "late" disappears from its card, and the board's late count drops by one. (In a real garage, Kumari would have agreed the new time with Shanthi first.)</p></details></div>
+
+<div class="ex"><h4>4. What the foreman cannot see</h4>
+<p>Open <strong>My access</strong>, then open any job and look for a price.</p>
+<details><summary>What to expect</summary><p>Estimates hide <em>amount</em> and <em>discount</em>, stock hides both prices, and there is no Money menu. Job cards list the approved work without amounts.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>Mechanics are assigned by typing a name.</strong> Garage Desk does not check the name against the garage's mechanics, so "Kamal" and "kamal" are two different names on the board filter. Agree one spelling per person.</li>
+  <li><strong>There is no sign-off step.</strong> The foreman checks the work in person and tells the advisor; Garage Desk records only the advisor marking the job ready.</li>
+  <li><strong>Some refusals use the system's stage names</strong>, such as "open or in_progress": <em>open</em> means Checked in, <em>in_progress</em> means In the workshop, <em>completed</em> means Ready for collection.</li>
+  <li>The board shows the advisor by email address, not by name.</li>
+</ul>
+</section>
+
+<div class="next"><a href="storekeeper.html">← Chapter 3: The Storekeeper</a><a href="garage-manager.html">Chapter 5: The Garage Manager →</a></div>
+<footer>Garage Desk manual, Part 3, Chapter 4: The Foreman. Draft 1, 12 October 2026. Screens taken from a fresh Garage Desk deployment on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

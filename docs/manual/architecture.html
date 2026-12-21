@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#layers">Two layers</a></li>
+      <li><a href="#kinds">Three ways a feature arrives</a></li>
+      <li><a href="#features">Every feature, by origin</a></li>
+      <li><a href="#seams">Where Garage Desk plugs in</a></li>
+      <li><a href="#request">One check-in, through both layers</a></li>
+      <li><a href="#brd">AGENT.md, the contract</a></li>
+      <li><a href="#upgrade">How Cradle changes reach Garage Desk</a></li>
+      <li><a href="#rules">The rules between the two</a></li>
+      <li><a href="#gaps">What the pilot found</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 8</p>
+<h1>Architecture: Cradle and Garage Desk</h1>
+<p class="lede">Garage Desk is not written from nothing. It is built on <b>Cradle</b>, a template for making Hipo Agent products, where people and AI agents work side by side under one set of rules. This part is for developers. It shows which layer each part of Garage Desk comes from, how the two layers fit together, and how a change in Cradle reaches Garage Desk.</p>
+<div class="meta"><span>Draft 2 · 16 October 2026</span><span>Cradle v2.1.0 · Garage Desk Phase 2</span><span>Checked against both repositories</span></div>
+
+<section id="layers">
+<h2>Two layers</h2>
+<p>There are two repositories, and they have different jobs.</p>
+<ul>
+  <li><b>Cradle Core</b> (<code>CradleMyArchitecture/cradle</code>) is the platform. It knows nothing about cars. It knows about people, positions on an organisation chart, groups and what they may do, agents that hold seats on the chart, an inbox where people approve what agents ask, business events, an audit trail, and an AI agent's memory. Every Hipo Agent product starts as a copy of it.</li>
+  <li><b>Garage Desk</b> (<code>ServiceSyste_Cradle_Pilot</code>) is the application. It started from Cradle v2.0.0 and added everything about a car-service garage: customers, vehicles, job cards, estimates, parts, invoices, cash-ups, supplier bills.</li>
+</ul>
+<p>Read from the top down, a request passes through these layers:</p>
+<div class="layers">
+  <div class="l-app"><b>Garage Desk's domain</b>Screens for jobs, parts and money; services such as <code>check_in</code>, <code>issue_invoice</code> and <code>close_cashup</code>; their tables (<code>migrations/project/</code>); the garage's day; the bill reader and the reply classifier.</div>
+  <div class="l-seam"><b>The seams: what Cradle asks a project to fill in</b><code>AGENT.md</code>, <code>role.py</code>, the seed, the groups, the organisation templates, the agent seats, the toolkits, the routes in <code>App.tsx</code>, the theme.</div>
+  <div class="l-core"><b>Cradle Core</b>Authorization (<code>@requires</code>, groups, restrictions, tenancy), the event bus and audit log, the organisation chart, agent seats, the inbox and risk gate, scheduled work, process views, the agent runtime and its tool adapter, sign-in, migrations, transactions.</div>
+  <div class="l-ext"><b>Outside both</b>PostgreSQL (business records), HippoDb on :7700 (the agents' memory, which needs Elasticsearch), the language model, the SMTP server (Mailpit on the practice copy).</div>
+</div>
+<p>The numbers make the split concrete. Cradle v2.1.0 has <b>626</b> files, and every one of them is in Garage Desk. Garage Desk adds <b>440</b> files of its own, and has changed only <b>20</b> of Cradle's (listed in <a href="#seams">Where Garage Desk plugs in</a>).</p>
+<div class="note why"><b>Why it is built this way</b>The rules that matter most are the hardest to get right in every product: who may do what, what an agent may do alone, what must be traced. Cradle gets them right once, and each product inherits them. Garage Desk was built partly to prove that: it is Cradle's readiness pilot, and every gap it found went back to Cradle.</div>
+</section>
+
+<section id="kinds">
+<h2>Three ways a feature arrives</h2>
+<p>Every feature of Garage Desk reaches it in one of three ways. The course and this manual mark them with these labels.</p>
+<div class="tbl"><table>
+<thead><tr><th>Label</th><th>What it means</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><span class="kind inh">Inherited from Cradle</span></td><td>Cradle's code, used as it is. Garage Desk does not change it; it gets it with each Cradle upgrade.</td><td>The <code>@requires</code> check that refuses an advisor a write-off, and the audit entry it leaves.</td></tr>
+<tr><td><span class="kind built">Built to Cradle's instructions</span></td><td>Cradle supplies the mechanism, the format or a written guide, and Garage Desk builds the concrete thing.</td><td>The <em>advisors</em> group. Cradle provides groups and hidden columns; Garage Desk decided an advisor cannot see <code>stock.cost_price</code>.</td></tr>
+<tr><td><span class="kind own">Garage Desk's own</span></td><td>The domain. Cradle has no idea it exists.</td><td>An issued invoice can never be changed: a database trigger in <code>migrations/project/0003_accounts.sql</code>.</td></tr>
+</tbody>
+</table></div>
+<p>The middle kind is the one people miss. Cradle ships no screens apart from Chat, Sign-in and Register. Every other screen you have used, including the chart editor, the inbox and the Groups page, was built by Garage Desk from Cradle's guides (<code>docs/guides/AUTHZ-FRONTEND.md</code> and <code>docs/guides/VIRTUAL-EMPLOYEES-FRONTEND.md</code>) and from Cradle's building blocks: <code>RequireCapability</code>, <code>SeatGate</code>, <code>Refusal</code>, <code>CaseRef</code>, <code>ProposalCard</code> and the <code>useCan</code> hook.</p>
+<div class="note"><b>How to tell, in the code</b>Three quick tests. Is the file in Cradle? <code>git ls-tree -r --name-only 4a743eb</code> lists Cradle v2.1.0's files. Did Garage Desk change it? <code>git diff 4a743eb HEAD -- &lt;path&gt;</code>. Where does it come from? Cradle's modules start with <code>DERIVED FROM docs/reference/…</code>, and Garage Desk's with <code>DERIVED FROM AGENT.md §…</code>.</div>
+</section>
+
+<section id="features">
+<h2>Every feature, by origin</h2>
+<p>Read across: what Cradle supplies, and what Garage Desk added on top.</p>
+<div class="tbl"><table>
+<thead><tr><th>Feature</th><th>Cradle supplies</th><th>Garage Desk adds</th><th>Kind</th></tr></thead>
+<tbody>
+<tr><td>Signing in, registering, sessions</td><td>Accounts, JWT, <code>/api/login</code>, the Sign-in and Register pages</td><td>Its look (the pages are restyled)</td><td><span class="kind inh">Inherited</span></td></tr>
+<tr><td>Companies kept apart</td><td>Tenancy: every record belongs to one tenant; invitations join a person to one</td><td>Email verification before an invited person joins (<code>email_verification.py</code>), which Cradle requires of a multi-company product (audit Task 11)</td><td><span class="kind built">Built</span></td></tr>
+<tr><td>Who may do what</td><td><code>@requires("resource:action", risk=…)</code>, groups, capabilities, hidden columns, row restrictions, the permission cache</td><td>The ten groups and what each holds and hides (<code>garage_groups.py</code>); the garage boundary on garage staff</td><td><span class="kind built">Built</span> on <span class="kind inh">Inherited</span></td></tr>
+<tr><td>The four kinds of action</td><td>Risk classes read, write, irreversible, external, and the gate that sends an agent's irreversible or external call for approval</td><td>Which class each action is: <code>invoice:issue</code> irreversible, <code>purchase_order:send</code> external</td><td><span class="kind built">Built</span> on <span class="kind inh">Inherited</span></td></tr>
+<tr><td>The audit trail</td><td>Two events for every capability (<code>.succeeded</code> / <code>.failed</code>) and the audit log that records them</td><td>Nothing: every Garage Desk action is traced because its service carries <code>@requires</code></td><td><span class="kind inh">Inherited</span></td></tr>
+<tr><td>The organisation chart</td><td>Positions, holders, the chart service and editor API, ten industry templates and their format</td><td>The Nissan and Mitsubishi charts (<code>org_templates/garagedesk_*.json</code>) and the chart editor screen</td><td><span class="kind built">Built</span></td></tr>
+<tr><td>Agents as virtual employees</td><td>Agent seats, delegation, limits, budgets, subscriptions, schedules, piles, the sweep</td><td>The seven agents' jobs, delegations and limits (<code>garage_agents.py</code>, applied by <code>scripts/garage_org.py</code>); My agents and the agent page</td><td><span class="kind built">Built</span></td></tr>
+<tr><td>The inbox and approvals</td><td>Inbox items, the risk gate, deadlines and escalation up the chart</td><td>The Inbox screens</td><td><span class="kind built">Built</span> on <span class="kind inh">Inherited</span></td></tr>
+<tr><td>The agent's brain</td><td>The agent runtime, the tool adapter, HippoDb memory (<code>fabric.py</code>), the reference prompts</td><td>The persona (<code>role.py</code>), the seed concepts and bridges, and the toolkits that expose Garage Desk's services as tools</td><td><span class="kind built">Built</span></td></tr>
+<tr><td>How work moves, bottlenecks, a case's story</td><td>The process map, bottlenecks and case journal, all from data</td><td>The three screens</td><td><span class="kind built">Built</span></td></tr>
+<tr><td>The organisation's clock</td><td><code>business_time.py</code> and <code>BUSINESS_TIMEZONE</code> (since v2.1.0)</td><td><code>garage_day.py</code>, the garage's day in Colombo (Decision 83), written before Cradle had a clock of its own</td><td><span class="kind own">Own</span>, now overlapping <span class="kind inh">Inherited</span></td></tr>
+<tr><td>Customers, vehicles, bookings, job cards, estimates</td><td>—</td><td><code>services/workshop/</code>, its screens and tables</td><td><span class="kind own">Own</span></td></tr>
+<tr><td>Stock, part requests, suppliers, purchase orders</td><td>—</td><td><code>services/parts/</code></td><td><span class="kind own">Own</span></td></tr>
+<tr><td>Invoices, payments, receivables, cash-up</td><td>—</td><td><code>services/accounts/</code>; the invoice that cannot change</td><td><span class="kind own">Own</span></td></tr>
+<tr><td>Supplier bills and payables</td><td>—</td><td><code>services/payables/</code>, <code>bill_reader.py</code> (a vision model reads the bill)</td><td><span class="kind own">Own</span></td></tr>
+<tr><td>Messages to customers</td><td>—</td><td><code>services/messaging/</code>; <code>reply_classifier.py</code> reads a YES</td><td><span class="kind own">Own</span></td></tr>
+<tr><td>The look</td><td>Nine design presets and the rules for choosing one</td><td>The <em>garage-desk</em> preset (<code>docs/prompts/design-systems/garage-desk.md</code>)</td><td><span class="kind built">Built</span></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="seams">
+<h2>Where Garage Desk plugs in</h2>
+<p>A project never reaches into Cradle's code to change how it works. It plugs into places Cradle left open for it. There are two kinds.</p>
+<h3>New files that Cradle finds by itself</h3>
+<ul>
+  <li><b>Routes and toolkits are found by folder</b> (CRADLE-DECISIONS #67). Put <code>job_routes.py</code> in <code>agent/routes/</code> and <code>toolkits/workshop.py</code> in <code>agent/toolkits/</code>, and Cradle mounts the routes and offers the tools (<code>agent/discovery.py</code>). No Cradle file is edited.</li>
+  <li><b>Migrations have their own folder</b> (#58). Cradle's are <code>migrations/0001…0018</code> (in v2.1.0); Garage Desk's are <code>migrations/project/0001…0008</code>, recorded as <code>project:NNNN</code>. Cradle's run first, then the project's, and the numbers never collide.</li>
+  <li><b>A service becomes a capability by its decorator.</b> <code>@requires("job:check_in", risk="write")</code> on a Garage Desk function is all it takes for Cradle to check it, trace it, emit its events and let an agent be delegated it.</li>
+  <li><b>Groups, charts and agent seats are data.</b> Garage Desk describes them (<code>garage_groups.py</code>, <code>org_templates/garagedesk_nissan.json</code>, <code>garage_agents.py</code>) and applies them through Cradle's own admin services, so setting them up is authorized and audited like a person doing it in the app.</li>
+  <li><b>Hooks Cradle asks for.</b> For example, <code>email_verification.py</code> installs the email verifier that Cradle's invitations call before a person joins a company.</li>
+</ul>
+<h3>Cradle files a project is expected to change</h3>
+<p>Garage Desk changed exactly these 20 of Cradle's files. Each is a seam, not a patch:</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What Garage Desk put there</th></tr></thead>
+<tbody>
+<tr><td><code>AGENT.md</code>, <code>docs/decisions/DECISIONS.md</code></td><td>The product's requirements and its own decision log (Cradle ships both nearly empty)</td></tr>
+<tr><td><code>backend/agent/role.py</code>, <code>seed/concepts.py</code>, <code>seed/bridges.py</code>, <code>seed/anchors.py</code></td><td>The agent's persona and what its memory starts with</td></tr>
+<tr><td><code>backend/agent/authz/registry.json</code></td><td>Generated by <code>make register-functions</code> from every <code>@requires</code>; never edited by hand</td></tr>
+<tr><td><code>frontend/src/App.tsx</code>, <code>frontend/tests/App.test.tsx</code></td><td>Garage Desk's screens registered as routes</td></tr>
+<tr><td><code>frontend/src/index.css</code>, <code>tailwind.config.js</code>, <code>index.html</code>, <code>pages/Login.tsx</code>, <code>pages/Register.tsx</code></td><td>The look and the product's name</td></tr>
+<tr><td><code>backend/pyproject.toml</code>, <code>uv.lock</code>, <code>.env.example</code>, <code>frontend/vitest.config.ts</code></td><td>Extra libraries and settings</td></tr>
+<tr><td><code>docker-compose.yml</code>, <code>docker-compose.dev.yml</code></td><td>The stack's own name, <code>garagedesk-dev</code></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="request">
+<h2>One check-in, through both layers</h2>
+<p>Kumari checks in a car. Here is everything that happens, and which layer does it.</p>
+<ol class="steps">
+  <li><span class="kind built">Built</span> The <b>Check in</b> button on the vehicle's page is Garage Desk's screen. It shows only because <code>useCan("job:check_in")</code>, Cradle's hook, says her seat holds it.</li>
+  <li><span class="kind own">Own</span> The screen calls <code>POST /api/jobs</code>, a thin Garage Desk route (<code>routes/job_routes.py</code>).</li>
+  <li><span class="kind inh">Inherited</span> The route asks Cradle's <code>get_principal</code> who is calling: Kumari, acting in her Service Advisor seat, with that seat's groups and restrictions.</li>
+  <li><span class="kind own">Own</span> The route calls Garage Desk's <code>check_in</code> service (<code>services/workshop/jobs.py</code>), which opens the job card.</li>
+  <li><span class="kind inh">Inherited</span> Before it runs, Cradle's <code>@requires("job:check_in")</code> checks the seat holds the capability, and <code>@transactional</code> wraps it in one database transaction.</li>
+  <li><span class="kind built">Built</span> Inside, every query goes through Garage Desk's <code>services/workshop/_scope.py</code>. It turns Kumari's row restriction (<code>garage = colombo</code>) into SQL and strips the columns her groups hide, using Cradle's <code>compile_filter</code> and <code>project</code>. Cradle holds the restriction and supplies the tools to apply it; Garage Desk's own queries apply it.</li>
+  <li><span class="kind inh">Inherited</span> When the transaction commits, Cradle emits <code>job.check_in.succeeded</code> and the audit log records it.</li>
+  <li><span class="kind built">Built</span> The Intake agent's seat subscribes to that event. Its job and subscription are Garage Desk's (<code>garage_agents.py</code>); the subscription, the wake-up and the case journal are Cradle's.</li>
+  <li><span class="kind inh">Inherited</span> Cradle's agent runtime runs Intake. Its tools come through Cradle's adapter (<code>toolkits/adapter.py</code>), which offers only what the seat was delegated.</li>
+  <li><span class="kind own">Own</span> The tool Intake calls, <code>job:draft</code>, is Garage Desk's service again, exposed by <code>toolkits/workshop.py</code>, and checked by the same <code>@requires</code> as a person.</li>
+  <li><span class="kind inh">Inherited</span> Had Intake tried something irreversible or external, Cradle's gate would have put it in its supervisor's inbox instead of running it.</li>
+</ol>
+<div class="note why"><b>The pattern</b>Garage Desk decides <em>what</em> happens; Cradle decides <em>whether it may</em>, records <em>that it did</em> and tells <em>whoever is listening</em>. A person and an agent go through exactly the same gate.</div>
+</section>
+
+<section id="brd">
+<h2>AGENT.md, the contract</h2>
+<p><code>AGENT.md</code> is Garage Desk's requirements document and its source of truth. Cradle defines its skeleton (<code>docs/templates/agent-md-template.md</code>, checked by <code>make audit-agent-md</code>); Garage Desk fills it in. Code is derived from it, and each module says from where: <code>DERIVED FROM AGENT.md §5</code>. A change to the requirements and the code that follows ship in one commit.</p>
+<p>There are two decision logs, kept apart on purpose:</p>
+<ul>
+  <li><code>docs/decisions/CRADLE-DECISIONS.md</code> is Cradle's, cited as "CRADLE-DECISIONS #N". Garage Desk reads it and never writes to it; an upgrade replaces it.</li>
+  <li><code>docs/decisions/DECISIONS.md</code> is Garage Desk's own, numbered from 1.</li>
+</ul>
+<p>The same separation holds for plans: Cradle's live in <code>docs/plans/cradle/</code>, Garage Desk's in <code>docs/plans/</code> (CRADLE-DECISIONS #75).</p>
+</section>
+
+<section id="upgrade">
+<h2>How Cradle changes reach Garage Desk</h2>
+<p>Cradle keeps improving after a project starts from it. Since 14 October 2026 Garage Desk takes those changes with git (Decision 88):</p>
+<ol class="steps">
+  <li>Cradle's repository is a read-only source: <code>git remote add cradle …/CradleMyArchitecture/cradle</code>. Fetching never writes to Cradle.</li>
+  <li>Each Cradle commit is applied on an upgrade branch with <code>git cherry-pick -x &lt;hash&gt;</code>. Git merges it three ways, so a file Garage Desk changed shows a conflict instead of being overwritten, and <code>-x</code> records which Cradle commit was taken.</li>
+  <li>Conflicts follow fixed rules: keep Garage Desk's content in its own files; take Cradle's side in Cradle's files; regenerate <code>registry.json</code>. A conflict in a Cradle file that Garage Desk never meant to change is drift, and is reported to Cradle.</li>
+  <li>The checks run on the branch, Cradle's session runs the full test suite, and only then is it merged.</li>
+</ol>
+<p>The upgrade from v2.0.0 to v2.1.0 was the first done this way. Most commits applied cleanly. The conflicts were exactly at the seams: the stack's name in the Docker files and the front matter of <code>AGENT.md</code>.</p>
+</section>
+
+<section id="rules">
+<h2>The rules between the two</h2>
+<ul>
+  <li><b>Garage Desk never edits Cradle's repository.</b> A gap in Cradle becomes a finding (F1, F2 …) sent to Cradle's maintainers, with evidence. Cradle fixes it, and Garage Desk takes the fix.</li>
+  <li><b>Cradle never edits Garage Desk.</b> It ships a commit, and the project decides when to take it.</li>
+  <li><b>No workarounds in the project</b> for something that belongs in Cradle. A workaround would hide the gap from every other product built on Cradle.</li>
+  <li><b>Garage Desk does not bypass Cradle's gate.</b> No second permission check in a route, no grant to a person except through a group, no event listener outside Cradle's bus (<code>make audit</code> Task 9 checks).</li>
+  <li><b>The developer decides.</b> Every change to Cradle's design, and every upgrade, waits for the developer's word.</li>
+</ul>
+</section>
+
+<section id="gaps">
+<h2>What the pilot found</h2>
+<p>Building a real product on Cradle is how its gaps show. Some found while writing this manual, and what became of them:</p>
+<div class="tbl"><table>
+<thead><tr><th>What you noticed</th><th>Why</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>People and positions was empty until you typed</td><td>Cradle's people list stopped at 50 and could not be paged</td><td>Cradle finding F37. Cradle now pages every list it serves; Garage Desk took the fix, and People lists everyone with <span class="btn">Load more</span></td></tr>
+<tr><td>A garage manager could not appoint from the chart</td><td>Finding a person needed the administrators' people search, which shows everyone's groups</td><td>F38. Cradle added a search for appointing (<span class="mono">org_holder:find</span>): emails and positions, never groups. Taken</td></tr>
+<tr><td>Even then, Priya could not appoint in Colombo</td><td>Cradle judged the seat's groups without the seat's own garage restriction, so every garage seat looked wider than her reach</td><td>F41, caught only by trying it on the practice copy after the tests passed. Fixed in Cradle the same day and taken</td></tr>
+<tr><td>A position added on the chart saw every garage</td><td>Only Garage Desk's template set-up applied the garage boundary</td><td>The developer chose a design: a new position copies the restrictions of the position above it. Built in Cradle and taken</td></tr>
+<tr><td>No screen lists every capability, tool or event</td><td>Cradle serves them (<code>/api/admin/capabilities</code>, <code>/tools</code>, <code>/events</code>) and its guide describes the screens, but Garage Desk never built them</td><td>Garage Desk's to build; still open</td></tr>
+<tr><td>Two clocks, <code>garage_day.py</code> and <code>business_time.py</code></td><td>Garage Desk needed Colombo's day before Cradle had one; Cradle added its own in v2.1.0</td><td>Garage Desk's, when it chooses to rely on Cradle's; still open</td></tr>
+</tbody>
+</table></div>
+<p>Each Cradle fix reached Garage Desk the same way: Cradle's maintainers committed it, Garage Desk applied that exact commit (<code>git cherry-pick</code>) on a branch, ran the whole test suite, then merged. No Garage Desk file worked around any of them in the meantime.</p>
+<div class="note ok"><b>What to take away</b>When you meet a feature, ask which layer it comes from. If it is about the garage, it is Garage Desk's. If it is about who may do it, whether it was traced, or how an agent works, it is Cradle's, even when the screen in front of you was built by Garage Desk.</div>
+</section>
+
+<div class="next"><a href="how-it-works.html">← Part 7: How it works</a><a href="index.html">Manual home</a></div>
+<footer>Garage Desk manual, Part 8: Architecture. Draft 2, 16 October 2026. File counts compare Cradle v2.1.0 (commit 4a743eb) with Garage Desk on the same day.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#who">Who administers what</a></li>
+      <li><a href="#join">Bringing someone in</a></li>
+      <li><a href="#access">Reading access</a></li>
+      <li class="sub"><a href="#a-seat">A position's access</a></li>
+      <li class="sub"><a href="#a-groups">Groups</a></li>
+      <li><a href="#post">A new post, start to finish</a></li>
+      <li class="sub"><a href="#p-group">1. The group</a></li>
+      <li class="sub"><a href="#p-position">2. The position</a></li>
+      <li class="sub"><a href="#p-member">3. The position's groups</a></li>
+      <li class="sub"><a href="#p-garage">4. The position's garage</a></li>
+      <li class="sub"><a href="#p-person">5. The person</a></li>
+      <li class="sub"><a href="#p-check">6. Check what they see</a></li>
+      <li><a href="#change">Moving, ending and retiring</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li class="sub"><a href="#g-page">An agent's page</a></li>
+      <li class="sub"><a href="#g-new">A personal assistant</a></li>
+      <li><a href="#vendor">Vendor support</a></li>
+      <li><a href="#rules">Rules Garage Desk enforces</a></li>
+      <li><a href="#words">Words used in this part</a></li>
+      <li><a href="#practise">Practise</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 5</p>
+<h1>Administration</h1>
+<p class="lede">People join, change jobs and leave; garages take on new kinds of work; agents are given new jobs. This part shows how each of those is done in Garage Desk, by whom, and where the system draws the line.</p>
+<div class="meta"><span>Draft 2 · 16 October 2026</span><span>Garage Desk Phase 2</span><span>Screens: Nissan, head office and Colombo</span></div>
+
+<div class="note"><b>Before this part</b>Read <a href="foundations.html#positions">Part 2</a> on positions, groups and what each position sees. The CEO's short version of inviting and appointing is in <a href="ceo.html#appoint">The CEO</a>; this part covers it in full.</div>
+
+<p>The story follows <strong>Ruwan</strong>, Nissan's new System Administrator. On his first day the CEO brings him in, and Colombo asks for something it has never had: a <strong>receptionist</strong>, to book cars in and take payments at the counter, so the advisors can spend their time on estimates.</p>
+
+<section id="who">
+<h2>Who administers what</h2>
+<p>Administration is split in two, and the split matters for everything below:</p>
+<ul>
+  <li><strong>The chart</strong> (positions, and who holds them) follows the chart itself: a position changes only what lies beneath it.</li>
+  <li><strong>Access</strong> (groups, what they may do, and restrictions) belongs to the company's administrators: the CEO and the System Administrator.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Position</th><th>The chart</th><th>Access</th><th>Agents</th></tr></thead>
+<tbody>
+<tr><td>CEO</td><td>The whole company: add, move and retire positions; appoint and end</td><td>Everything</td><td>Every agent; the only one who may let an agent act without asking</td></tr>
+<tr><td>System Administrator</td><td>Only beneath their own seat (Operations Watch)</td><td>Everything: invitations, groups, restrictions</td><td>The system agents beneath them, and their own assistant</td></tr>
+<tr><td>Garage Manager</td><td>Their own garage: add, move and retire positions beneath them</td><td>None</td><td>The agents beneath them</td></tr>
+<tr><td>Service Manager, Finance Officer</td><td>The agents beneath them</td><td>None</td><td>The agents beneath them</td></tr>
+<tr><td>Everyone else</td><td>None</td><td>None</td><td>Their own personal assistant</td></tr>
+</tbody></table></div>
+<div class="note why"><b>Why the chart is not the administrator's</b>Who works in a garage is the garage manager's call, and the CEO answers for the whole company. An administrator who could move anyone anywhere would be a second, unseen chain of command. So the System Administrator decides <em>what a kind of position may do</em>, while the line decides <em>who sits where</em>.</div>
+</section>
+
+<section id="join">
+<h2>Bringing someone in</h2>
+<p>Nobody can register their way into a company. A person joins only when the company has invited their email address <em>and</em> they have proved the address is theirs. Then someone appoints them to a position, and only then can they do anything. Five steps, three people:</p>
+<ol class="steps">
+  <li><strong>Invite</strong> (an administrator). Open <strong>Access → Invitations</strong>, type the work email and tap <span class="btn">Invite</span>. The invitation sends nothing: tell the person to register.</li>
+  <li><strong>Register</strong> (the new person). On Garage Desk's sign-in page, <span class="btn">Create account</span> with the invited address and a password.</li>
+  <li><strong>Confirm the email</strong> (the new person). The home page says they are not part of a company yet. <span class="btn">Email me a link</span> sends a link that works once, for 24 hours. Opening it and tapping <span class="btn">Confirm my email</span>, then <span class="btn">Join the company that invited me</span>, joins them.</li>
+  <li><strong>Appoint</strong> (whoever may change that part of the chart). Select the position on <strong>Org chart</strong>, tap <span class="btn">Appoint someone…</span>, choose them from the list (type part of their email to narrow it) and <span class="btn">Appoint</span>.</li>
+  <li><strong>Check</strong>. They sign in again and their menu holds what their position may do.</li>
+</ol>
+<figure><a href="img/190-invite-ruwan.jpg" target="_blank" rel="noopener"><img src="img/190-invite-ruwan.jpg" alt="Invitations: ruwan@nissan.example invited" loading="lazy"></a><figcaption><b>Screen A1</b>The CEO invites ruwan@nissan.example. An invitation lasts a week.</figcaption></figure>
+<div class="pair">
+<figure><a href="img/191-register.jpg" target="_blank" rel="noopener"><img src="img/191-register.jpg" alt="Create account: email and password" loading="lazy"></a><figcaption><b>Screen A2</b>Ruwan creates his account with the invited address.</figcaption></figure>
+<figure><a href="img/192-not-joined.jpg" target="_blank" rel="noopener"><img src="img/192-not-joined.jpg" alt="Home: You are not part of a garage company yet; Email me a link; I have confirmed — join now" loading="lazy"></a><figcaption><b>Screen A3</b>Signed in, but part of no company: "No position yet".</figcaption></figure>
+</div>
+<figure><a href="img/193-confirm-email.jpg" target="_blank" rel="noopener"><img src="img/193-confirm-email.jpg" alt="The email: Confirm your email for Garage Desk, with a link valid for 24 hours" loading="lazy"></a><figcaption><b>Screen A4</b>The email, in the practice copy's test mailbox. In a live deployment it arrives in the person's own inbox.</figcaption></figure>
+<div class="pair">
+<figure><a href="img/194-confirmed.jpg" target="_blank" rel="noopener"><img src="img/194-confirmed.jpg" alt="Confirm your email: ruwan@nissan.example is confirmed; Join the company that invited me" loading="lazy"></a><figcaption><b>Screen A5</b>The link opens this page. Confirming is a button, not the link itself, so a mail scanner opening the link cannot use it up.</figcaption></figure>
+<figure><a href="img/195-joined-no-seat.jpg" target="_blank" rel="noopener"><img src="img/195-joined-no-seat.jpg" alt="Home: You have joined, but hold no position yet" loading="lazy"></a><figcaption><b>Screen A6</b>Joined Nissan, holding nothing. The menu is still empty, as it should be.</figcaption></figure>
+</div>
+<p>The System Administrator reports to the CEO, so the CEO appoints Ruwan.</p>
+<figure><a href="img/196-ruwan-appointed.jpg" target="_blank" rel="noopener"><img src="img/196-ruwan-appointed.jpg" alt="The chart, System Administrator selected: ruwan@nissan.example since 13/10/2026; directly below, Operations Watch" loading="lazy"></a><figcaption><b>Screen A7</b>Ruwan holds System Administrator. Directly below him is the Operations Watch agent.</figcaption></figure>
+<figure><a href="img/197-ruwan-home.jpg" target="_blank" rel="noopener"><img src="img/197-ruwan-home.jpg" alt="Ruwan's home page, acting as System Administrator, with one request from Operations Watch waiting" loading="lazy"></a><figcaption><b>Screen A8</b>Ruwan's first sign-in as System Administrator. The menu has everything, and <strong>Waiting on you</strong> already holds a request.</figcaption></figure>
+<p>That request was waiting for the CEO a minute ago. Operations Watch reports to the System Administrator; while the seat was vacant its requests went up to the CEO, and now that someone holds it, they come to Ruwan. Appointing someone changes where requests go, at once.</p>
+<div class="note"><b>The Jaffna garage</b>Garage Manager — Jaffna is still vacant, so Jaffna's agents ask the CEO. Appointing a manager there would send them to the new manager instead.</div>
+</section>
+
+<section id="access">
+<h2>Reading access</h2>
+<p>Under <strong>Access</strong> the menu has <strong>Groups</strong>, <strong>People</strong> and <strong>Invitations</strong>. Before changing anything, learn to read what is already there.</p>
+
+<h3 id="a-seat">A position's access</h3>
+<p><strong>People and positions</strong> lists everyone: the people of the company first, then its agents and positions, a page at a time, with <span class="btn">Load more</span> at the bottom and how many there are at the top. Type in the search box to narrow it: the start of a person's email finds the person; a word of a title, such as <em>Advisor</em>, finds positions.</p>
+<figure><a href="img/199-people-list.jpg" target="_blank" rel="noopener"><img src="img/199-people-list.jpg" alt="People and positions with no search: 52 people and positions, the ten people first, then agent seats" loading="lazy"></a><figcaption><b>Screen A9</b>The whole list, before any search. People show <em>No groups</em>: see below.</figcaption></figure>
+<p> Access lives on positions: a person's own page shows no groups at all, because they get everything through the seat they act in.</p>
+<figure><a href="img/198-people.jpg" target="_blank" rel="noopener"><img src="img/198-people.jpg" alt="People and positions, searching Advisor: the four advisor positions, each with advisors and assistant_owners" loading="lazy"></a><figcaption><b>Screen A10</b>Searching <em>Advisor</em>: the four advisor positions, two per garage, each in two groups.</figcaption></figure>
+<figure><a href="img/199-seat-advisor.jpg" target="_blank" rel="noopener"><img src="img/199-seat-advisor.jpg" alt="Service Advisor — Colombo: groups advisors and assistant_owners; twelve restrictions, each only where garage is colombo" loading="lazy"></a><figcaption><b>Screen A11</b>Kumari's position. Its groups say <em>what</em> it may do; its twelve restrictions say <em>where</em>: only Colombo's bookings, customers, jobs, stock, invoices and so on.</figcaption></figure>
+<p>Every garage position has these twelve restrictions. They are what keeps a Colombo advisor out of Jaffna's records. When the starting chart was loaded, they were added for every garage position automatically.</p>
+
+<h3 id="a-groups">Groups</h3>
+<figure><a href="img/200-groups.jpg" target="_blank" rel="noopener"><img src="img/200-groups.jpg" alt="Groups: advisors, assistant_owners, company_managers, finance, foremen, garage_managers, mechanics, storekeepers, tenant_admins, vendor_support, with members and how many things each may do" loading="lazy"></a><figcaption><b>Screen A12</b>Nissan's groups. <strong>Members</strong> counts positions, not people.</figcaption></figure>
+<p>A group's page has three parts:</p>
+<ul>
+  <li><strong>May do</strong>: each action, in plain words, with its key and its kind (<span class="mono">read</span>, <span class="mono">write</span>, <span class="mono">external</span> or <span class="mono">irreversible</span>; see <a href="foundations.html#risk">Four kinds of action</a>). <span class="btn">Grant…</span> adds one; <span class="btn">Revoke</span> takes one away.</li>
+  <li><strong>Kept from</strong>: columns the group hides, such as a part's cost price from advisors, and rows it limits to.</li>
+  <li><strong>Held by</strong>: the positions in the group. <span class="btn">Add a member…</span> adds one.</li>
+</ul>
+<figure><a href="img/201-group-advisors.jpg" target="_blank" rel="noopener"><img src="img/201-group-advisors.jpg" alt="The advisors group: 45 things it may do, each with its kind, such as customer:email external" loading="lazy"></a><figcaption><b>Screen A13</b>The advisors group. Emailing a customer is <em>external</em>: it reaches someone outside the company.</figcaption></figure>
+<div class="note stop"><b>A change to a group changes everyone in it</b>Revoking an action from <em>advisors</em> takes it from all four advisor positions, and from whoever holds them, at once. To give one position something extra, make a new group for it rather than widening a shared one.</div>
+</section>
+
+<section id="post">
+<h2>A new post, start to finish</h2>
+<p>Colombo wants a receptionist: someone at the counter who books cars in, keeps customers' details up to date and takes payment when a car is collected. They should not price work, see what parts cost or email customers. No group does exactly that, so Ruwan and Priya, Colombo's garage manager, set it up together.</p>
+<div class="flow" style="grid-template-columns: repeat(3, minmax(0, 1fr))" aria-label="Who does which step">
+  <div><b>Ruwan</b><p>The group, the position's groups and garage, the invitation.</p></div>
+  <div><b>Priya</b><p>The position, beneath her own, and the appointment.</p></div>
+  <div><b>Garage Desk</b><p>The position's garage, copied from Priya's.</p></div>
+</div>
+
+<h3 id="p-group">1. The group</h3>
+<p>On <strong>Groups</strong>, tap <span class="btn">New group</span>, give it a name and say what it is for. The description is what the next administrator will read.</p>
+<figure><a href="img/202-new-group.jpg" target="_blank" rel="noopener"><img src="img/202-new-group.jpg" alt="New group: receptionists, front desk at one garage" loading="lazy"></a><figcaption><b>Screen A14</b>The new group, <em>receptionists</em>.</figcaption></figure>
+<p>A new group may do nothing. On its page, <span class="btn">Grant…</span> adds one action at a time: type part of it, choose it, tap <span class="btn">Grant</span>. Ruwan grants thirteen:</p>
+<div class="tbl"><table>
+<thead><tr><th>Area</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>Bookings</td><td><span class="mono">booking:create</span>, <span class="mono">booking:list</span></td></tr>
+<tr><td>Customers</td><td><span class="mono">customer:create</span>, <span class="mono">customer:list</span>, <span class="mono">customer:read</span>, <span class="mono">customer:update</span></td></tr>
+<tr><td>Vehicles</td><td><span class="mono">vehicle:create</span>, <span class="mono">vehicle:read</span>, <span class="mono">vehicle:update</span></td></tr>
+<tr><td>Money</td><td><span class="mono">invoice:list</span>, <span class="mono">invoice:read</span>, <span class="mono">payment:take</span>, <span class="mono">document:render_pdf</span> (to print an invoice)</td></tr>
+</tbody></table></div>
+<figure><a href="img/203-grant.jpg" target="_blank" rel="noopener"><img src="img/203-grant.jpg" alt="Grant a capability: payment:take, take a payment against an invoice, write" loading="lazy"></a><figcaption><b>Screen A15</b>Granting <span class="mono">payment:take</span>. For an <em>external</em> or <em>irreversible</em> action the button changes to say so, and turns red.</figcaption></figure>
+<figure><a href="img/204-group-receptionists.jpg" target="_blank" rel="noopener"><img src="img/204-group-receptionists.jpg" alt="The receptionists group: may do 13" loading="lazy"></a><figcaption><b>Screen A16</b>The group, with its thirteen actions. Nothing external, nothing irreversible.</figcaption></figure>
+<p>What is left out matters as much: no estimates, no invoicing, no customer emails, no stock. If a receptionist needs one of those later, it is one grant away.</p>
+<div class="note"><b>Hide before you grant</b>If a group should not see a column (a customer's address, a part's cost), add that under <strong>Kept from</strong> <em>before</em> granting, so there is never a moment when the group can see it. The receptionists need nothing hidden: they hold nothing that shows costs.</div>
+
+<h3 id="p-position">2. The position</h3>
+<p>Ruwan selects <strong>Garage Manager — Colombo</strong> on the chart and tries <span class="btn">Add a position beneath</span>. Garage Desk refuses: Colombo is not beneath the System Administrator.</p>
+<figure><a href="img/205-outside-your-part.jpg" target="_blank" rel="noopener"><img src="img/205-outside-your-part.jpg" alt="New position beneath Garage Manager — Colombo: cannot create this position: it would be placed outside your part of the chart" loading="lazy"></a><figcaption><b>Screen A17</b>"cannot create this position: it would be placed outside your part of the chart". The buttons are offered; Garage Desk decides when you use them.</figcaption></figure>
+<p>So Priya adds it, beneath her own position. Name a garage position <em>Job — Garage</em>, like the others.</p>
+<figure><a href="img/206-new-position.jpg" target="_blank" rel="noopener"><img src="img/206-new-position.jpg" alt="Priya: new position beneath Garage Manager — Colombo, Receptionist — Colombo" loading="lazy"></a><figcaption><b>Screen A18</b>Priya adds <em>Receptionist — Colombo</em>.</figcaption></figure>
+<figure><a href="img/207-position-added.jpg" target="_blank" rel="noopener"><img src="img/207-position-added.jpg" alt="The chart as a list: Receptionist — Colombo, vacant, requests go to Garage Manager — Colombo" loading="lazy"></a><figcaption><b>Screen A19</b>The new position on the chart's <strong>List</strong> view: vacant, so anything it would be asked goes to Priya.</figcaption></figure>
+<div class="note stop"><b>A new position can do nothing yet</b>It has no groups. Step 3 gives it them; step 4 checks the garage it came with. Both before anyone is appointed.</div>
+
+<h3 id="p-member">3. The position's groups</h3>
+<p>Back on the <em>receptionists</em> group, Ruwan taps <span class="btn">Add a member…</span>, searches <em>Receptionist</em> and adds the position. He does the same on <em>assistant_owners</em>, which every person's position holds: it gives the inbox, and a personal assistant of their own.</p>
+<figure><a href="img/208-add-member.jpg" target="_blank" rel="noopener"><img src="img/208-add-member.jpg" alt="Add a member: Receptionist — Colombo, position" loading="lazy"></a><figcaption><b>Screen A20</b>Adding the position, not a person, to the group.</figcaption></figure>
+
+<h3 id="p-garage">4. The position's garage</h3>
+<p>A position added beneath a garage position starts with that position's garage. Priya's own position is limited to Colombo, so <em>Receptionist — Colombo</em> came with the same twelve restrictions, one for each kind of garage record, the moment she added it. Without them, a receptionist would see every garage's customers.</p>
+<p>Check it anyway: on the position's page in <strong>People</strong>, <strong>Their own restrictions</strong> should list twelve lines, each "only where garage is colombo".</p>
+<figure><a href="img/209-garage-copied.jpg" target="_blank" rel="noopener"><img src="img/209-garage-copied.jpg" alt="Receptionist — Colombo, position: no groups yet; twelve restrictions, Booking to Vehicle, each only where garage is colombo" loading="lazy"></a><figcaption><b>Screen A21</b>The new position, before step 3: no groups yet, and Colombo's twelve restrictions, copied from Priya's position.</figcaption></figure>
+<div class="note"><b>A copy, not a link</b>The restrictions are copied once, when the position is added. If the position is later moved to another garage, it keeps Colombo's until an administrator changes them: <span class="btn">Lift</span> each one and <span class="btn">Add a restriction…</span> with the new garage. A position added beneath the CEO or another head-office position has no garage and gets none.</div>
+
+<h3 id="p-person">5. The person</h3>
+<p>Ruwan invites <strong>nadeesha@nissan.example</strong>, and Nadeesha registers, confirms her email and joins, as Ruwan did.</p>
+<figure><a href="img/211-invitations.jpg" target="_blank" rel="noopener"><img src="img/211-invitations.jpg" alt="Invitations: nadeesha@nissan.example, joined; every invitation so far, joined" loading="lazy"></a><figcaption><b>Screen A22</b><strong>Where they are</strong> shows each invitation's progress: invited, then joined.</figcaption></figure>
+<p>Appointing her is Priya's: the position is beneath hers. She selects it on <strong>Org chart</strong> and taps <span class="btn">Appoint someone…</span>. The dialog lists everyone who has joined the company, with the positions each already holds, so she can see at a glance who is free. It never shows anyone's groups.</p>
+<figure><a href="img/212-appoint-list.jpg" target="_blank" rel="noopener"><img src="img/212-appoint-list.jpg" alt="Appoint to Receptionist — Colombo: a list of people, each with the position they hold" loading="lazy"></a><figcaption><b>Screen A23</b>Everyone, with the positions they hold. Typing part of an email narrows the list.</figcaption></figure>
+<figure><a href="img/212b-appoint-picked.jpg" target="_blank" rel="noopener"><img src="img/212b-appoint-picked.jpg" alt="Searching nadeesha: nadeesha@nissan.example, No position yet, chosen" loading="lazy"></a><figcaption><b>Screen A24</b>Nadeesha, chosen. "No position yet": she has joined but holds nothing.</figcaption></figure>
+<figure><a href="img/213-nadeesha-appointed.jpg" target="_blank" rel="noopener"><img src="img/213-nadeesha-appointed.jpg" alt="The chart: Receptionist — Colombo held by nadeesha@nissan.example" loading="lazy"></a><figcaption><b>Screen A25</b>Nadeesha holds Receptionist — Colombo.</figcaption></figure>
+<p>Priya can appoint only beneath her own position. Offered a Jaffna position, Garage Desk refuses: "cannot appoint to this position: the position is not beneath your seat". Ruwan, the System Administrator, could find Nadeesha too, but may not appoint here for the same reason.</p>
+
+<h3 id="p-check">6. Check what they see</h3>
+<p>Always check a new position from the inside. Sign in as the person, or ask them to, and look at three things: the menu, <strong>My access</strong>, and a record they should <em>not</em> see.</p>
+<figure><a href="img/214-receptionist-home.jpg" target="_blank" rel="noopener"><img src="img/214-receptionist-home.jpg" alt="Nadeesha's home page: Bookings, Customers & vehicles, Invoices & receivables; Take a payment" loading="lazy"></a><figcaption><b>Screen A26</b>Nadeesha's menu: bookings, customers and vehicles, invoices. No job board, no estimates, no stock.</figcaption></figure>
+<figure><a href="img/215-receptionist-access.jpg" target="_blank" rel="noopener"><img src="img/215-receptionist-access.jpg" alt="My access: Booking, Customer, Invoice and Vehicle each only where garage is colombo; Document; Inbox; Payment: take" loading="lazy"></a><figcaption><b>Screen A27</b>Her <strong>My access</strong>: each area she may use, and "Only where garage is colombo" on the four that are restricted.</figcaption></figure>
+<figure><a href="img/216-other-garage.jpg" target="_blank" rel="noopener"><img src="img/216-other-garage.jpg" alt="Customers & vehicles: searching Thanuja finds no customer" loading="lazy"></a><figcaption><b>Screen A28</b>Thanuja Sivakumar is a Jaffna customer. For Nadeesha she does not exist: "No customer matches".</figcaption></figure>
+<p>If the last check had found Thanuja, a restriction would be missing. Go back to step 4.</p>
+</section>
+
+<section id="change">
+<h2>Moving, ending and retiring</h2>
+<p>All three start from a position selected on <strong>Org chart</strong>, and all follow the rule from <a href="#who">Who administers what</a>: only beneath your own seat.</p>
+<ul>
+  <li><strong>Someone moves to another job.</strong> Appoint them to the new position first, then on the old one tap <span class="btn">End</span> beside their name. In between they hold both and choose which to act in when they sign in. Their access follows the position they act in, so nothing needs changing under Access.</li>
+  <li><strong>Someone leaves.</strong> Tap <span class="btn">End</span> beside their name. The position becomes vacant and its requests go up the chart. Everything they did stays in the records and the audit trail.</li>
+  <li><strong>A position is renamed or moves.</strong> <span class="btn">Rename or move</span> changes its title and whom it reports to.</li>
+  <li><strong>A position is no longer needed.</strong> <span class="btn">Retire…</span> takes it off the chart. Garage Desk refuses while someone holds it or anything still sits beneath it: end the holder and move or retire what is below first.</li>
+  <li><strong>A new branch.</strong> <span class="btn">Import a chart beneath…</span> adds a whole set of positions from a template at once. Like a position added by hand, each starts with the garage of the position it is imported beneath (step 4 above).</li>
+</ul>
+<div class="note"><b>Ending is not deleting</b>Ending someone's holding never deletes them or their work. They can still sign in, but with no position they can do almost nothing, as on Screen A6. To remove their access completely, end every position they hold.</div>
+</section>
+
+<section id="agents">
+<h2>Agents</h2>
+<p>Agents are managed by whoever they report to, from <strong>My agents</strong>. Ruwan's list has one: Operations Watch, the read-only health check that writes him a summary each morning.</p>
+<figure><a href="img/217-ruwan-agents.jpg" target="_blank" rel="noopener"><img src="img/217-ruwan-agents.jpg" alt="My agents: Operations Watch, AI, system; its job and what it may do" loading="lazy"></a><figcaption><b>Screen A29</b>Ruwan's agents. <em>system</em> marks an agent that watches the system rather than doing the garage's business.</figcaption></figure>
+
+<h3 id="g-page">An agent's page</h3>
+<p><span class="btn">Details</span> opens the agent's page. Read it from top to bottom: it is the agent's whole contract.</p>
+<figure><a href="img/218-ops-watch.jpg" target="_blank" rel="noopener"><img src="img/218-ops-watch.jpg" alt="Operations Watch: its job; what it may do, eight read-only actions plus asking its owner" loading="lazy"></a><figcaption><b>Screen A30</b>Operations Watch: eight things it may do, all reading, plus asking Ruwan.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Section</th><th>What it holds</th><th>Change it with</th></tr></thead>
+<tbody>
+<tr><td>Its job</td><td>The standing instruction it works from, in plain words</td><td><span class="btn">Edit</span></td></tr>
+<tr><td>What it may do</td><td>Each action, and any limit on it (such as "orders up to LKR 50,000")</td><td><span class="btn">Give it more…</span>, <span class="btn">Add a limit</span>, <span class="btn">Take away</span></td></tr>
+<tr><td>Work it picks up</td><td>The business events that wake it, such as "a part is requested"</td><td><span class="btn">Wake it when…</span></td></tr>
+<tr><td>Schedules</td><td>When it works on its own, in Colombo time</td><td><span class="btn">Add a schedule…</span>, <span class="btn">Delete…</span></td></tr>
+<tr><td>Budget and waiting</td><td>How many calls it may make per day, week or month; how long its requests wait before moving up</td><td><span class="btn">Add a budget…</span>, <span class="btn">How long requests wait…</span></td></tr>
+</tbody></table></div>
+<p>You can only give an agent what your own position may do, and anything <em>external</em> or <em>irreversible</em> it tries still comes to your inbox first. Below the sections, <span class="btn">Move beneath another seat…</span> hands it to another supervisor (Garage Desk first shows what it would lose) and <span class="btn">Retire this agent…</span> stops it for good; what it did stays in the records.</p>
+
+<h3 id="g-new">A personal assistant</h3>
+<p>Ruwan wants a short list each weekday of cars ready for collection for more than two days. That is a job for an agent of his own. <span class="btn">Change by conversation</span> sets one up by talking it through: the setup assistant proposes the job, what it may do, its schedule and its budget, and nothing changes until Ruwan applies each proposal. Here Ruwan does it by hand, which shows every part; the conversation makes the same changes.</p>
+<ol class="steps">
+  <li>On <strong>My agents</strong>, <span class="btn">New agent…</span>, name it, and <span class="btn">Name it</span>. Leave <em>system agent</em> unticked: this one works on the garages' business.</li>
+  <li>Under <strong>Its job</strong>, <span class="btn">Edit</span> and write what it is for, including what it must never do.</li>
+  <li><span class="btn">Give it more…</span>, once per action: here, the jobs list (<span class="mono">job:list</span>) and asking him (<span class="mono">inbox:ask</span>), so it can put the list in his inbox.</li>
+  <li><span class="btn">Add a schedule…</span>: what it does, and when.</li>
+  <li><span class="btn">Add a budget…</span>: calls per day, and when to warn you.</li>
+</ol>
+<div class="pair">
+<figure><a href="img/219-new-agent.jpg" target="_blank" rel="noopener"><img src="img/219-new-agent.jpg" alt="New agent: Ruwan's assistant" loading="lazy"></a><figcaption><b>Screen A31</b>A new agent sits beneath your seat and can do nothing yet.</figcaption></figure>
+<figure><a href="img/220-give-it-more.jpg" target="_blank" rel="noopener"><img src="img/220-give-it-more.jpg" alt="Give it more: Jobs on the board" loading="lazy"></a><figcaption><b>Screen A32</b>Only what Ruwan's seat may do is on the list.</figcaption></figure>
+</div>
+<figure><a href="img/221-schedule.jpg" target="_blank" rel="noopener"><img src="img/221-schedule.jpg" alt="Add a schedule: list the jobs ready for collection for more than two days; every weekday at 08:30" loading="lazy"></a><figcaption><b>Screen A33</b>Every weekday at 08:30, Colombo time.</figcaption></figure>
+<figure><a href="img/222-assistant-page.jpg" target="_blank" rel="noopener"><img src="img/222-assistant-page.jpg" alt="Ruwan's assistant: its job, two actions, no events, one schedule with its next three runs, no budget set" loading="lazy"></a><figcaption><b>Screen A34</b>The assistant set up. The schedule shows its next three runs. <strong>No budget set</strong>: step 5 is still to do.</figcaption></figure>
+<div class="note stop"><b>Give every new agent a budget</b>An agent created on <strong>My agents</strong> starts with no budget, unlike the agents loaded with the starting chart (200 calls a day; Operations Watch 50). Add one, <em>calls</em> per <em>day</em>, warn at 80%, before it starts work. At its cap an agent stops and asks you.</div>
+<h4>The same, by conversation</h4>
+<p><span class="btn">Change by conversation</span> on the agent's page does each of these steps by talking. Say what you want, for example "Give my assistant a budget of 50 calls a day, and warn me at 80%". The setup assistant answers with one proposal, here <em>budget: 50 calls a day, warn at 80%</em>, and suggested replies ("Apply it", "Make it 100 calls instead"). Nothing changes until you apply the proposal. It can propose only what your own seat may give, so the limits are the same as by hand.</p>
+</section>
+
+<section id="vendor">
+<h2>Vendor support</h2>
+<p>When the company that supports Garage Desk needs to look at a problem, give them an account inside Nissan, never one that spans companies. The chart has a <strong>Vendor Support</strong> position for this. Its group, <em>vendor_support</em>, may read everything and change nothing. Invite the vendor's named person and have them appointed to it; when the work is done, <span class="btn">End</span> their holding.</p>
+</section>
+
+<section id="rules">
+<h2>Rules Garage Desk enforces</h2>
+<div class="tbl"><table>
+<thead><tr><th>You try to</th><th>Garage Desk says</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Add a position outside the part of the chart beneath you</td><td class="say">cannot create this position: it would be placed outside your part of the chart</td><td>Ask the manager it would sit beneath, or the CEO.</td></tr>
+<tr><td>Appoint to a position not beneath you</td><td class="say">cannot appoint to this position: the position is not beneath your seat</td><td>Ask whoever holds a position above it, or the CEO.</td></tr>
+<tr><td>Retire a position someone holds, or with positions or agents beneath it</td><td>Refused, with the reason</td><td>End the holder; move or retire what is below.</td></tr>
+<tr><td>Give an agent something your position may not do</td><td>It is not offered</td><td>Ask whoever may do it.</td></tr>
+<tr><td>Appoint someone who has not joined</td><td>They are not found</td><td>Check <strong>Invitations</strong>: they must register and confirm their email first.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="words">
+<h2>Words used in this part</h2>
+<dl class="words">
+  <dt>Administrator</dt><dd>A position in <em>tenant_admins</em>: the CEO and the System Administrator. They manage invitations, groups and restrictions.</dd>
+  <dt>Invitation</dt><dd>Permission for one email address to join the company, valid for a week.</dd>
+  <dt>Join</dt><dd>Become part of the company, after confirming an invited email. Joining gives no access by itself.</dd>
+  <dt>Appoint / end</dt><dd>Put a person in a position / take them out of it.</dd>
+  <dt>Grant / revoke</dt><dd>Add an action to a group / take it away.</dd>
+  <dt>Member (of a group)</dt><dd>A position that holds the group.</dd>
+  <dt>Restriction</dt><dd>A limit on one kind of record: columns hidden, or only rows matching one condition, such as <span class="mono">garage is colombo</span>.</dd>
+  <dt>Retire</dt><dd>Take a position or an agent off the chart for good. Its history stays.</dd>
+  <dt>Personal assistant</dt><dd>An agent beneath your own seat, doing work you give it.</dd>
+  <dt>System agent</dt><dd>An agent that looks after the system, such as Operations Watch, rather than the garages' business.</dd>
+</dl>
+</section>
+
+<section id="practise">
+<h2>Practise</h2>
+<p>Sign in to the practice copy as <code>ruwan@nissan.example</code> unless an exercise says otherwise.</p>
+
+<div class="ex"><h4>1. Read a mechanic's position</h4>
+<p>In <strong>People</strong>, search <em>Mechanic</em> and open the Colombo mechanic position that Kamal holds. Which groups does it hold, and how many restrictions does it have?</p>
+<details><summary>What to expect</summary><p><em>mechanics</em> and <em>assistant_owners</em>, and the same twelve "only where garage is colombo" restrictions as Kumari's position.</p></details></div>
+
+<div class="ex"><h4>2. Advisor or receptionist?</h4>
+<p>Open the <em>advisors</em> and <em>receptionists</em> groups. Name three things an advisor may do that a receptionist may not.</p>
+<details><summary>What to expect</summary><p>Among others: price estimates and give discounts (<span class="mono">estimate:*</span>), issue invoices (<span class="mono">invoice:issue</span>), email or text customers (<span class="mono">customer:email</span>, <span class="mono">customer:sms</span>), check cars in (<span class="mono">job:check_in</span>).</p></details></div>
+
+<div class="ex"><h4>3. Not your part of the chart</h4>
+<p>On the chart, select Garage Manager — Jaffna and try <span class="btn">Add a position beneath</span>, titled "Receptionist — Jaffna".</p>
+<details><summary>What to expect</summary><p>Refused: "cannot create this position: it would be placed outside your part of the chart". Cancel it. Only the CEO can do this while Jaffna has no manager.</p></details></div>
+
+<div class="ex"><h4>4. A budget for the assistant</h4>
+<p>Open Ruwan's assistant and add a budget: 50 calls per day, warn at 80%.</p>
+<details><summary>What to expect</summary><p><strong>Budget and waiting</strong> shows it: calls per day, a cap of 50, a warning at 80%.</p></details></div>
+
+<div class="ex"><h4>5. Create and retire</h4>
+<p>Create a new agent called "Practice agent", then on its page tap <span class="btn">Retire this agent…</span> and confirm.</p>
+<details><summary>What to expect</summary><p>It is gone from <strong>My agents</strong>. Nothing else changes: it was never given anything to do.</p></details></div>
+
+<div class="ex"><h4>6. See it as the receptionist</h4>
+<p>Sign in as <code>nadeesha@nissan.example</code>. Search customers for <em>Chaminda</em>, open his truck, then try the address <code>/stock</code> in the browser.</p>
+<details><summary>What to expect</summary><p>Chaminda Rathnayake and CBK-5520 are found: Colombo's. <code>/stock</code> sends her back to her home page: her position may not see stock.</p></details></div>
+
+<div class="ex"><h4>7. Appoint as a garage manager</h4>
+<p>Sign in as <code>priya@nissan.example</code>. On the chart, select the vacant <em>Service Advisor — Colombo</em> position and tap <span class="btn">Appoint someone…</span>. Who is free? Then <span class="btn">Cancel</span>: don't appoint anyone.</p>
+<details><summary>What to expect</summary><p>Everyone who has joined, each with the positions they hold, and no groups. Nobody shows "No position yet": everyone who has joined already holds a position, except the test person you invited in the course's Lesson 10, if you did. Priya's panel offers <span class="btn">Appoint someone…</span> only on positions beneath her own.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>A moved position keeps its old garage.</strong> A position's garage is copied when it is added (step 4); moving it to another garage does not change it. Change its restrictions by hand after a move.</li>
+  <li><strong>Grants are one at a time.</strong> A new group of thirteen actions takes thirteen grants.</li>
+  <li><strong>An agent created on My agents starts with no budget.</strong> Add one.</li>
+  <li><strong>Setting an agent up by conversation proposes; you apply.</strong> The setup assistant can only propose what your own seat may give; everything it proposes can also be done by hand, as above.</li>
+  <li><strong>The System Administrator holds every action</strong>, as a company administrator: including credit notes, refunds, write-offs, supplier payments and letting agents act without asking. Company policy keeps those for the CEO; leave them to the CEO.</li>
+  <li>The System Administrator manages everyone's access but may change the chart only beneath their own seat. That follows the change policy; it can surprise someone used to an all-powerful "admin".</li>
+</ul>
+</section>
+
+<div class="next"><a href="full-story.html">← Part 4: The Full Story</a><a href="reference.html">Part 6: Reference →</a></div>
+<footer>Garage Desk manual, Part 5: Administration. Draft 2, 16 October 2026. Screens taken from the practice copy on 13 October 2026; A9, A21 and A23–A25 retaken on 16 October; A11 and A21 retaken on 22 October, with twelve restrictions, in a learner's practice company ("Nissan · demo").</footer>
+</main>
+</div>
+</body>
+</html>

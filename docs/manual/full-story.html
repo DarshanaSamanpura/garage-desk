@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Full Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a class="crumb" href="index.html">← Manual home</a>
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#relay">A relay, not a solo</a></li>
+      <li><a href="#cast">The cast and the car</a></li>
+      <li><a href="#day1">Day 1: the car comes in</a></li>
+      <li class="sub"><a href="#d1-in">1. Kumari takes it in</a></li>
+      <li class="sub"><a href="#d1-assign">2. Nuwan gives it to Kamal</a></li>
+      <li class="sub"><a href="#d1-find">3. Kamal finds the fault</a></li>
+      <li class="sub"><a href="#d1-price">4. Kumari prices it</a></li>
+      <li class="sub"><a href="#d1-discount">5. Priya agrees the discount</a></li>
+      <li class="sub"><a href="#d1-yes">6. Chaminda says yes</a></li>
+      <li class="sub"><a href="#d1-part">7. The part nobody stocks</a></li>
+      <li class="sub"><a href="#d1-order">8. Sunil orders it</a></li>
+      <li><a href="#day2">Day 2: the car goes home</a></li>
+      <li class="sub"><a href="#d2-arrive">9. The kit arrives</a></li>
+      <li class="sub"><a href="#d2-fit">10. Kamal fits it</a></li>
+      <li class="sub"><a href="#d2-check">11. Nuwan checks it</a></li>
+      <li class="sub"><a href="#d2-collect">12. Chaminda collects and pays</a></li>
+      <li class="sub"><a href="#d2-cash">13. Priya closes the day</a></li>
+      <li class="sub"><a href="#d2-supplier">14. Anoma pays the supplier</a></li>
+      <li class="sub"><a href="#d2-ceo">15. The record</a></li>
+      <li><a href="#handoffs">Who tells whom</a></li>
+      <li><a href="#agents">With the agents switched on</a></li>
+      <li><a href="#yours">Now run it yourself</a></li>
+      <li><a href="#limits">Limits of the pilot</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+<p class="eyebrow">Garage Desk manual · Part 4</p>
+<h1>The Full Story</h1>
+<p class="lede">One car through every role, over two days: from a customer who drives in with a slipping clutch to the supplier paid for the part. Each chapter in Part 3 showed one person's side; this one shows the job passing between them.</p>
+<div class="meta"><span>Draft 1 · 13 October 2026</span><span>Garage Desk Phase 1</span><span>Screens: Nissan Colombo, the practice copy</span></div>
+
+<div class="note"><b>Before this part</b>Read the chapters of <a href="advisor.html">Part 3</a> first: this part links to them for the detail of each step, and concentrates on the hand-offs.</div>
+
+<section id="relay">
+<h2>A relay, not a solo</h2>
+<p>No one person repairs a car. The advisor takes it in, the foreman hands it out, the mechanic finds what is wrong, the storekeeper gets the part, the manager agrees the price, the customer pays, and head office pays the supplier. Each hand-off is a moment when the job can stall: a part nobody ordered, a price nobody asked the customer about.</p>
+<p>At every hand-off below, look for the line <strong>How the next person knows</strong>. Sometimes a screen tells them; sometimes, in this pilot, a person has to.</p>
+</section>
+
+<section id="cast">
+<h2>The cast and the car</h2>
+<div class="tbl"><table>
+<thead><tr><th>Person</th><th>Role</th><th>Signs in as</th></tr></thead>
+<tbody>
+<tr><td>Kumari</td><td>Service Advisor, Colombo</td><td><code>kumari@nissan.example</code></td></tr>
+<tr><td>Nuwan</td><td>Foreman, Colombo</td><td><code>nuwan@nissan.example</code></td></tr>
+<tr><td>Kamal</td><td>Mechanic, Colombo</td><td><code>kamal@nissan.example</code></td></tr>
+<tr><td>Sunil</td><td>Storekeeper, Colombo</td><td><code>sunil@nissan.example</code></td></tr>
+<tr><td>Priya</td><td>Garage Manager, Colombo</td><td><code>priya@nissan.example</code></td></tr>
+<tr><td>Anoma</td><td>Finance Officer, head office</td><td><code>anoma@nissan.example</code></td></tr>
+<tr><td>The CEO</td><td>CEO, head office</td><td><code>ceo@nissan.example</code></td></tr>
+</tbody></table></div>
+<div class="note"><b>The car</b><strong>Chaminda Rathnayake</strong> drives his <strong>Nissan Navara</strong>, <span class="plate">CBK-5520</span>, into the Colombo garage one evening without a booking. The clutch slips going up hills, worse with a load, and smells of burning after a long climb. He runs a small delivery business and needs the truck back by five o'clock the next day.</div>
+</section>
+
+<section id="day1">
+<h2>Day 1: the car comes in</h2>
+
+<h3 id="d1-in">1. Kumari takes it in</h3>
+<p>Kumari searches for the plate; neither Chaminda nor the truck is on file. She adds him, adds the Navara, and on the vehicle's page taps <span class="btn">Check in</span>: a walk-in, with what he said, the mileage and the promise, 17:00 tomorrow (<a href="advisor.html#s-checkin">The Service Advisor, step 4</a>).</p>
+<figure><a href="img/170-walk-in.jpg" target="_blank" rel="noopener"><img src="img/170-walk-in.jpg" alt="Check in CBK-5520: what the customer said, mileage 128,400, promised for tomorrow 17:00" loading="lazy"></a><figcaption><b>Screen F1</b>A walk-in check-in: the complaint in Chaminda's words, the mileage, and the time promised.</figcaption></figure>
+<p>She writes the job card (road test with a load, check the clutch, <em>report before replacing anything</em>) and adds the first estimate, the inspection, LKR 3,500. Chaminda agrees at the counter, so she taps <span class="btn">Customer said yes</span>.</p>
+<figure><a href="img/171-job-card-day1.jpg" target="_blank" rel="noopener"><img src="img/171-job-card-day1.jpg" alt="The job card for CBK-5520: checked in, promised 13 Oct 17:00, estimate 1 approved at 3,500" loading="lazy"></a><figcaption><b>Screen F2</b>The job: checked in, promised for tomorrow 17:00, the inspection approved.</figcaption></figure>
+<p class="handoff"><b>How the next person knows</b>The job appears on the <strong>Job board</strong> under <strong>Checked in</strong>, marked <em>Not assigned</em>.</p>
+
+<h3 id="d1-assign">2. Nuwan gives it to Kamal</h3>
+<figure><a href="img/172-board-nuwan.jpg" target="_blank" rel="noopener"><img src="img/172-board-nuwan.jpg" alt="The job board: CBK-5520 under Checked in, not assigned, promised 13 Oct 17:00" loading="lazy"></a><figcaption><b>Screen F3</b>Nuwan's board. The Navara waits under <strong>Checked in</strong>, not assigned.</figcaption></figure>
+<p>Nuwan opens the job and assigns Kamal (<a href="foreman.html#s-assign">The Foreman, step 3</a>). The job moves to <strong>In the workshop</strong>.</p>
+<p class="handoff"><b>How the next person knows</b>The job is on Kamal's <strong>Workshop tablet</strong>.</p>
+
+<h3 id="d1-find">3. Kamal finds the fault</h3>
+<p>Kamal opens the Navara on the tablet and clocks on. On the road test the clutch slips in third and fourth under load; the hydraulics are fine. He records the test under the inspection, then reports what he found (<a href="mechanic.html#s-extra">The Mechanic, step 6</a>) and clocks off. He does <em>not</em> start on the clutch: the customer has not agreed to it.</p>
+<figure><a href="img/173-kamal-extra.jpg" target="_blank" rel="noopener"><img src="img/173-kamal-extra.jpg" alt="Report extra work: clutch plate worn and slipping, replace the clutch kit, gearbox must come out, about 4 hours" loading="lazy"></a><figcaption><b>Screen F4</b>What Kamal reports: the clutch kit needs replacing, about four hours' work.</figcaption></figure>
+<p class="handoff gap"><b>How the next person knows</b>Kamal walks over and tells Kumari. Her home page does not show extra work waiting to be priced: <strong>Waiting on you</strong> says "Nothing needs you".</p>
+<figure><a href="img/174-kumari-home.jpg" target="_blank" rel="noopener"><img src="img/174-kumari-home.jpg" alt="Kumari's home page: Nothing needs you, two jobs in the workshop" loading="lazy"></a><figcaption><b>Screen F5</b>Kumari's home page just after Kamal reported the clutch. Nothing points her to it.</figcaption></figure>
+
+<h3 id="d1-price">4. Kumari prices it</h3>
+<p>On the job, the second estimate reads <em>extra work found</em>. Kumari prices it at LKR 62,000: the kit and four hours' labour. Chaminda has three more trucks, and the garage would like his fleet's work, so she offers 15%. Garage Desk refuses: more than 10% is the garage manager's decision (<a href="garage-manager.html#discount">The Garage Manager</a>).</p>
+<figure><a href="img/175-discount-refused.jpg" target="_blank" rel="noopener"><img src="img/175-discount-refused.jpg" alt="Discount on estimate 2: 15%, refused: Not permitted: this needs estimate:apply_large_discount." loading="lazy"></a><figcaption><b>Screen F6</b>"Not permitted: this needs estimate:apply_large_discount." The dialog says why: up to 10% is the advisor's.</figcaption></figure>
+<p class="handoff gap"><b>How the next person knows</b>Kumari phones Priya. Nothing in Garage Desk asks Priya; she opens the job herself.</p>
+
+<h3 id="d1-discount">5. Priya agrees the discount</h3>
+<p>Priya opens the job, taps <span class="btn">Apply a discount</span> on the second estimate and enters 15. The price becomes LKR 52,700 (62,000 less 15%).</p>
+
+<h3 id="d1-yes">6. Chaminda says yes</h3>
+<p>Kumari phones Chaminda with the price, and he agrees. She taps <span class="btn">Customer said yes</span>.</p>
+<figure><a href="img/176-clutch-approved.jpg" target="_blank" rel="noopener"><img src="img/176-clutch-approved.jpg" alt="Both estimates approved: 3,500 and 52,700 (62,000 less 15%); approved work 56,200" loading="lazy"></a><figcaption><b>Screen F7</b>Both estimates approved. <strong>Invoice if approved</strong>: LKR 56,200.</figcaption></figure>
+<p class="handoff"><b>How the next person knows</b>Kamal sees the clutch estimate <span class="chip good">Approved</span> on the job. He still needs a clutch kit.</p>
+
+<h3 id="d1-part">7. The part nobody stocks</h3>
+<p>A mechanic can ask only for a part the garage stocks, and Colombo has never kept a Navara clutch kit. So Sunil adds it to <strong>Stock</strong> first, with its part number and prices (<a href="storekeeper.html#stock">The Storekeeper: keeping stock</a>). It starts with none on hand.</p>
+<figure><a href="img/177-add-clutch-kit.jpg" target="_blank" rel="noopener"><img src="img/177-add-clutch-kit.jpg" alt="Add a part: 30100-NAV40, Clutch kit, Navara D40, cost 38,000, sell 52,000" loading="lazy"></a><figcaption><b>Screen F8</b>Sunil adds the clutch kit: cost LKR 38,000.</figcaption></figure>
+<p>Now Kamal can ask for it: <span class="btn">Ask for parts</span>, the clutch kit, one.</p>
+<figure><a href="img/178-ask-clutch-kit.jpg" target="_blank" rel="noopener"><img src="img/178-ask-clutch-kit.jpg" alt="Ask for parts: Clutch kit, Navara D40, 0 free, quantity 1" loading="lazy"></a><figcaption><b>Screen F9</b>Kamal asks the stores for the kit. None is free.</figcaption></figure>
+<p class="handoff"><b>How the next person knows</b>The request is on Sunil's <strong>Part requests</strong> under <strong>Asked for</strong>, and his home page counts it.</p>
+
+<h3 id="d1-order">8. Sunil orders it</h3>
+<p>Sunil tries <span class="btn">Reserve from stock</span>; there is nothing to reserve.</p>
+<figure><a href="img/179-reserve-refused.jpg" target="_blank" rel="noopener"><img src="img/179-reserve-refused.jpg" alt="Part requests, Asked for: the clutch kit, refused: not enough free stock — draft a purchase order for it" loading="lazy"></a><figcaption><b>Screen F10</b>"not enough free stock — draft a purchase order for it".</figcaption></figure>
+<p>He drafts an order to Lanka Auto Parts for one kit, LKR 38,000, and sends it (<a href="storekeeper.html#s-draft">The Storekeeper, steps 4 and 5</a>).</p>
+<figure><a href="img/180-po-sent.jpg" target="_blank" rel="noopener"><img src="img/180-po-sent.jpg" alt="Purchase order 27411d8c to Lanka Auto Parts: sent, one clutch kit, 38,000" loading="lazy"></a><figcaption><b>Screen F11</b>The order, sent to the supplier by email.</figcaption></figure>
+<p class="handoff gap"><b>How the next person knows</b>On the job's <strong>Parts</strong> tab, Kumari and Kamal still see the kit as <span class="chip attention">Asked for</span>, because Sunil drafted the order from <strong>Purchase orders</strong>, and an order drafted there is not linked to the request. He tells them the kit is on order and due tomorrow.</p>
+<div class="note"><b>Order from the request instead</b>On <strong>Part requests</strong>, <span class="btn">Order it…</span> on the clutch kit opens the same form with the kit already on it, linked to Kamal's request. The job's Parts tab then says <em>On order</em>, and receiving the order reserves the kit for the job, so step 9's second half is not needed (<a href="storekeeper.html#s-draft">The Storekeeper, step 4</a>).</div>
+<figure><a href="img/181-parts-on-order.jpg" target="_blank" rel="noopener"><img src="img/181-parts-on-order.jpg" alt="The job's Parts tab: Clutch kit, Navara D40 × 1, Asked for" loading="lazy"></a><figcaption><b>Screen F12</b>End of day 1. The truck waits for its part; the promise, 17:00 tomorrow, still holds.</figcaption></figure>
+</section>
+
+<section id="day2">
+<h2>Day 2: the car goes home</h2>
+
+<h3 id="d2-arrive">9. The kit arrives</h3>
+<p>In the morning Lanka Auto Parts delivers. Sunil checks the box against the order, opens it in <strong>Purchase orders</strong> and taps <span class="btn">The parts arrived…</span>. Receiving puts the kit in stock, but not on the job: he goes back to <strong>Part requests</strong> and taps <span class="btn">Reserve from stock</span> (<a href="storekeeper.html#s-reserve2">The Storekeeper, step 7</a>). Had he ordered with <span class="btn">Order it…</span>, receiving would have reserved it.</p>
+<figure><a href="img/182-clutch-reserved.jpg" target="_blank" rel="noopener"><img src="img/182-clutch-reserved.jpg" alt="Part requests, Reserved: the clutch kit, reserved for the job" loading="lazy"></a><figcaption><b>Screen F13</b>The kit, reserved for Chaminda's job.</figcaption></figure>
+<p>The supplier's bill came in the box: LAP-20662, LKR 38,000. Sunil enters it against the order (<a href="storekeeper.html#bills">The Storekeeper: supplier bills</a>).</p>
+<p class="handoff"><b>How the next person knows</b>The job's <strong>Parts</strong> tab shows the kit <span class="chip good">Reserved</span>; the bill waits on Anoma's <strong>Supplier bills</strong>.</p>
+
+<h3 id="d2-fit">10. Kamal fits it</h3>
+<p>Kamal clocks on, takes the gearbox out and fits the kit. He records the work <em>under the clutch estimate</em>, the one Chaminda approved, so the invoice and the work agree (<a href="mechanic.html#s-work">The Mechanic, step 5</a>). Then he clocks off.</p>
+<figure><a href="img/183-record-clutch.jpg" target="_blank" rel="noopener"><img src="img/183-record-clutch.jpg" alt="Record work under estimate 2: gearbox removed, clutch kit replaced, road test loaded, no slip" loading="lazy"></a><figcaption><b>Screen F14</b>The work recorded under the approved clutch estimate.</figcaption></figure>
+
+<h3 id="d2-check">11. Nuwan checks it</h3>
+<p>Nuwan drives the truck with a load, reads <strong>Work done</strong> on the job, and confirms both estimates' work is recorded (<a href="foreman.html#s-hand">The Foreman, step 6</a>).</p>
+<p class="handoff gap"><b>How the next person knows</b>Nuwan tells Kumari it is done. Garage Desk keeps no record that the foreman checked it.</p>
+
+<h3 id="d2-collect">12. Chaminda collects and pays</h3>
+<p>Kumari taps <span class="btn">Work done — ready</span>, and on <strong>Messages</strong>, <span class="btn">Tell them it's ready</span>: Chaminda gets the "your car is ready" email.</p>
+<figure><a href="img/184-ready.jpg" target="_blank" rel="noopener"><img src="img/184-ready.jpg" alt="The job, ready for collection, with the work recorded under both estimates" loading="lazy"></a><figcaption><b>Screen F15</b>Ready for collection, well before the 17:00 promise.</figcaption></figure>
+<p>When he arrives she issues the invoice, LKR 56,200. Chaminda pays LKR 20,000 in cash and the rest, 36,200, by card: two payments on the same invoice (<a href="advisor.html#s-pay">The Service Advisor, step 12</a>). Then she closes the job.</p>
+<figure><a href="img/185-paid-in-two.jpg" target="_blank" rel="noopener"><img src="img/185-paid-in-two.jpg" alt="The invoice, settled: 56,200, a cash payment of 20,000 and a card payment of 36,200" loading="lazy"></a><figcaption><b>Screen F16</b>Settled in two payments.</figcaption></figure>
+
+<h3 id="d2-cash">13. Priya closes the day</h3>
+<p>At closing time Priya opens <strong>Cash-up</strong>. Garage Desk expects LKR 20,000 in the drawer, Chaminda's cash; his card payment is listed but is not in the drawer. She counts four 5,000 notes, it matches, and she closes the day (<a href="garage-manager.html#c-how">The Garage Manager: how to close a day</a>).</p>
+<figure><a href="img/186-cashup-day2.jpg" target="_blank" rel="noopener"><img src="img/186-cashup-day2.jpg" alt="Cash-up: cash in 20,000, card 36,200, expected in the drawer 20,000, counted 20,000" loading="lazy"></a><figcaption><b>Screen F17</b>The day's takings: LKR 20,000 cash expected, 20,000 counted.</figcaption></figure>
+
+<h3 id="d2-supplier">14. Anoma pays the supplier</h3>
+<p>At head office, Anoma sees Lanka Auto Parts' bill under <strong>Supplier bills</strong>, LKR 38,000 still to pay, and pays it by bank (<a href="finance.html#out">The Finance Officer: paying suppliers</a>).</p>
+
+<h3 id="d2-ceo">15. The record</h3>
+<p>Everything the relay did stays on the truck's record. Anyone who may see it, the CEO here, finds it by the plate.</p>
+<figure><a href="img/187-vehicle-history.jpg" target="_blank" rel="noopener"><img src="img/187-vehicle-history.jpg" alt="CBK-5520's page: the closed job in its history" loading="lazy"></a><figcaption><b>Screen F18</b>The Navara's history: one closed job. The next time Chaminda comes in, the advisor sees the clutch was replaced, at what mileage and when.</figcaption></figure>
+<p>For the garage, the job brought in LKR 56,200 for a part that cost 38,000 and, in a real workshop, about four and a half hours of Kamal's time (in the practice copy he clocked only minutes). That is the kind of sum the garage manager's weekly report adds up (<a href="garage-manager.html#week">The week's numbers</a>).</p>
+</section>
+
+<section id="handoffs">
+<h2>Who tells whom</h2>
+<div class="tbl"><table>
+<thead><tr><th>From</th><th>To</th><th>What passes</th><th>How they find out</th></tr></thead>
+<tbody>
+<tr><td>Advisor</td><td>Foreman</td><td>A checked-in job</td><td>Job board: <em>Checked in, not assigned</em></td></tr>
+<tr><td>Foreman</td><td>Mechanic</td><td>An assigned job</td><td>Workshop tablet</td></tr>
+<tr><td>Mechanic</td><td>Advisor</td><td>Extra work to price</td><td><strong>In person</strong>: no notice on the advisor's home page</td></tr>
+<tr><td>Advisor</td><td>Garage manager</td><td>A discount over 10%</td><td><strong>In person</strong>: no request in the manager's inbox</td></tr>
+<tr><td>Advisor</td><td>Mechanic</td><td>The customer's yes</td><td>The estimate shows <em>Approved</em></td></tr>
+<tr><td>Mechanic</td><td>Storekeeper</td><td>A part request</td><td>Part requests: <em>Asked for</em>; the home page counts it</td></tr>
+<tr><td>Storekeeper</td><td>Mechanic, advisor</td><td>Part on order, then reserved</td><td>Ordered with <em>Order it…</em>: the job's Parts tab says <em>On order</em>. Ordered from Purchase orders: <strong>in person</strong> (the request stays <em>Asked for</em>). Reserved: the job's Parts tab</td></tr>
+<tr><td>Mechanic</td><td>Foreman, advisor</td><td>Work finished</td><td><strong>In person</strong>; Work done on the job</td></tr>
+<tr><td>Advisor</td><td>Customer</td><td>Car ready</td><td>"Your car is ready" email</td></tr>
+<tr><td>Advisor</td><td>Garage manager</td><td>The day's money</td><td>Cash-up: takings shown before the count</td></tr>
+<tr><td>Storekeeper</td><td>Finance</td><td>A supplier's bill</td><td>Supplier bills: <em>still to pay</em></td></tr>
+</tbody></table></div>
+<div class="note why"><b>Why the in-person hand-offs matter</b>The hand-offs marked <strong>in person</strong> are where a job most often stalls: everybody believes someone else has it. Until Garage Desk shows them on screen, make them a habit: whoever passes the job on says so, face to face or by phone, at once.</div>
+</section>
+
+<section id="agents">
+<h2>With the agents switched on</h2>
+<p>In this story every step was done by a person, to show the whole job. With the agents working, as in the practice copy, they take some of the work and close some of the in-person gaps. Each still does only what it has been given, and asks a person for anything else.</p>
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>Agent</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>1. Check-in</td><td>Intake</td><td>Reads the complaint and the truck's history and drafts the job card, planning its labour from the standard labour list. It never assigns, prices, or contacts the customer.</td></tr>
+<tr><td>6. The customer's yes</td><td>Customer Comms</td><td>When an estimate is priced, sends the customer one message asking them to approve it, and records a clear "YES" reply. Anything less clear goes to the Service Manager.</td></tr>
+<tr><td>7–9. The part</td><td>Parts — Colombo</td><td>Reserves the part if it is free, or drafts an order for it (up to LKR 50,000; above that the storekeeper decides). An order it drafts can name the job's request, and then the job shows <em>On order</em> and the part is reserved for the job when it arrives. Sending the order always waits for the storekeeper.</td></tr>
+<tr><td>12. Car ready</td><td>Customer Comms</td><td>Sends the "your car is ready" email by itself: the one message always pre-authorized (reminders go without asking only under a rule).</td></tr>
+<tr><td>After</td><td>Receivables</td><td>Had Chaminda not paid, reminds him when the invoice is overdue and includes it in the month's statement.</td></tr>
+<tr><td>After</td><td>Customer Care</td><td>A week later, proposes a follow-up email, which waits for the Service Manager (<a href="ceo.html#i-approve">The CEO: approving a request</a>).</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="yours">
+<h2>Now run it yourself</h2>
+<p>Run the relay in the practice copy with a second car, signing in as each person in turn. Use a separate browser window (or a private window) per person, so you can watch each hand-off arrive. Allow about an hour.</p>
+<div class="note"><b>Your car</b><strong>Fathima Nazeer</strong>, phone 0779876543, email <code>fathima.n@example.com</code>, drives in with her <strong>Nissan Sunny</strong>, <span class="plate">CBM-3318</span>. There is a grinding noise from the front left wheel when she turns.</div>
+
+<div class="ex"><h4>1. Kumari: take it in</h4>
+<p>Add Fathima and the Sunny, check it in as a walk-in, promised for tomorrow at noon. Job card: "Inspect front wheel bearings and CV joints; report before replacing anything." Estimate 1: "Inspection and road test", LKR 2,500, and Fathima says yes.</p>
+<details><summary>Checkpoint</summary><p>The job is on the job board under <strong>Checked in</strong>, not assigned, with tomorrow's promise.</p></details></div>
+
+<div class="ex"><h4>2. Nuwan: assign it</h4>
+<p>Assign Kamal.</p>
+<details><summary>Checkpoint</summary><p>The job moves to <strong>In the workshop</strong>; it is on Kamal's tablet.</p></details></div>
+
+<div class="ex"><h4>3. Kamal: find the fault</h4>
+<p>Clock on, record "Road test: grinding from front left under load in turns", report extra work: "Front left wheel bearing worn. Replace the bearing." Clock off.</p>
+<details><summary>Checkpoint</summary><p>Estimate 2, <em>extra work found</em>, <span class="chip attention">Not priced yet</span>. Look at Kumari's home page: it does not mention it. Tell her.</p></details></div>
+
+<div class="ex"><h4>4. Kumari: price it and get the yes</h4>
+<p>Price estimate 2 at LKR 18,000 and give 10% off (no manager needed). Fathima says yes.</p>
+<details><summary>Checkpoint</summary><p>Estimate 2 shows 16,200 (18,000 less 10%); <strong>Invoice if approved</strong> is LKR 18,700.</p></details></div>
+
+<div class="ex"><h4>5. Sunil and Kamal: the part</h4>
+<p>As Sunil, add "Front wheel bearing, Sunny N17", part number 40210-SUN17, cost 6,800, sell 11,500. As Kamal, ask for one. As Sunil, try to reserve it. Then, on <strong>Part requests</strong>, use <span class="btn">Order it…</span> to order it from Lanka Auto Parts, and send the order.</p>
+<details><summary>Checkpoint</summary><p>Reserving is refused: "not enough free stock — draft a purchase order for it". The order is <span class="chip info">Sent</span> for LKR 6,800 and appears in the practice mailbox. The job's Parts tab says <em>On order</em>.</p></details></div>
+
+<div class="ex"><h4>6. Sunil: it arrives</h4>
+<p>Receive the order. Then enter the supplier's bill, LAP-20701, LKR 6,800, against the order.</p>
+<details><summary>Checkpoint</summary><p>Receiving reserves the bearing for the job by itself: <strong>Stock</strong> shows 1 on hand, 1 reserved and 0 free, and the job's Parts tab says <em>Reserved</em>.</p></details></div>
+
+<div class="ex"><h4>7. Kamal and Nuwan: fit and check</h4>
+<p>As Kamal, clock on, record "Front left wheel bearing replaced; road test quiet" under estimate 2, and clock off. Nuwan checks and tells Kumari.</p>
+<details><summary>Checkpoint</summary><p>Work done lists both pieces of work, each under its estimate, and the time clocked.</p></details></div>
+
+<div class="ex"><h4>8. Kumari: hand it back</h4>
+<p>Mark it ready, tell Fathima, issue the invoice, take LKR 5,000 cash and the rest by card, and close the job.</p>
+<details><summary>Checkpoint</summary><p>The invoice is LKR 18,700; after both payments it is <span class="chip good">Settled</span> and the job can be closed. If today's Colombo cash-up is already closed, the payments are refused until tomorrow.</p></details></div>
+
+<div class="ex"><h4>9. Priya, Anoma and the CEO: the money</h4>
+<p>As Priya, open Cash-up for today. As Anoma, pay LAP-20701. As the CEO, find CBM-3318.</p>
+<details><summary>Checkpoint</summary><p>The cash-up shows Fathima's LKR 5,000 among the day's cash. LAP-20701 goes to 0.00 still to pay. The Sunny's history shows the closed job.</p></details></div>
+</section>
+
+<section id="limits">
+<h2>Limits of the pilot</h2>
+<ul>
+  <li><strong>Three hand-offs are in person</strong> (see <a href="#handoffs">Who tells whom</a>): extra work to price, a discount for the manager, and work finished. A part on order is a fourth when it is ordered from <strong>Purchase orders</strong> instead of with <span class="btn">Order it…</span>.</li>
+  <li><strong>Order a job's part from its request</strong>, with <span class="btn">Order it…</span>. An order drafted on <strong>Purchase orders</strong> is not linked to the request, so the request stays <em>Asked for</em> and the storekeeper reserves the part by hand when it arrives, as Sunil did here.</li>
+  <li><strong>The foreman's check is not recorded.</strong></li>
+  <li>The mechanic is assigned by typing a name.</li>
+</ul>
+</section>
+
+<div class="next"><a href="ceo.html">← Part 3, Chapter 7: The CEO</a><a href="administration.html">Part 5: Administration →</a></div>
+<footer>Garage Desk manual, Part 4: The Full Story. Draft 1, 13 October 2026. Screens taken from the practice copy on 12 and 13 October.</footer>
+</main>
+</div>
+</body>
+</html>

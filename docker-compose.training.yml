@@ -1,0 +1,186 @@
+# docker-compose.training.yml — Garage Desk's training environment on one Linux server:
+# the practice copy of Garage Desk, the developer course, and the mailbox they share.
+#
+#   cp deploy/training.env.example deploy/training.env      # fill it in
+#   docker compose -f docker-compose.training.yml --env-file deploy/training.env up -d --build
+#
+# Full instructions: docs/deploy/TRAINING-DEPLOYMENT.md (people) and docs/deploy/AGENT-RUNBOOK.md
+# (an AI agent doing the deployment). docker-compose.yml is the production stack; this one is
+# for training only: every person, customer and email in it is made up.
+#
+#   internet :443/:80 → caddy ─┬─ APP_DOMAIN    → frontend (nginx) ──/api──► backend :8000
+#                              ├─ COURSE_DOMAIN → course :8091 (runs provision.py / week.py)
+#                              └─ MAIL_DOMAIN   → mailpit :8025 (web) ◄── SMTP :1025 from both
+#   backend, course → postgres (pgvector) and redis, inside; HippoDb (HIPPODB_URL), outside
+#
+# Only Caddy publishes ports. The database, Redis and Mailpit's SMTP port are never published.
+
+name: garagedesk-training
+
+x-app-env: &app-env
+  # The practice copy's database (provision.py and week.py work only on this name).
+  APP_DB_URL: postgresql://garagedesk:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/garage_desk_manual
+  EVENT_BUS: redis
+  REDIS_URL: redis://redis:6379/0
+  # Every email goes to Mailpit, never to a real address (AGENT.md §11: local SMTP).
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  APP_BASE_URL: https://${APP_DOMAIN:?set APP_DOMAIN}
+  # The Screen Assistant's help, mounted below (Decisions 109, 112).
+  KNOWLEDGE_ROOT: /knowledge
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+services:
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    logging: *logging
+    depends_on: [frontend, course, mailpit]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      COURSE_DOMAIN: ${COURSE_DOMAIN:?set COURSE_DOMAIN}
+      MAIL_DOMAIN: ${MAIL_DOMAIN:?set MAIL_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile.training:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *logging
+    env_file: [./deploy/training.env]
+    environment:
+      <<: *app-env
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    volumes:
+      - ./docs/help:/knowledge/docs/help:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/health/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # The course and manual. Creating a practice company runs provision.py here, against the
+  # backend and Mailpit inside this network; learners are sent to the public addresses.
+  course:
+    build:
+      context: .
+      dockerfile: deploy/course.Dockerfile
+    restart: unless-stopped
+    logging: *logging
+    env_file: [./deploy/training.env]
+    environment:
+      <<: *app-env
+    command:
+      - --practice-api=http://backend:8000
+      - --practice-mailpit=http://mailpit:8025
+      - --practice-url=https://${APP_DOMAIN}
+      - --mailbox-url=https://${MAIL_DOMAIN}
+    volumes:
+      - course-data:/app/docs/manual/course/server/data
+      # provision.py checks each seat's documents exist (CRADLE-DECISIONS.md #103).
+      - ./docs/help:/knowledge/docs/help:ro
+    depends_on:
+      backend: {condition: service_healthy}
+      mailpit: {condition: service_started}
+
+  mailpit:
+    image: axllent/mailpit:v1.31.4
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      MP_MAX_MESSAGES: "5000"
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit-data:/data
+
+  postgres:
+    # PostgreSQL 17 with pgvector (document search, CRADLE-DECISIONS.md #107).
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: garagedesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: garage_desk_manual
+      # Text sorts by code point, as Garage Desk's tests expect (CRADLE-DECISIONS.md #107).
+      POSTGRES_INITDB_ARGS: "--locale=C.UTF-8"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U garagedesk -d garage_desk_manual"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # A nightly copy of the database into the backups volume; the last 14 are kept.
+  backup:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      PGHOST: postgres
+      PGUSER: garagedesk
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: garage_desk_manual
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/garage_desk_manual-$$(date -u +%Y%m%d-%H%M).dump
+          pg_dump --format=custom --file="$$f.part" && mv "$$f.part" "$$f" && echo "backup: $$f"
+          find /backups -name '*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+    volumes:
+      - backups:/backups
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  caddy-data:
+  caddy-config:
+  course-data:
+  mailpit-data:
+  postgres-data:
+  backups:
+  redis-data:
